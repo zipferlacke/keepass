@@ -37,6 +37,9 @@
     "android": {
       "debugApplicationIdSuffix": ".debug"
     },
+    "macOS": {
+      "signingIdentity": "-"
+    },
     "linux": {
       "deb": {
         "recommends": ["libayatana-appindicator3-1"],

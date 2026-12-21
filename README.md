@@ -200,6 +200,11 @@ Die Version steht im obersten Eintrag von `appdata/messages.json`; `python3 appd
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` und die Flatpak-Metainfo ein. Gebaut wird über GitHub Actions
 (`.github/workflows/build.yml`) für Linux, Windows, macOS und Android, sobald ein Tag `vX.Y.Z` kommt.
 
+Die macOS-Fassung ist ad-hoc signiert, ohne Zertifikat von Apple (`bundle.macOS.signingIdentity: "-"`).
+macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, dann unter
+„Systemeinstellungen → Datenschutz & Sicherheit“ auf „Dennoch öffnen“ klicken. Die Windows-Fassung ist
+noch nicht signiert.
+
 ## Lizenz
 
 Apache License 2.0 — siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
