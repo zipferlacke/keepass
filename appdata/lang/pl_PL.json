@@ -602,6 +602,7 @@
       "felder": {
         "name": "Nazwa",
         "ordner": "Folder",
+        "neuerOrdner": "Nowy folder …",
         "tags": "Tagi (po przecinku)",
         "url": "URL"
       },
@@ -629,6 +630,7 @@
         "titel": "TOTP",
         "eingerichtet": "skonfigurowano",
         "nichtEingerichtet": "nie skonfigurowano",
+        "aktuellerCode": "Bieżący kod",
         "secret": "Sekret (Base32) lub URI otpauth://",
         "scanKamera": "Skanuj kod QR",
         "scanBild": "Kod QR z obrazu",
@@ -987,7 +989,9 @@
       "woechentlich": "Co tydzień",
       "aus": "Wyłączone",
       "loeschlinks": "Instrukcje usuwania starych kont",
-      "loeschlinksHinweis": "Pobiera publiczną listę JustDeleteMe (justdeleteme.xyz) z linkami do stron usuwania wielu usług. Nikt się nie dowie, z jakich usług korzystasz; nic nie jest usuwane automatycznie."
+      "loeschlinksHinweis": "Pobiera publiczną listę JustDeleteMe (justdeleteme.xyz) z linkami do stron usuwania wielu usług. Nikt się nie dowie, z jakich usług korzystasz; nic nie jest usuwane automatycznie.",
+      "updates": "Sprawdzaj nowe wersje",
+      "updatesHinweis": "Raz dziennie pyta GitHub o najnowsze wydanie. GitHub widzi Twój adres IP; nic więcej nie jest wysyłane."
     },
     "appEntsperren": {
       "einleitung": "Co to urządzenie oferuje do odblokowywania. Które z tych metod może używać dana baza danych, ustalasz osobno dla każdej: Baza danych → Odblokowywanie tej bazy danych.",
@@ -1321,6 +1325,8 @@
       "emailHinweis": "XposedOrNot: adresy e-mail z twoich wpisów są wysyłane do tej usługi.",
       "loeschlinks": "Instrukcje usuwania starych kont",
       "loeschlinksHinweis": "Pobiera publiczną listę JustDeleteMe, aby kontrola bezpieczeństwa mogła przy dawno nieużywanych kontach linkować do strony usuwania usługi. Pobierana jest cała lista — nikt się nie dowie, z jakich usług korzystasz.",
+      "updates": "Sprawdzaj nowe wersje",
+      "updatesHinweis": "Raz dziennie pyta GitHub o najnowsze wydanie. GitHub widzi Twój adres IP; nic więcej nie jest wysyłane.",
       "spaeter": "Wszystko można później zmienić w ustawieniach.",
       "uebernehmen": "Zastosuj"
     }
@@ -1380,5 +1386,17 @@
       "notizConfirm": "Wystarczy nacisnąć przycisk — Anuluj lub Zastosuj, bez uwierzytelniania.",
       "notizIdentify": "PIN, hasło główne lub odcisk palca. Jak długo potem nie będzie ponownego pytania, ustawiasz w ustawieniach."
     }
+  },
+  "updates": {
+    "titel": "Nowa wersja {version}",
+    "text": "Ukazał się WKeePass {version} – używasz {aktuell}.",
+    "neuIn": "Nowości w {version}:",
+    "playStore": "Otwórz Sklep Play",
+    "github": "Do pobrania",
+    "spaeter": "Później",
+    "pruefen": "Sprawdź aktualizacje",
+    "aktuell": "Używasz najnowszej wersji ({version}).",
+    "fehler": "Nie udało się teraz sprawdzić, czy jest nowa wersja.",
+    "nurApp": "Aktualizacje sprawdza tylko zainstalowana aplikacja."
   }
 }

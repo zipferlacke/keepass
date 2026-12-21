@@ -31,6 +31,10 @@
     "lastRunAt": null,
     "notify": true
   },
+  "updates": {
+    "check": true,
+    "lastCheck": null
+  },
   "ui": {
     "welcomeSeen": false,
     "onlineAsked": false,

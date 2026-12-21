@@ -66,7 +66,7 @@ const OHNE_ANZEIGE = new Set([
   'vault_reveal_secret', 'vault_copy_secret', 'vault_new_secret', 'vault_set_secret',
   'vault_drop_secret', 'vault_attachment', 'vault_fetch_icons', 'vault_security',
   'settings_read', 'settings_write', 'path_label', 'open_link', 'startup_database',
-  'unlock_methods', 'browser_identified', 'fetch_page_title',
+  'unlock_methods', 'browser_identified', 'fetch_page_title', 'release_notes',
   'android_setup_status', 'android_setup_open',
   // Die Zusammenfassungen der Versionen laden im Hintergrund nach.
   'vault_version_step', 'vault_conflicts',

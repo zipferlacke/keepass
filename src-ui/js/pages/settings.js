@@ -183,6 +183,10 @@ function settingsMarkup() {
           <div class="setting-control"><input type="checkbox" data-shape="toggle" data-set="checks.deletionLinks" name="checks.deletionLinks" ${s.checks?.deletionLinks ? 'checked' : ''}></div>
         </div>
         <div class="setting">
+          <div class="setting-label"><strong>${t('einstellungen.pruefungen.updates')}</strong><small>${t('einstellungen.pruefungen.updatesHinweis')}</small></div>
+          <div class="setting-control"><input type="checkbox" data-shape="toggle" data-set="updates.check" name="updates.check" ${s.updates?.check !== false ? 'checked' : ''}></div>
+        </div>
+        <div class="setting">
           <div class="setting-label"><strong>${t('einstellungen.pruefungen.benachrichtigen')}</strong><small>${t('einstellungen.pruefungen.benachrichtigenHinweis')}</small></div>
           <div class="setting-control"><input type="checkbox" data-shape="toggle" data-set="checks.notify" name="checks.notify" ${s.checks?.notify !== false ? 'checked' : ''}></div>
         </div>
@@ -263,7 +267,10 @@ function settingsMarkup() {
       </div>
     </details>
 
-    <p class="app-version" id="app-version">WKeePass</p>`
+    <div class="app-version">
+      <p id="app-version">WKeePass</p>
+      <button type="button" class="button" id="btn-update-check"><span class="msr">update</span>&nbsp;${t('updates.pruefen')}</button>
+    </div>`
 }
 
 /** Scrollt zu einem Abschnitt der Einstellungen, sodass er unter der Kopfzeile steht. */
@@ -289,6 +296,8 @@ export function renderSettings() {
   renderDatabaseSection();
   renderAndroidSection($('#android-card'));
   zeigeVersion();
+  $('#btn-update-check')?.addEventListener('click', () =>
+    import('../data/updates.js').then(m => m.pruefeAufUpdate({ manuell: true })).catch(() => {}));
 }
 
 /** Die Versionsnummer ganz unten (wie in tauri.conf.json). */

@@ -29,6 +29,8 @@ import { markUsed, byId, isFileEntry, formatDate } from '../core/entries.js';
 import { zeichne, renderAll, refreshFromVault } from '../core/render.js';
 import { isTauri, listen } from '../core/platform.js';
 import { t, gebiet } from '../core/i18n.js';
+import { openFolderDialog } from './folder.js';
+import { tickTotp } from '../pages/totp.js';
 
 /* =========================================================
    Eintrags-Dialog
@@ -79,6 +81,8 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
   const prefilled = { password: Boolean(prefill.password), totp: Boolean(prefill.totpSecret) };
 
   const tc = e.totpConfig ?? { digits: 6, period: 30, algorithm: 'SHA1' };
+  // Der laufende Code kommt aus dem Kern und braucht ein gespeichertes Secret.
+  const zeigtCode = Boolean(e.id && e.hasTotp && e.totpToken);
   const strength = e.id ? state.strength.get(e.id) : null;
 
   const content = `
@@ -95,7 +99,12 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
     <div class="dlg-grid">
       <div class="dlg-field">
         <label for="fld-folder">${t('dialoge.eintrag.felder.ordner')}</label>
-        <div class="dlg-input-row"><input id="fld-folder" type="text" name="folder" list="folder-options" value="${esc(e.folder)}"></div>
+        <div class="dlg-input-row">
+          <select id="fld-folder" name="folder" data-sp-picker>
+            ${ordnerAuswahl(e.folder).map(f => `<option value="${esc(f)}" ${f === e.folder ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+            <option value="${NEUER_ORDNER}">${t('dialoge.eintrag.felder.neuerOrdner')}</option>
+          </select>
+        </div>
       </div>
       <div class="dlg-field">
         <label for="fld-tags">${t('dialoge.eintrag.felder.tags')}</label>
@@ -150,8 +159,15 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
 
     <!-- ===== TOTP ===== -->
     <details class="dlg-section" data-only="full" ${e.hasTotp || prefilled.totp ? 'open' : ''}>
-      <summary><span class="msr">timer</span>${t('dialoge.eintrag.totp.titel')}<span class="dlg-section-hint">${e.hasTotp ? t('dialoge.eintrag.totp.eingerichtet') : t('dialoge.eintrag.totp.nichtEingerichtet')}</span></summary>
+      <summary><span class="msr">timer</span>${t('dialoge.eintrag.totp.titel')}<span class="dlg-section-hint">${zeigtCode
+        ? `<span class="dlg-totp-hint" data-totp="${e.id}">······</span>`
+        : (e.hasTotp ? t('dialoge.eintrag.totp.eingerichtet') : t('dialoge.eintrag.totp.nichtEingerichtet'))}</span></summary>
       <div class="dlg-section-body">
+        ${zeigtCode ? `<div class="dlg-totp-now">
+          <span class="dlg-totp-code" data-totp="${e.id}" title="${t('dialoge.eintrag.totp.aktuellerCode')}">······</span>
+          <span class="dlg-totp-sec"><span data-sec="${e.id}"></span>&nbsp;s</span>
+          <button type="button" class="button" data-shape="round" id="dlg-copy-totp" title="${t('dialoge.eintrag.allgemein.kopieren')}"><span class="msr">content_copy</span></button>
+        </div>` : ''}
         <div class="dlg-field">
           <label for="fld-totp">${t('dialoge.eintrag.totp.secret')}</label>
           <div class="dlg-input-row">
@@ -217,9 +233,7 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
     <div class="dlg-plain" id="dlg-notes-block">
       <div class="dlg-plain-head"><span class="msr">notes</span>${t('dialoge.eintrag.notizen')}</div>
       <textarea id="fld-notes" name="notes" rows="3">${esc(e.notes)}</textarea>
-    </div>
-
-    <datalist id="folder-options">${vault.folders().map(f => `<option value="${esc(f)}">`).join('')}</datalist>`;
+    </div>`;
 
   const result = await dialog({
     title: e.id ? esc(e.name) : (initialMode === 'files' ? t('dialoge.eintrag.titel.neueDateiablage') : t('dialoge.eintrag.titel.neuerEintrag')),
@@ -259,7 +273,7 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
   const saved = await vault.saveEntry({
     id: e.id,
     name: String(d.name ?? '').trim(),
-    folder: String(d.folder ?? 'Allgemein').trim() || 'Allgemein',
+    folder: String(d.folder ?? '').trim() || 'Allgemein',
     username: String(d.username ?? ''),
     url: String(d.url ?? ''),
     notes: String(d.notes ?? ''),
@@ -314,6 +328,9 @@ async function checkSingleEntry(id) {
 function wireEntryDialog(entry, prefilled = {}, mode = 'full') {
   const pw = document.getElementById('fld-password');
   if (!pw) return;
+
+  wireOrdnerAuswahl();
+  wireTotpCode(entry);
 
   setEntryMode(mode);
   document.querySelectorAll('.mode-switch [data-mode]').forEach(btn =>
@@ -401,6 +418,58 @@ function wireEntryDialog(entry, prefilled = {}, mode = 'full') {
 /** Die Ansicht des Eintragsdialogs, oder `null`, wenn keiner offen ist. */
 function entryMode() {
   return document.getElementById('dlg-attachments')?.closest('dialog')?.dataset.entryMode ?? null;
+}
+
+/**
+ * Wert der Ordnerauswahl für „Neuer Ordner …“. Ordnerpfade beginnen nie
+ * mit „/“, der Wert ist also eindeutig.
+ */
+const NEUER_ORDNER = '/neu';
+
+/** Die bestehenden Ordner, dazu der des Eintrags, falls es ihn noch nicht gibt. */
+function ordnerAuswahl(aktuell) {
+  const alle = vault.folders().filter(Boolean);
+  if (aktuell && !alle.includes(aktuell)) alle.unshift(aktuell);
+  return alle.length ? alle : ['Allgemein'];
+}
+
+/** Aktueller TOTP-Code im Dialog: sofort füllen, Knopf kopiert ihn. */
+function wireTotpCode(entry) {
+  const knopf = document.getElementById('dlg-copy-totp');
+  if (!knopf) return;
+  tickTotp();
+  knopf.addEventListener('click', ev => {
+    ev.preventDefault();
+    const code = state.codes.get(entry.id)?.code;
+    if (!code) return;
+    markUsed(entry.id);
+    copyPlain(code, t('totp.kopiert'));
+  });
+}
+
+/**
+ * „Neuer Ordner …“ öffnet den Ordnerdialog über dem Eintrag. Danach ist der
+ * neue Ordner gewählt; beim Abbrechen bleibt die vorige Wahl.
+ */
+function wireOrdnerAuswahl() {
+  const auswahl = document.getElementById('fld-folder');
+  if (!auswahl) return;
+  let vorher = auswahl.value;
+
+  auswahl.addEventListener('change', async () => {
+    if (auswahl.value !== NEUER_ORDNER) { vorher = auswahl.value; return; }
+    auswahl.value = vorher;
+
+    const pfad = await openFolderDialog();
+    if (!pfad) return;
+
+    // Neu einfügen statt nur umstellen: Der Picker zeichnet sich bei
+    // geänderten Optionen neu.
+    [...auswahl.options].filter(o => o.value === pfad).forEach(o => o.remove());
+    const neu = new Option(pfad, pfad, true, true);
+    auswahl.insertBefore(neu, auswahl.querySelector(`option[value="${NEUER_ORDNER}"]`));
+    vorher = pfad;
+  });
 }
 
 /** Schaltet den offenen Eintragsdialog zwischen Dateiablage und allen Feldern um. */

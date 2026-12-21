@@ -354,13 +354,14 @@ const ONLINE = [
   ['names.fromWebsite', 'namen'],
   ['checks.passwordBreach', 'leaks'],
   ['checks.emailBreach', 'email'],
-  ['checks.deletionLinks', 'loeschlinks']
+  ['checks.deletionLinks', 'loeschlinks'],
+  ['updates.check', 'updates']
 ];
 
 export async function showOnlineQuestion() {
   return new Promise(resolve => {
     $('#welcome').hidden = false;
-    // i18n: entsperren.online.symbole entsperren.online.symboleHinweis entsperren.online.namen entsperren.online.namenHinweis entsperren.online.leaks entsperren.online.leaksHinweis entsperren.online.email entsperren.online.emailHinweis entsperren.online.loeschlinks entsperren.online.loeschlinksHinweis
+    // i18n: entsperren.online.symbole entsperren.online.symboleHinweis entsperren.online.namen entsperren.online.namenHinweis entsperren.online.leaks entsperren.online.leaksHinweis entsperren.online.email entsperren.online.emailHinweis entsperren.online.loeschlinks entsperren.online.loeschlinksHinweis entsperren.online.updates entsperren.online.updatesHinweis
     $('#welcome-card').innerHTML = `
       ${BRAND_MARK}
       <h2>${t('entsperren.online.titel')}</h2>
@@ -823,6 +824,9 @@ export async function enterUnlocked() {
 
   // Fehlende Website-Icons im Hintergrund nachladen; der Kern speichert sie und meldet `vault-changed`.
   vault.fetchIcons().catch(() => {});
+
+  // Hinweis auf eine neuere Version, nach dem Konfliktdialog.
+  setTimeout(() => import('../data/updates.js').then(m => m.pruefeAufUpdate()).catch(() => {}), 4000);
 
   // Kam ein otpauth://-Code aus der Kamera-App, während gesperrt war?
   if (state.pendingOtp) {

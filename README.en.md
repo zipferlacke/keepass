@@ -24,10 +24,10 @@ described in [CONTEXT.md](CONTEXT.md) (in German).
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Database                 | Open and write KDBX 4, key file, six levels of encryption strength (default 16 MiB, also opens on an iPhone/iPad)                                                                   | `database.rs`, `pages/settings.js`                                      |
 | Unlock                   | Master password, app PIN, fingerprint/face, device key (Windows Hello etc.)                                                                                                         | `seal.rs`, `biometric.rs`, `keystore.rs`, `pages/lock.js`               |
-| Entries                  | Folders as collapsible groups (empty ones too), tags, drag to reorder, multi-select, cut and paste                                                                                  | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
+| Entries                  | Folders as collapsible groups (empty ones too, also in the file view), new folder straight from the entry, tags, drag to reorder, multi-select, cut and paste                                                                                  | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
 | Keyboard                 | Ctrl+N, Ctrl+F, type to search, arrows, Enter, Del, Ctrl+X/V (see below)                                                                                                           | `pages/tasten.js`                                                       |
 | Recycle Bin              | Its own block below the entries; permanently gone after 30 days                                                                                                                     | `state.rs`, `pages/entries.js`                                          |
-| 2FA                      | TOTP codes, QR code via camera or from an image, bulk exports (Google Authenticator)                                                                                                | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
+| 2FA                      | TOTP codes (also live in the entry), QR code via camera or from an image, bulk exports (Google Authenticator)                                                                                                | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
 | Passkeys                 | WebAuthn keys in the database, on Android via the Credential Manager                                                                                                                | `passkey.rs`, `android_services.rs`                                     |
 | Files                    | Store attachments encrypted, with preview (image, PDF, text, Markdown)                                                                                                              | `dialogs/entry.js`, `data/preview.js`                                   |
 | Sync                     | The same file on several devices; the app works with its own copy, the file is fetched, merged and written in the background; conflicts are resolved automatically where unambiguous, otherwise you choose per field                  | `database.rs`, `konflikt.rs`, `dialogs/konflikte.js`                    |
@@ -145,6 +145,7 @@ the file cannot be read at the moment, nothing is written — the changes stay i
 | Del            | Delete entry, with confirmation                                                         |
 | Ctrl+X, Ctrl+V | Cut entry, paste into the folder of the selected row (also in the context menu)         |
 | Esc            | Discard what was cut, otherwise clear the search                                        |
+| Enter (locked) | On the lock screen: unlock (device key or unlock dialog)                                |
 
 If a dialog is open or the caret is in another field, the keys belong to that field.
 
@@ -199,6 +200,16 @@ page's console comes out as text, and an error turns the run red. What needs two
 The version is in the topmost entry of `appdata/messages.json`; `python3 appdata/version.py` writes it into
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` and the Flatpak metainfo. Builds run through GitHub Actions
 (`.github/workflows/build.yml`) for Linux, Windows, macOS and Android as soon as a tag `vX.Y.Z` is pushed.
+
+The macOS build is ad-hoc signed, without a certificate from Apple (`bundle.macOS.signingIdentity: "-"`).
+macOS therefore does not open it by itself on first launch: open it once, then click “Open Anyway” under
+“System Settings → Privacy & Security”. The Windows build is not signed yet.
+
+After unlocking, the app asks GitHub at most once a day for the latest release (`data/updates.js`, can be
+turned off under Settings → Checks; also by hand at the very bottom of the settings). If it is newer, a dialog
+points to the Play Store on Android and to the GitHub release elsewhere. The changes it lists come from
+`appdata/messages.json` on the website (`wuefl.de/wkeepass/demo/appdata/messages.json`, placed there by
+`tools/demo-web.sh`), and only up to the version GitHub already has.
 
 ## Licence
 

@@ -570,6 +570,7 @@
       "felder": {
         "name": "Name",
         "ordner": "Folder",
+        "neuerOrdner": "New folder …",
         "tags": "Tags (comma)",
         "url": "URL"
       },
@@ -597,6 +598,7 @@
         "titel": "TOTP",
         "eingerichtet": "set up",
         "nichtEingerichtet": "not set up",
+        "aktuellerCode": "Current code",
         "secret": "Secret (Base32) or otpauth:// URI",
         "scanKamera": "Scan QR code",
         "scanBild": "QR code from image",
@@ -949,7 +951,9 @@
       "woechentlich": "Weekly",
       "aus": "Off",
       "loeschlinks": "Deletion guides for old accounts",
-      "loeschlinksHinweis": "Downloads the public JustDeleteMe list (justdeleteme.xyz) with links to the deletion pages of many services. Nobody learns which services you use; nothing is ever deleted automatically."
+      "loeschlinksHinweis": "Downloads the public JustDeleteMe list (justdeleteme.xyz) with links to the deletion pages of many services. Nobody learns which services you use; nothing is ever deleted automatically.",
+      "updates": "Check for new versions",
+      "updatesHinweis": "Asks GitHub once a day for the latest release. GitHub sees your IP address; nothing else is sent."
     },
     "appEntsperren": {
       "einleitung": "What this device offers for unlocking. Which of them a database may use is set per database: Database → Unlocking this database.",
@@ -1281,6 +1285,8 @@
       "emailHinweis": "XposedOrNot: the email addresses from your entries are sent to this service.",
       "loeschlinks": "Deletion guides for old accounts",
       "loeschlinksHinweis": "Downloads the public JustDeleteMe list so that the security check can link to the service’s deletion page for accounts unused for a long time. The whole list is fetched — nobody learns which services you use.",
+      "updates": "Check for new versions",
+      "updatesHinweis": "Asks GitHub once a day for the latest release. GitHub sees your IP address; nothing else is sent.",
       "spaeter": "You can change everything later in the settings.",
       "uebernehmen": "Apply"
     }
@@ -1340,5 +1346,17 @@
       "notizConfirm": "A button press is enough — Cancel or Allow, no proof needed.",
       "notizIdentify": "PIN, master password or fingerprint. How long you aren’t asked again afterwards is set in Settings."
     }
+  },
+  "updates": {
+    "titel": "New version {version}",
+    "text": "WKeePass {version} is out – you are using {aktuell}.",
+    "neuIn": "New in {version}:",
+    "playStore": "Open Play Store",
+    "github": "Go to download",
+    "spaeter": "Later",
+    "pruefen": "Check for updates",
+    "aktuell": "You are using the latest version ({version}).",
+    "fehler": "Could not check for a new version right now.",
+    "nurApp": "Only the installed app checks for updates."
   }
 }

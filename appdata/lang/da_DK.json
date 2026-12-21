@@ -570,6 +570,7 @@
       "felder": {
         "name": "Navn",
         "ordner": "Mappe",
+        "neuerOrdner": "Ny mappe …",
         "tags": "Tags (kommasepareret)",
         "url": "URL"
       },
@@ -597,6 +598,7 @@
         "titel": "TOTP",
         "eingerichtet": "opsat",
         "nichtEingerichtet": "ikke opsat",
+        "aktuellerCode": "Aktuel kode",
         "secret": "Secret (Base32) eller otpauth://-URI",
         "scanKamera": "Scan QR-kode",
         "scanBild": "QR-kode fra billede",
@@ -949,7 +951,9 @@
       "woechentlich": "Ugentligt",
       "aus": "Fra",
       "loeschlinks": "Sletningsvejledninger til gamle konti",
-      "loeschlinksHinweis": "Henter den offentlige liste fra JustDeleteMe (justdeleteme.xyz) med links til sletningssiden hos mange tjenester. Ingen får at vide, hvilke tjenester du bruger; der slettes aldrig noget af sig selv."
+      "loeschlinksHinweis": "Henter den offentlige liste fra JustDeleteMe (justdeleteme.xyz) med links til sletningssiden hos mange tjenester. Ingen får at vide, hvilke tjenester du bruger; der slettes aldrig noget af sig selv.",
+      "updates": "Søg efter nye versioner",
+      "updatesHinweis": "Spørger GitHub én gang om dagen efter den nyeste udgivelse. GitHub ser din IP-adresse; intet andet sendes."
     },
     "appEntsperren": {
       "einleitung": "Hvad denne enhed tilbyder til oplåsning. Hvilke af dem en database må bruge, bestemmer du pr. database: Database → Oplåsning af denne database.",
@@ -1281,6 +1285,8 @@
       "emailHinweis": "XposedOrNot: E-mailadresserne fra dine poster sendes til denne tjeneste.",
       "loeschlinks": "Sletningsvejledninger til gamle konti",
       "loeschlinksHinweis": "Henter den offentlige liste fra JustDeleteMe, så sikkerhedstjekket kan linke til tjenestens sletningsside ved konti, der ikke har været brugt i lang tid. Hele listen hentes – ingen får at vide, hvilke tjenester du bruger.",
+      "updates": "Søg efter nye versioner",
+      "updatesHinweis": "Spørger GitHub én gang om dagen efter den nyeste udgivelse. GitHub ser din IP-adresse; intet andet sendes.",
       "spaeter": "Alt kan ændres senere i indstillingerne.",
       "uebernehmen": "Anvend"
     }
@@ -1340,5 +1346,17 @@
       "notizConfirm": "Et tryk på en knap er nok — Annuller eller Anvend, uden bekræftelse af identitet.",
       "notizIdentify": "PIN, hovedadgangskode eller fingeraftryk. Hvor længe der derefter ikke spørges igen, står i indstillingerne."
     }
+  },
+  "updates": {
+    "titel": "Ny version {version}",
+    "text": "WKeePass {version} er udkommet – du bruger {aktuell}.",
+    "neuIn": "Nyt i {version}:",
+    "playStore": "Åbn Play Butik",
+    "github": "Til download",
+    "spaeter": "Senere",
+    "pruefen": "Søg efter opdateringer",
+    "aktuell": "Du bruger den nyeste version ({version}).",
+    "fehler": "Det var ikke muligt at tjekke for en ny version lige nu.",
+    "nurApp": "Kun den installerede app søger efter opdateringer."
   }
 }

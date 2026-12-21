@@ -11,6 +11,9 @@
  *   Strg+X / Strg+V   Eintrag ausschneiden / in den Ordner der Zeile einfügen
  *   Esc               Ausgeschnittenes verwerfen, sonst die Suche leeren
  *
+ * Auf dem Sperrbildschirm löst Enter den hervorgehobenen Knopf aus: das
+ * Entsperren mit dem Geräteschlüssel oder den Entsperr-Dialog.
+ *
  * Ist ein Dialog oder ein Menü offen, die Datenbank gesperrt oder steht die
  * Schreibmarke in einem anderen Feld, bleibt alles beim Gewohnten — dort
  * gehören die Tasten dem Feld.
@@ -27,6 +30,7 @@ import * as pick from '../ui/multiselect.js';
 import { startCreation } from '../dialogs/create.js';
 import { openEntryDialog } from '../dialogs/entry.js';
 import { runRowAction, cutEntries, clearCut, pasteInto } from './entries.js';
+import { unlockBusy } from './lock.js';
 
 const ZEILEN = 'tr.tv-group-row, tr[data-id], tr[data-file-entry]';
 
@@ -102,10 +106,25 @@ function zurSuche() {
   feld.select();
 }
 
+/**
+ * Enter auf dem Sperrbildschirm: drückt den hervorgehobenen Knopf. Steht der
+ * Fokus auf einem Knopf oder Feld, bleibt Enter dort.
+ */
+function sperrTaste(ev) {
+  if (ev.key !== 'Enter' || ev.shiftKey || ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
+  if (ev.target.closest?.('button, a, summary, input, textarea, select, [contenteditable]')) return;
+  if (unlockBusy()) return;
+  const knopf = $('#lock-card .lock-primary .hightlight');
+  if (!knopf) return;
+  ev.preventDefault();
+  knopf.click();
+}
+
 function taste(ev) {
-  if (state.locked || document.body.dataset.settingsOnly) return;
   // Meldungen oben im Fenster sind auch ein <dialog> — die zählen nicht.
   if (document.querySelector('dialog[open]:not(#notification_wrapper), .context-menu')) return;
+  if (state.locked && !document.body.dataset.settingsOnly) { sperrTaste(ev); return; }
+  if (state.locked || document.body.dataset.settingsOnly) return;
 
   const strg = (ev.ctrlKey || ev.metaKey) && !ev.altKey;
   const buchstabe = ev.key.length === 1 ? ev.key.toLowerCase() : '';

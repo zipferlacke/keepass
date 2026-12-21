@@ -24,10 +24,10 @@ das Programm ins Netz schickt.
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Datenbank                | KDBX 4 öffnen und schreiben, Schlüsseldatei, sechs Stufen der Verschlüsselungsstärke (Standard 16 MiB, geht auch am iPhone/iPad auf)                                              | `database.rs`, `pages/settings.js`                                      |
 | Entsperren               | Master-Passwort, App-PIN, Fingerabdruck/Gesicht, Geräteschlüssel (Windows Hello u. a.)                                                                                              | `seal.rs`, `biometric.rs`, `keystore.rs`, `pages/lock.js`               |
-| Einträge                 | Ordner als aufklappbare Gruppen (auch leere), Tags, Ziehen zum Umsortieren, Mehrfachauswahl, Ausschneiden und Einfügen                                                              | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
+| Einträge                 | Ordner als aufklappbare Gruppen (auch leere, auch in der Dateiansicht), neuer Ordner direkt aus dem Eintrag, Tags, Ziehen zum Umsortieren, Mehrfachauswahl, Ausschneiden und Einfügen                                                              | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
 | Tastatur                 | Strg+N, Strg+F, Tippen sucht, Pfeile, Enter, Entf, Strg+X/V (siehe unten)                                                                                                           | `pages/tasten.js`                                                       |
 | Papierkorb               | eigener Block unter den Einträgen; nach 30 Tagen endgültig weg                                                                                                                      | `state.rs`, `pages/entries.js`                                          |
-| 2FA                      | TOTP-Codes, QR-Code per Kamera oder aus einem Bild, Sammelexporte (Google Authenticator)                                                                                            | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
+| 2FA                      | TOTP-Codes (auch laufend im Eintrag), QR-Code per Kamera oder aus einem Bild, Sammelexporte (Google Authenticator)                                                                                            | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
 | Passkeys                 | WebAuthn-Schlüssel in der Datenbank, auf Android über den Credential Manager                                                                                                        | `passkey.rs`, `android_services.rs`                                     |
 | Dateien                  | Anhänge verschlüsselt ablegen, mit Vorschau (Bild, PDF, Text, Markdown)                                                                                                             | `dialogs/entry.js`, `data/preview.js`                                   |
 | Abgleich                 | dieselbe Datei auf mehreren Geräten; die App arbeitet mit ihrer eigenen Fassung, die Datei wird im Hintergrund geholt, zusammengeführt, geschrieben; Konflikte löst die App selbst, wo es eindeutig ist, sonst Wahl je Feld             | `database.rs`, `konflikt.rs`, `dialogs/konflikte.js`                    |
@@ -145,6 +145,7 @@ sich die Datei gerade nicht lesen, wird nicht geschrieben — die Änderungen bl
 | Entf           | Eintrag löschen, mit Rückfrage                                                          |
 | Strg+X, Strg+V | Eintrag ausschneiden, in den Ordner der markierten Zeile einfügen (auch im Kontextmenü) |
 | Esc            | Ausgeschnittenes verwerfen, sonst die Suche leeren                                      |
+| Enter (gesperrt) | auf dem Sperrbildschirm: entsperren (Geräteschlüssel oder Entsperr-Dialog)            |
 
 Ist ein Dialog offen oder steht die Schreibmarke in einem anderen Feld, gehören die Tasten dem Feld.
 
@@ -199,6 +200,18 @@ braucht — der Abgleich —, wird mit `examples/dbwerkzeug.rs` von Hand geprüf
 Die Version steht im obersten Eintrag von `appdata/messages.json`; `python3 appdata/version.py` trägt sie in
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` und die Flatpak-Metainfo ein. Gebaut wird über GitHub Actions
 (`.github/workflows/build.yml`) für Linux, Windows, macOS und Android, sobald ein Tag `vX.Y.Z` kommt.
+
+Die macOS-Fassung ist ad-hoc signiert, ohne Zertifikat von Apple (`bundle.macOS.signingIdentity: "-"`).
+macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, dann unter
+„Systemeinstellungen → Datenschutz & Sicherheit“ auf „Dennoch öffnen“ klicken. Die Windows-Fassung ist
+noch nicht signiert.
+
+Die App fragt nach dem Entsperren höchstens einmal am Tag bei GitHub nach dem neuesten Release
+(`data/updates.js`, abschaltbar unter Einstellungen → Prüfungen; ganz unten in den Einstellungen auch von Hand).
+Ist es neuer, verweist ein Dialog unter Android in den Play Store, sonst auf das Release bei GitHub. Die
+Änderungen darin stammen aus `appdata/messages.json` auf der Webseite
+(`wuefl.de/wkeepass/demo/appdata/messages.json`, abgelegt von `tools/demo-web.sh`), und zwar nur bis zur
+Version, die es bei GitHub schon gibt.
 
 ## Lizenz
 
