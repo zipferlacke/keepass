@@ -629,8 +629,9 @@ function tableHtml(list, { variant = 'full', sortable = false, search = false, f
 
   // Ordner ohne Einträge (auch darunter): Eine Gruppe entsteht nur aus
   // Zeilen, deshalb erhält sie eine Platzhalterzeile (t-placeholder).
-  // Mit Filter nach Art (nur 2FA, nur Passkeys …) zählen nur die Treffer.
-  const leer = folders && !state.kindFilter ? leereOrdner(list) : [];
+  // Mit Filter nach Art (nur Passkeys …) gilt ein Ordner ohne Treffer als
+  // leer und steht ebenfalls im Baum.
+  const leer = folders ? leereOrdner(list) : [];
 
   // Nach Ordnern gruppiert: je Ebene eine versteckte Spalte hinten dran.
   const levels = folders
@@ -672,14 +673,17 @@ export function renderEntryTable(host, list, options = {}) {
    Mit t-group-empty="inline" stehen die Einträge eines Ordners direkt
    darin, hinter seinen Unterordnern — nicht in einer Gruppe „—". */
 
-/** Ordner, in denen (auch weiter unten) kein Eintrag aus `list` liegt. */
+/**
+ * Ordner, in denen (auch weiter unten) kein Eintrag aus `list` liegt. Der
+ * Papierkorb zählt nicht dazu, er steht als eigener Block unter der Liste.
+ */
 function leereOrdner(list) {
   const belegt = new Set();
   for (const e of list) {
     const parts = folderParts(e);
     parts.forEach((_, i) => belegt.add(parts.slice(0, i + 1).join('/')));
   }
-  return vault.folders().filter(f => f && f !== 'Allgemein' && !belegt.has(f)
+  return vault.folders().filter(f => f && f !== 'Allgemein' && !isRecycledFolder(f) && !belegt.has(f)
     // Nur die tiefsten: „Bank/Neu" bringt „Bank" mit.
     && !vault.folders().some(g => g.startsWith(`${f}/`) && !belegt.has(g)));
 }
@@ -799,7 +803,7 @@ export function renderPasswords() {
   const live = list.filter(e => !e.recycled);
 
   // Ohne t-search: Es gilt die Suche oben in der App.
-  const zeigen = live.length || (!state.kindFilter && leereOrdner(live).length);
+  const zeigen = live.length || leereOrdner(live).length;
   host.innerHTML = (zeigen
     ? tableHtml(live, { sortable: true, folders: true })
     : `<p class="empty-state">${t('eintraege.keineGefunden')}</p>`) + binHtml(bin);
@@ -901,7 +905,10 @@ const infoButton = id => `<button type="button" class="button" data-shape="squar
 
 export function renderFiles(host, list) {
   const entries = list.filter(hasFiles);
-  if (!entries.length) {
+  // Ordner ohne Dateien stehen als Platzhalterzeile im Baum, wie unter
+  // „Einträge“. Bei aktiver Suche bleibt es bei den Treffern.
+  const leer = state.search ? [] : leereOrdner(entries);
+  if (!entries.length && !leer.length) {
     host.innerHTML = `<p class="empty-state">${t('eintraege.dateien.keine')}</p>`;
     return;
   }
@@ -911,16 +918,19 @@ export function renderFiles(host, list) {
   for (const e of entries) names.set(e.name, (names.get(e.name) ?? 0) + 1);
   const groupName = e => names.get(e.name) > 1 ? `${e.name} (${e.folder || 'Allgemein'})` : e.name;
 
-  const levels = Math.max(1, ...entries.map(e => folderParts(e).length));
+  const levels = Math.max(1, ...entries.map(e => folderParts(e).length), ...leer.map(f => f.split('/').length));
   const entryCol = FILE_COLS + levels;
+  const levelCellsOf = e => {
+    const parts = folderParts(e);
+    return Array.from({ length: levels }, (_, i) => `<td>${esc(parts[i] ?? '')}</td>`).join('');
+  };
 
   fileGroups = new Map();
   const rows = entries.flatMap(e => {
     const single = e.attachments.length === 1;
     const group = single ? '' : groupName(e);
     if (group) fileGroups.set(group, e.id);
-    const parts = folderParts(e);
-    const levelCells = Array.from({ length: levels }, (_, i) => `<td>${esc(parts[i] ?? '')}</td>`).join('');
+    const levelCells = levelCellsOf(e);
 
     return e.attachments.map(att => `
       <tr data-file-entry="${e.id}" data-file-name="${esc(att.name)}" title="${esc(t('eintraege.dateien.zumAnzeigen', { name: att.name }))}">
@@ -944,7 +954,8 @@ export function renderFiles(host, list) {
           ${Array.from({ length: levels }, (_, i) => `<th t-group="active:${i}">${i ? t('eintraege.spalten.unterordner') : t('eintraege.spalten.ordner')}</th>`).join('')}
           <th t-group="active:${levels}">${t('eintraege.dateien.eintrag')}</th>
         </tr></thead>
-        <tbody>${rows.join('')}</tbody>
+        <tbody>${rows.join('')}${leer.map(f =>
+          `<tr t-placeholder>${'<td></td>'.repeat(FILE_COLS)}${levelCellsOf({ folder: f })}<td></td></tr>`).join('')}</tbody>
       </table>
     </div>`;
 

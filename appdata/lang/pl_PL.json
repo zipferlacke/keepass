@@ -602,6 +602,7 @@
       "felder": {
         "name": "Nazwa",
         "ordner": "Folder",
+        "neuerOrdner": "Nowy folder …",
         "tags": "Tagi (po przecinku)",
         "url": "URL"
       },

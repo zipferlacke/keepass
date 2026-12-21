@@ -4,6 +4,9 @@
  * Ein Ordner ist in der Datei eine Gruppe; hier ist er ein Pfad mit
  * Schrägstrichen. Umbenennen und Verschieben sind zwei Schritte im Kern,
  * im Dialog ist es einer.
+ *
+ * Ergebnis: der Pfad des angelegten bzw. bearbeiteten Ordners, `null` bei
+ * Abbruch.
  */
 
 import * as vault from '../data/vault.js';
@@ -39,23 +42,27 @@ export async function openFolderDialog({ parent = '', path = null, zurueck = nul
     onBack: zurueckZu(zurueck)
   });
 
-  if (!(res?.submit ?? res)) return;
+  if (!(res?.submit ?? res)) return null;
 
   const name = String(res.data?.name ?? '').trim();
   const newParent = String(res.data?.parent ?? '');
-  if (!name) { banner(t('dialoge.ordner.meldungen.nameLeer'), 'warning'); return; }
-  if (name.includes('/')) { banner(t('dialoge.ordner.meldungen.schraegstrich'), 'warning'); return; }
+  if (!name) { banner(t('dialoge.ordner.meldungen.nameLeer'), 'warning'); return null; }
+  if (name.includes('/')) { banner(t('dialoge.ordner.meldungen.schraegstrich'), 'warning'); return null; }
 
+  let ergebnis;
   if (isEdit) {
     if (name !== currentName) await vault.renameFolder(path, name);
     const renamedPath = [...path.split('/').slice(0, -1), name].join('/');
     if (newParent !== parentPath) await vault.moveFolder(renamedPath, newParent);
+    ergebnis = newParent ? `${newParent}/${name}` : name;
   } else {
-    await vault.createFolder(newParent ? `${newParent}/${name}` : name);
+    ergebnis = newParent ? `${newParent}/${name}` : name;
+    await vault.createFolder(ergebnis);
   }
 
   await vault.commit();
   await refreshFromVault();
   renderAll({ ohne: ['einstellungen'] });
   banner(isEdit ? t('dialoge.ordner.meldungen.gespeichert') : t('dialoge.ordner.meldungen.angelegt'), 'success');
+  return ergebnis;
 }

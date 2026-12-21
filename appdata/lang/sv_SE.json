@@ -570,6 +570,7 @@
       "felder": {
         "name": "Namn",
         "ordner": "Mapp",
+        "neuerOrdner": "Ny mapp …",
         "tags": "Taggar (kommaseparerade)",
         "url": "URL"
       },

@@ -570,6 +570,7 @@
       "felder": {
         "name": "Nom",
         "ordner": "Dossier",
+        "neuerOrdner": "Nouveau dossier …",
         "tags": "Tags (séparés par des virgules)",
         "url": "URL"
       },

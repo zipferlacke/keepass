@@ -570,6 +570,7 @@
       "felder": {
         "name": "Name",
         "ordner": "Folder",
+        "neuerOrdner": "New folder …",
         "tags": "Tags (comma)",
         "url": "URL"
       },
