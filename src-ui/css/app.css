@@ -674,9 +674,14 @@
 
   .app-version {
     margin: 0.5rem 0 2rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
     text-align: center;
     font-size: var(--fs-100);
     color: var(--text-hover);
+
+    p { margin: 0; }
   }
 
   /* Die Begriffe hinter dem ⓘ der Verschlüsselungsstärke */

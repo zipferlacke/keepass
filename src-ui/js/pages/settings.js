@@ -267,7 +267,10 @@ function settingsMarkup() {
       </div>
     </details>
 
-    <p class="app-version" id="app-version">WKeePass</p>`
+    <div class="app-version">
+      <p id="app-version">WKeePass</p>
+      <button type="button" class="button" id="btn-update-check"><span class="msr">update</span>&nbsp;${t('updates.pruefen')}</button>
+    </div>`
 }
 
 /** Scrollt zu einem Abschnitt der Einstellungen, sodass er unter der Kopfzeile steht. */
@@ -293,6 +296,8 @@ export function renderSettings() {
   renderDatabaseSection();
   renderAndroidSection($('#android-card'));
   zeigeVersion();
+  $('#btn-update-check')?.addEventListener('click', () =>
+    import('../data/updates.js').then(m => m.pruefeAufUpdate({ manuell: true })).catch(() => {}));
 }
 
 /** Die Versionsnummer ganz unten (wie in tauri.conf.json). */

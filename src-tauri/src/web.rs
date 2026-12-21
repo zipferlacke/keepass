@@ -10,6 +10,9 @@
 //! Heimnetz und haben selbst ausgestellte Zertifikate. Da nichts Vertrauliches
 //! gesendet wird, könnte eine gefälschte Verbindung höchstens ein falsches Icon
 //! liefern.
+//!
+//! Ausnahme ist [`get_geprueft`] für feste Adressen des Projekts
+//! (Versionshinweise): dort mit Zertifikatsprüfung.
 
 use std::time::Duration;
 
@@ -82,6 +85,25 @@ pub fn get(url: &str, limit: u64) -> Result<Antwort, Fehler> {
         .map_err(|e| Fehler::Antwort(e.to_string()))?;
 
     Ok(Antwort { url, typ, body })
+}
+
+/// Lädt `url` mit Zertifikatsprüfung, höchstens `limit` Bytes.
+pub fn get_geprueft(url: &str, limit: u64) -> Result<Vec<u8>, Fehler> {
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(8)))
+        .max_redirects(3)
+        .http_status_as_error(false)
+        .build()
+        .into();
+    let mut res = agent.get(url).call().map_err(|e| Fehler::Netz(e.to_string()))?;
+    if !res.status().is_success() {
+        return Err(Fehler::Antwort(format!("HTTP {}", res.status())));
+    }
+    res.body_mut()
+        .with_config()
+        .limit(limit)
+        .read_to_vec()
+        .map_err(|e| Fehler::Antwort(e.to_string()))
 }
 
 /* =========================================================

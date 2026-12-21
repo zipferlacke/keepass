@@ -182,6 +182,21 @@ pub async fn fetch_page_title(url: String) -> Result<Option<String>, String> {
     .map_err(|e| e.to_string())?
 }
 
+/// Die Versionshinweise (appdata/messages.json), wie sie auf der Webseite liegen.
+const VERSIONSHINWEISE: &str = "https://wuefl.de/wkeepass/demo/appdata/messages.json";
+
+/// Lädt die Versionshinweise von der Webseite, für den Hinweis auf eine neue
+/// Version. Der Abruf läuft in Rust, da die Webseite keinen CORS-Kopf sendet.
+#[tauri::command]
+pub async fn release_notes() -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let body = crate::web::get_geprueft(VERSIONSHINWEISE, 1024 * 1024).map_err(|e| e.to_string())?;
+        serde_json::from_slice(&body).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 /// Was auf Android eingerichtet ist: Autofill, Passkeys, Kamera.
 ///
 /// `{ autofill: {moeglich, aktiv}, passkeys: {…}, kamera: {…, gesperrt} }`,

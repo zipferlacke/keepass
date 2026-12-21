@@ -1350,9 +1350,13 @@
   "updates": {
     "titel": "Ny versjon {version}",
     "text": "WKeePass {version} er ute – du bruker {aktuell}.",
-    "neu": "Dette er nytt:",
+    "neuIn": "Nytt i {version}:",
     "playStore": "Åpne Play Butikk",
     "github": "Til nedlasting",
-    "spaeter": "Senere"
+    "spaeter": "Senere",
+    "pruefen": "Se etter oppdateringer",
+    "aktuell": "Du bruker den nyeste versjonen ({version}).",
+    "fehler": "Kunne ikke se etter en ny versjon akkurat nå.",
+    "nurApp": "Bare den installerte appen ser etter oppdateringer."
   }
 }

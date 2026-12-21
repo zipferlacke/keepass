@@ -207,8 +207,11 @@ macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, da
 noch nicht signiert.
 
 Die App fragt nach dem Entsperren höchstens einmal am Tag bei GitHub nach dem neuesten Release
-(`data/updates.js`, abschaltbar unter Einstellungen → Prüfungen). Ist es neuer, verweist ein Dialog unter
-Android in den Play Store, sonst auf das Release bei GitHub.
+(`data/updates.js`, abschaltbar unter Einstellungen → Prüfungen; ganz unten in den Einstellungen auch von Hand).
+Ist es neuer, verweist ein Dialog unter Android in den Play Store, sonst auf das Release bei GitHub. Die
+Änderungen darin stammen aus `appdata/messages.json` auf der Webseite
+(`wuefl.de/wkeepass/demo/appdata/messages.json`, abgelegt von `tools/demo-web.sh`), und zwar nur bis zur
+Version, die es bei GitHub schon gibt.
 
 ## Lizenz
 

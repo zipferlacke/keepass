@@ -10,7 +10,8 @@
 # ist alles wie vorher.
 #
 # Kopiert wird src-ui mit den Bibliotheken als echte Dateien (lokal ist
-# libs/ ein Symlink), dazu ein Hinweis oben auf der Seite.
+# libs/ ein Symlink), dazu ein Hinweis oben auf der Seite und
+# appdata/messages.json.
 
 set -euo pipefail
 
@@ -30,6 +31,11 @@ rsync -aL --delete --delete-excluded \
   --exclude 'libs/*/appdata' \
   --exclude 'libs/*/index.html' --exclude 'libs/*/*/index.html' --exclude 'libs/*/*/demo.html' \
   "$QUELLE/" "$ZIEL/"
+
+# Die Versionshinweise: Die App holt sie von hier für den Hinweis auf eine
+# neue Version (system.rs, VERSIONSHINWEISE).
+mkdir -p "$ZIEL/appdata"
+cp "$QUELLE/../appdata/messages.json" "$ZIEL/appdata/messages.json"
 
 python3 - "$ZIEL/index.html" <<'PY'
 import sys

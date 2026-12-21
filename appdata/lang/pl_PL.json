@@ -1390,9 +1390,13 @@
   "updates": {
     "titel": "Nowa wersja {version}",
     "text": "Ukazał się WKeePass {version} – używasz {aktuell}.",
-    "neu": "Co nowego:",
+    "neuIn": "Nowości w {version}:",
     "playStore": "Otwórz Sklep Play",
     "github": "Do pobrania",
-    "spaeter": "Później"
+    "spaeter": "Później",
+    "pruefen": "Sprawdź aktualizacje",
+    "aktuell": "Używasz najnowszej wersji ({version}).",
+    "fehler": "Nie udało się teraz sprawdzić, czy jest nowa wersja.",
+    "nurApp": "Aktualizacje sprawdza tylko zainstalowana aplikacja."
   }
 }

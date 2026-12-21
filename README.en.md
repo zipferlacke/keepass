@@ -206,8 +206,10 @@ macOS therefore does not open it by itself on first launch: open it once, then c
 “System Settings → Privacy & Security”. The Windows build is not signed yet.
 
 After unlocking, the app asks GitHub at most once a day for the latest release (`data/updates.js`, can be
-turned off under Settings → Checks). If it is newer, a dialog points to the Play Store on Android and to
-the GitHub release elsewhere.
+turned off under Settings → Checks; also by hand at the very bottom of the settings). If it is newer, a dialog
+points to the Play Store on Android and to the GitHub release elsewhere. The changes it lists come from
+`appdata/messages.json` on the website (`wuefl.de/wkeepass/demo/appdata/messages.json`, placed there by
+`tools/demo-web.sh`), and only up to the version GitHub already has.
 
 ## Licence
 

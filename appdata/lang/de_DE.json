@@ -1350,9 +1350,13 @@
   "updates": {
     "titel": "Neue Version {version}",
     "text": "WKeePass {version} ist erschienen – du nutzt {aktuell}.",
-    "neu": "Das ist neu:",
+    "neuIn": "Neu in {version}:",
     "playStore": "Zum Play Store",
     "github": "Zum Download",
-    "spaeter": "Später"
+    "spaeter": "Später",
+    "pruefen": "Nach Updates suchen",
+    "aktuell": "Du nutzt die neueste Version ({version}).",
+    "fehler": "Ob es eine neue Version gibt, ließ sich gerade nicht prüfen.",
+    "nurApp": "Nach Updates sucht nur die installierte App."
   }
 }

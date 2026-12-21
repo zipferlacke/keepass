@@ -1350,9 +1350,13 @@
   "updates": {
     "titel": "New version {version}",
     "text": "WKeePass {version} is out – you are using {aktuell}.",
-    "neu": "What’s new:",
+    "neuIn": "New in {version}:",
     "playStore": "Open Play Store",
     "github": "Go to download",
-    "spaeter": "Later"
+    "spaeter": "Later",
+    "pruefen": "Check for updates",
+    "aktuell": "You are using the latest version ({version}).",
+    "fehler": "Could not check for a new version right now.",
+    "nurApp": "Only the installed app checks for updates."
   }
 }
