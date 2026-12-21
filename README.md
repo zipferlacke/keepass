@@ -206,6 +206,10 @@ macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, da
 „Systemeinstellungen → Datenschutz & Sicherheit“ auf „Dennoch öffnen“ klicken. Die Windows-Fassung ist
 noch nicht signiert.
 
+Die App fragt nach dem Entsperren höchstens einmal am Tag bei GitHub nach dem neuesten Release
+(`data/updates.js`, abschaltbar unter Einstellungen → Prüfungen). Ist es neuer, verweist ein Dialog unter
+Android in den Play Store, sonst auf das Release bei GitHub.
+
 ## Lizenz
 
 Apache License 2.0 — siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).

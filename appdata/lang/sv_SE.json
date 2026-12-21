@@ -951,7 +951,9 @@
       "woechentlich": "Varje vecka",
       "aus": "Av",
       "loeschlinks": "Anvisningar för att ta bort gamla konton",
-      "loeschlinksHinweis": "Hämtar den offentliga listan från JustDeleteMe (justdeleteme.xyz) med länkar till borttagningssidan hos många tjänster. Ingen får veta vilka tjänster du använder; inget tas någonsin bort av sig självt."
+      "loeschlinksHinweis": "Hämtar den offentliga listan från JustDeleteMe (justdeleteme.xyz) med länkar till borttagningssidan hos många tjänster. Ingen får veta vilka tjänster du använder; inget tas någonsin bort av sig självt.",
+      "updates": "Leta efter nya versioner",
+      "updatesHinweis": "Frågar GitHub en gång om dagen efter den senaste versionen. GitHub ser din IP-adress; inget annat skickas."
     },
     "appEntsperren": {
       "einleitung": "Vad den här enheten erbjuder för upplåsning. Vilka av dem en databas får använda bestämmer du per databas: Databas → Upplåsning av den här databasen.",
@@ -1283,6 +1285,8 @@
       "emailHinweis": "XposedOrNot: E-postadresserna från dina poster skickas till den tjänsten.",
       "loeschlinks": "Anvisningar för att ta bort gamla konton",
       "loeschlinksHinweis": "Hämtar den offentliga listan från JustDeleteMe så att säkerhetskontrollen kan länka till tjänstens borttagningssida för länge oanvända konton. Hela listan hämtas – ingen får veta vilka tjänster du använder.",
+      "updates": "Leta efter nya versioner",
+      "updatesHinweis": "Frågar GitHub en gång om dagen efter den senaste versionen. GitHub ser din IP-adress; inget annat skickas.",
       "spaeter": "Allt kan ändras senare i inställningarna.",
       "uebernehmen": "Använd"
     }
@@ -1342,5 +1346,12 @@
       "notizConfirm": "Ett knapptryck räcker — Avbryt eller Använd, utan bevis.",
       "notizIdentify": "PIN-kod, huvudlösenord eller fingeravtryck. Hur länge det sedan inte frågas igen anges i inställningarna."
     }
+  },
+  "updates": {
+    "titel": "Ny version {version}",
+    "text": "WKeePass {version} har släppts – du använder {aktuell}.",
+    "playStore": "Öppna Play Butik",
+    "github": "Till nedladdning",
+    "spaeter": "Senare"
   }
 }

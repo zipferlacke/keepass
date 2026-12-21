@@ -205,6 +205,10 @@ The macOS build is ad-hoc signed, without a certificate from Apple (`bundle.macO
 macOS therefore does not open it by itself on first launch: open it once, then click “Open Anyway” under
 “System Settings → Privacy & Security”. The Windows build is not signed yet.
 
+After unlocking, the app asks GitHub at most once a day for the latest release (`data/updates.js`, can be
+turned off under Settings → Checks). If it is newer, a dialog points to the Play Store on Android and to
+the GitHub release elsewhere.
+
 ## Licence
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

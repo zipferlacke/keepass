@@ -951,7 +951,9 @@
       "woechentlich": "Wöchentlich",
       "aus": "Aus",
       "loeschlinks": "Löschanleitungen für alte Konten",
-      "loeschlinksHinweis": "Lädt die öffentliche Liste von JustDeleteMe (justdeleteme.xyz) mit Links zur Löschseite vieler Dienste. Welche Dienste du nutzt, erfährt dabei niemand; gelöscht wird nie etwas von selbst."
+      "loeschlinksHinweis": "Lädt die öffentliche Liste von JustDeleteMe (justdeleteme.xyz) mit Links zur Löschseite vieler Dienste. Welche Dienste du nutzt, erfährt dabei niemand; gelöscht wird nie etwas von selbst.",
+      "updates": "Nach neuen Versionen sehen",
+      "updatesHinweis": "Fragt einmal am Tag bei GitHub nach dem neuesten Release. GitHub sieht dabei deine IP-Adresse, sonst geht nichts hinaus."
     },
     "appEntsperren": {
       "einleitung": "Was dieses Gerät zum Entsperren anbietet. Welche davon eine Datenbank nutzen darf, legst du je Datenbank fest: Datenbank → Entsperren dieser Datenbank.",
@@ -1283,6 +1285,8 @@
       "emailHinweis": "XposedOrNot: Die E-Mail-Adressen aus deinen Einträgen werden an diesen Dienst geschickt.",
       "loeschlinks": "Löschanleitungen für alte Konten",
       "loeschlinksHinweis": "Lädt die öffentliche Liste von JustDeleteMe, damit der Sicherheitscheck bei lange ungenutzten Konten auf die Löschseite des Dienstes verlinken kann. Abgerufen wird die ganze Liste – welche Dienste du nutzt, erfährt niemand.",
+      "updates": "Nach neuen Versionen sehen",
+      "updatesHinweis": "Fragt einmal am Tag bei GitHub nach dem neuesten Release. GitHub sieht dabei deine IP-Adresse, sonst geht nichts hinaus.",
       "spaeter": "Alles lässt sich später in den Einstellungen ändern.",
       "uebernehmen": "Übernehmen"
     }
@@ -1342,5 +1346,12 @@
       "notizConfirm": "Ein Knopfdruck genügt — Abbrechen oder Übernehmen, ohne Nachweis.",
       "notizIdentify": "PIN, Master-Passwort oder Fingerabdruck. Wie lange danach nicht erneut gefragt wird, steht in den Einstellungen."
     }
+  },
+  "updates": {
+    "titel": "Neue Version {version}",
+    "text": "WKeePass {version} ist erschienen – du nutzt {aktuell}.",
+    "playStore": "Zum Play Store",
+    "github": "Zum Download",
+    "spaeter": "Später"
   }
 }

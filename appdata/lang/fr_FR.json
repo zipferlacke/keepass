@@ -951,7 +951,9 @@
       "woechentlich": "Toutes les semaines",
       "aus": "Désactivé",
       "loeschlinks": "Guides de suppression pour les anciens comptes",
-      "loeschlinksHinweis": "Télécharge la liste publique de JustDeleteMe (justdeleteme.xyz) avec les liens vers la page de suppression de nombreux services. Personne ne sait quels services vous utilisez ; rien n’est jamais supprimé automatiquement."
+      "loeschlinksHinweis": "Télécharge la liste publique de JustDeleteMe (justdeleteme.xyz) avec les liens vers la page de suppression de nombreux services. Personne ne sait quels services vous utilisez ; rien n’est jamais supprimé automatiquement.",
+      "updates": "Rechercher les nouvelles versions",
+      "updatesHinweis": "Demande une fois par jour à GitHub la dernière version. GitHub voit ton adresse IP ; rien d’autre n’est envoyé."
     },
     "appEntsperren": {
       "einleitung": "Ce que cet appareil propose pour le déverrouillage. Vous choisissez pour chaque base de données lesquelles elle peut utiliser : Base de données → Déverrouillage de cette base de données.",
@@ -1283,6 +1285,8 @@
       "emailHinweis": "XposedOrNot : les adresses e-mail de vos entrées sont envoyées à ce service.",
       "loeschlinks": "Guides de suppression pour les anciens comptes",
       "loeschlinksHinweis": "Télécharge la liste publique de JustDeleteMe afin que le contrôle de sécurité puisse renvoyer, pour les comptes inutilisés depuis longtemps, vers la page de suppression du service. Toute la liste est récupérée — personne ne sait quels services vous utilisez.",
+      "updates": "Rechercher les nouvelles versions",
+      "updatesHinweis": "Demande une fois par jour à GitHub la dernière version. GitHub voit ton adresse IP ; rien d’autre n’est envoyé.",
       "spaeter": "Tout peut être modifié plus tard dans les paramètres.",
       "uebernehmen": "Appliquer"
     }
@@ -1342,5 +1346,12 @@
       "notizConfirm": "Un simple appui suffit — Annuler ou Appliquer, sans preuve.",
       "notizIdentify": "PIN, mot de passe principal ou empreinte digitale. La durée pendant laquelle on ne redemande pas ensuite se règle dans les paramètres."
     }
+  },
+  "updates": {
+    "titel": "Nouvelle version {version}",
+    "text": "WKeePass {version} est disponible – tu utilises {aktuell}.",
+    "playStore": "Ouvrir le Play Store",
+    "github": "Vers le téléchargement",
+    "spaeter": "Plus tard"
   }
 }
