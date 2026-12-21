@@ -1,40 +1,56 @@
 <de-DE>
-• Konflikte: Die App fragt nur noch, wenn es wirklich etwas zu entscheiden gibt – verschiedene Felder führt sie selbst zusammen
-• Im Konfliktdialog wählst du je Feld, welcher Wert gelten soll
-• Fix: Der Abgleich blieb hängen, wenn ein Ordner auf zwei Geräten verschieden gespeichert war
+• Neuer Ordner direkt beim Anlegen eines Eintrags
+• Leere Ordner stehen überall, auch unter Dateien und Passkeys
+• Laufender TOTP-Code mit Restzeit direkt im Eintrag
+• Hinweis auf neue Versionen, auch von Hand in den Einstellungen
+• Fix: Der Papierkorb erschien zusätzlich als leerer Ordner
 </de-DE>
 <en-GB>
-• Conflicts: the app only asks when there is really something to decide – different fields are merged automatically
-• In the conflict dialog you choose for each field which value applies
-• Fix: syncing got stuck when a folder was saved differently on two devices
+• New folder straight from creating an entry
+• Empty folders show everywhere, including Files and Passkeys
+• Live TOTP code with time left right in the entry
+• Notice about new versions, also by hand in the settings
+• Fix: the recycle bin also showed up as an empty folder
 </en-GB>
 <en-US>
-• Conflicts: the app only asks when there is really something to decide – different fields are merged automatically
-• In the conflict dialog you choose for each field which value applies
-• Fix: syncing got stuck when a folder was saved differently on two devices
+• New folder straight from creating an entry
+• Empty folders show everywhere, including Files and Passkeys
+• Live TOTP code with time left right in the entry
+• Notice about new versions, also by hand in the settings
+• Fix: the recycle bin also showed up as an empty folder
 </en-US>
 <fr-FR>
-• Conflits : l’app ne demande plus que s’il y a vraiment un choix à faire – les champs différents sont fusionnés automatiquement
-• Dans la fenêtre de conflit, vous choisissez la valeur à conserver pour chaque champ
-• Correctif : la synchronisation restait bloquée quand un dossier était enregistré différemment sur deux appareils
+• Nouveau dossier directement depuis la création d’une entrée
+• Les dossiers vides apparaissent partout, aussi dans Fichiers et Passkeys
+• Code TOTP en cours avec le temps restant, directement dans l’entrée
+• Avis de nouvelle version, aussi manuellement dans les réglages
+• Correctif : la corbeille apparaissait aussi comme dossier vide
 </fr-FR>
 <da-DK>
-• Konflikter: Appen spørger kun, når der virkelig er noget at vælge – forskellige felter flettes automatisk
-• I konfliktdialogen vælger du for hvert felt, hvilken værdi der gælder
-• Rettelse: Synkroniseringen gik i stå, når en mappe var gemt forskelligt på to enheder
+• Ny mappe direkte, når du opretter en post
+• Tomme mapper vises overalt, også under Filer og Adgangsnøgler
+• Aktuel TOTP-kode med resterende tid direkte i posten
+• Besked om nye versioner, også manuelt i indstillingerne
+• Rettelse: Papirkurven blev også vist som en tom mappe
 </da-DK>
 <no-NO>
-• Konflikter: Appen spør bare når det virkelig er noe å avgjøre – ulike felt flettes automatisk
-• I konfliktdialogen velger du for hvert felt hvilken verdi som gjelder
-• Rettelse: Synkroniseringen stoppet opp når en mappe var lagret forskjellig på to enheter
+• Ny mappe rett fra opprettingen av en oppføring
+• Tomme mapper vises overalt, også under Filer og Passnøkler
+• Gjeldende TOTP-kode med gjenværende tid rett i oppføringen
+• Melding om nye versjoner, også manuelt i innstillingene
+• Rettelse: Papirkurven ble også vist som en tom mappe
 </no-NO>
 <pl-PL>
-• Konflikty: aplikacja pyta tylko wtedy, gdy naprawdę trzeba coś rozstrzygnąć – różne pola łączy sama
-• W oknie konfliktu wybierasz dla każdego pola, która wartość obowiązuje
-• Poprawka: synchronizacja zawieszała się, gdy folder był zapisany inaczej na dwóch urządzeniach
+• Nowy folder od razu przy tworzeniu wpisu
+• Puste foldery widać wszędzie, także w Plikach i Kluczach dostępu
+• Bieżący kod TOTP z pozostałym czasem bezpośrednio we wpisie
+• Powiadomienie o nowych wersjach, także ręcznie w ustawieniach
+• Poprawka: kosz pojawiał się też jako pusty folder
 </pl-PL>
 <sv-SE>
-• Konflikter: appen frågar bara när det verkligen finns något att avgöra – olika fält slås ihop automatiskt
-• I konfliktdialogen väljer du för varje fält vilket värde som gäller
-• Rättning: synkroniseringen fastnade när en mapp hade sparats olika på två enheter
+• Ny mapp direkt när du skapar en post
+• Tomma mappar syns överallt, även under Filer och Nycklar
+• Aktuell TOTP-kod med återstående tid direkt i posten
+• Meddelande om nya versioner, även manuellt i inställningarna
+• Åtgärd: Papperskorgen visades också som en tom mapp
 </sv-SE>

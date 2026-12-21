@@ -252,7 +252,7 @@ Auswertung   vault_strength{token} · vault_hash_prefix{token}
 
 Anhänge      vault_attachment{ref} · vault_store_attachment{name,type,dataUrl}
 
-System       pick_database_file · fetch_page_title{url}
+System       pick_database_file · fetch_page_title{url} · release_notes
              settings_read · settings_write{json}
 
 QR           decode_qr_bytes · decode_qr_rgba · decode_qr_path
