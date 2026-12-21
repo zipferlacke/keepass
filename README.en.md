@@ -145,6 +145,7 @@ the file cannot be read at the moment, nothing is written — the changes stay i
 | Del            | Delete entry, with confirmation                                                         |
 | Ctrl+X, Ctrl+V | Cut entry, paste into the folder of the selected row (also in the context menu)         |
 | Esc            | Discard what was cut, otherwise clear the search                                        |
+| Enter (locked) | On the lock screen: unlock (device key or unlock dialog)                                |
 
 If a dialog is open or the caret is in another field, the keys belong to that field.
 

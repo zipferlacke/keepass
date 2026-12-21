@@ -145,6 +145,7 @@ sich die Datei gerade nicht lesen, wird nicht geschrieben — die Änderungen bl
 | Entf           | Eintrag löschen, mit Rückfrage                                                          |
 | Strg+X, Strg+V | Eintrag ausschneiden, in den Ordner der markierten Zeile einfügen (auch im Kontextmenü) |
 | Esc            | Ausgeschnittenes verwerfen, sonst die Suche leeren                                      |
+| Enter (gesperrt) | auf dem Sperrbildschirm: entsperren (Geräteschlüssel oder Entsperr-Dialog)            |
 
 Ist ein Dialog offen oder steht die Schreibmarke in einem anderen Feld, gehören die Tasten dem Feld.
 
