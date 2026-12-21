@@ -940,6 +940,24 @@
     .dlg-section-body { padding: 0.85rem; }
   }
 
+  /* Laufender TOTP-Code im Eintragsdialog */
+  .dlg-totp-hint,
+  .dlg-totp-code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+  .dlg-totp-hint { font-size: var(--fs-200); color: var(--clr-primary-900); }
+  .dlg-totp-now {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+
+    .dlg-totp-code { font-size: var(--fs-500); font-weight: var(--fw-700); }
+    .dlg-totp-sec { color: var(--text-hover); font-size: var(--fs-100); margin-inline-end: auto; }
+  }
+
   /* Anhänge */
   .attachment-grid {
     display: grid;

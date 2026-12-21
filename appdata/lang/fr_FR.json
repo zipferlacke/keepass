@@ -598,6 +598,7 @@
         "titel": "TOTP",
         "eingerichtet": "configuré",
         "nichtEingerichtet": "non configuré",
+        "aktuellerCode": "Code actuel",
         "secret": "Secret (Base32) ou URI otpauth://",
         "scanKamera": "Scanner un code QR",
         "scanBild": "Code QR depuis une image",

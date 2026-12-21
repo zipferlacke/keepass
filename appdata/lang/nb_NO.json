@@ -598,6 +598,7 @@
         "titel": "TOTP",
         "eingerichtet": "satt opp",
         "nichtEingerichtet": "ikke satt opp",
+        "aktuellerCode": "Gjeldende kode",
         "secret": "Secret (Base32) eller otpauth://-URI",
         "scanKamera": "Skann QR-kode",
         "scanBild": "QR-kode fra bilde",

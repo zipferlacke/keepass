@@ -30,6 +30,7 @@ import { zeichne, renderAll, refreshFromVault } from '../core/render.js';
 import { isTauri, listen } from '../core/platform.js';
 import { t, gebiet } from '../core/i18n.js';
 import { openFolderDialog } from './folder.js';
+import { tickTotp } from '../pages/totp.js';
 
 /* =========================================================
    Eintrags-Dialog
@@ -80,6 +81,8 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
   const prefilled = { password: Boolean(prefill.password), totp: Boolean(prefill.totpSecret) };
 
   const tc = e.totpConfig ?? { digits: 6, period: 30, algorithm: 'SHA1' };
+  // Der laufende Code kommt aus dem Kern und braucht ein gespeichertes Secret.
+  const zeigtCode = Boolean(e.id && e.hasTotp && e.totpToken);
   const strength = e.id ? state.strength.get(e.id) : null;
 
   const content = `
@@ -156,8 +159,15 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
 
     <!-- ===== TOTP ===== -->
     <details class="dlg-section" data-only="full" ${e.hasTotp || prefilled.totp ? 'open' : ''}>
-      <summary><span class="msr">timer</span>${t('dialoge.eintrag.totp.titel')}<span class="dlg-section-hint">${e.hasTotp ? t('dialoge.eintrag.totp.eingerichtet') : t('dialoge.eintrag.totp.nichtEingerichtet')}</span></summary>
+      <summary><span class="msr">timer</span>${t('dialoge.eintrag.totp.titel')}<span class="dlg-section-hint">${zeigtCode
+        ? `<span class="dlg-totp-hint" data-totp="${e.id}">······</span>`
+        : (e.hasTotp ? t('dialoge.eintrag.totp.eingerichtet') : t('dialoge.eintrag.totp.nichtEingerichtet'))}</span></summary>
       <div class="dlg-section-body">
+        ${zeigtCode ? `<div class="dlg-totp-now">
+          <span class="dlg-totp-code" data-totp="${e.id}" title="${t('dialoge.eintrag.totp.aktuellerCode')}">······</span>
+          <span class="dlg-totp-sec"><span data-sec="${e.id}"></span>&nbsp;s</span>
+          <button type="button" class="button" data-shape="round" id="dlg-copy-totp" title="${t('dialoge.eintrag.allgemein.kopieren')}"><span class="msr">content_copy</span></button>
+        </div>` : ''}
         <div class="dlg-field">
           <label for="fld-totp">${t('dialoge.eintrag.totp.secret')}</label>
           <div class="dlg-input-row">
@@ -320,6 +330,7 @@ function wireEntryDialog(entry, prefilled = {}, mode = 'full') {
   if (!pw) return;
 
   wireOrdnerAuswahl();
+  wireTotpCode(entry);
 
   setEntryMode(mode);
   document.querySelectorAll('.mode-switch [data-mode]').forEach(btn =>
@@ -420,6 +431,20 @@ function ordnerAuswahl(aktuell) {
   const alle = vault.folders().filter(Boolean);
   if (aktuell && !alle.includes(aktuell)) alle.unshift(aktuell);
   return alle.length ? alle : ['Allgemein'];
+}
+
+/** Aktueller TOTP-Code im Dialog: sofort füllen, Knopf kopiert ihn. */
+function wireTotpCode(entry) {
+  const knopf = document.getElementById('dlg-copy-totp');
+  if (!knopf) return;
+  tickTotp();
+  knopf.addEventListener('click', ev => {
+    ev.preventDefault();
+    const code = state.codes.get(entry.id)?.code;
+    if (!code) return;
+    markUsed(entry.id);
+    copyPlain(code, t('totp.kopiert'));
+  });
 }
 
 /**

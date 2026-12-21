@@ -598,6 +598,7 @@
         "titel": "TOTP",
         "eingerichtet": "inställd",
         "nichtEingerichtet": "inte inställd",
+        "aktuellerCode": "Aktuell kod",
         "secret": "Hemlighet (Base32) eller otpauth://-URI",
         "scanKamera": "Skanna QR-kod",
         "scanBild": "QR-kod från bild",
