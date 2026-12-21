@@ -1350,6 +1350,7 @@
   "updates": {
     "titel": "Ny version {version}",
     "text": "WKeePass {version} er udkommet – du bruger {aktuell}.",
+    "neu": "Det er nyt:",
     "playStore": "Åbn Play Butik",
     "github": "Til download",
     "spaeter": "Senere"

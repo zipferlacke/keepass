@@ -2,7 +2,7 @@
  * data/updates.js — Versionsvergleich für den Hinweis auf neue Versionen.
  */
 import { pruefe, gleich, wahr } from '../lib/pruef.js';
-import { vergleicheVersionen } from '/src-ui/js/data/updates.js';
+import { vergleicheVersionen, aenderungenAus } from '/src-ui/js/data/updates.js';
 
 pruefe('neuere Version ist größer', () => {
   wahr(vergleicheVersionen('1.3.2', '1.3.1') > 0);
@@ -17,4 +17,10 @@ pruefe('ältere Version ist kleiner', () => {
 pruefe('führendes v und gleiche Version', () => {
   gleich(vergleicheVersionen('v1.3.1', '1.3.1'), 0);
   gleich(vergleicheVersionen('1.3', '1.3.0'), 0);
+});
+
+pruefe('Änderungen aus dem Release-Text', () => {
+  gleich(aenderungenAus('- Erstens\n- Zweitens\n\nkein Punkt\n* Drittens'), ['Erstens', 'Zweitens', 'Drittens']);
+  gleich(aenderungenAus(null), []);
+  gleich(aenderungenAus('- a\n- b\n- c', 2), ['a', 'b']);
 });

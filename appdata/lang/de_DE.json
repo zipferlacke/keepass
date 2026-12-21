@@ -1350,6 +1350,7 @@
   "updates": {
     "titel": "Neue Version {version}",
     "text": "WKeePass {version} ist erschienen – du nutzt {aktuell}.",
+    "neu": "Das ist neu:",
     "playStore": "Zum Play Store",
     "github": "Zum Download",
     "spaeter": "Später"

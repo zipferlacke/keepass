@@ -940,6 +940,14 @@
     .dlg-section-body { padding: 0.85rem; }
   }
 
+  /* Änderungen im Hinweis auf eine neue Version */
+  .update-changes {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
   /* Laufender TOTP-Code im Eintragsdialog */
   .dlg-totp-hint,
   .dlg-totp-code {

@@ -3,8 +3,9 @@
  *
  * Fragt höchstens einmal am Tag bei GitHub nach dem neuesten Release
  * (`releases/latest`, ohne Vorabversionen) und vergleicht dessen Tag mit der
- * eigenen Version. Ist es neuer, erscheint ein Dialog mit dem Weg zum Update:
- * unter Android in den Play Store, sonst zum Release auf GitHub.
+ * eigenen Version. Ist es neuer, erscheint ein Dialog mit den Änderungen aus
+ * dem Release-Text und dem Weg zum Update: unter Android in den Play Store,
+ * sonst zum Release auf GitHub.
  *
  * Läuft nur in der App (Tauri) und nur mit `updates.check`. Gesendet wird
  * eine einfache GET-Anfrage ohne Inhalte aus der Datenbank.
@@ -37,6 +38,20 @@ export function vergleicheVersionen(a, b) {
   return 0;
 }
 
+/**
+ * Die Änderungen aus dem Release-Text: Er entsteht aus dem obersten Eintrag
+ * von appdata/messages.json, eine Zeile „- …“ je Änderung. Höchstens
+ * `max` Punkte, als reiner Text.
+ */
+export function aenderungenAus(body, max = 8) {
+  return String(body ?? '').split(/\r?\n/)
+    .map(z => z.trim())
+    .filter(z => /^[-*]\s+/.test(z))
+    .map(z => z.replace(/^[-*]\s+/, ''))
+    .filter(Boolean)
+    .slice(0, max);
+}
+
 /** Fragt bei GitHub nach und zeigt bei einer neueren Version den Dialog. */
 export async function pruefeAufUpdate() {
   if (!isTauri || !settings.get('updates.check', true)) return;
@@ -59,10 +74,13 @@ export async function pruefeAufUpdate() {
   await settings.set('updates.lastCheck', Date.now(), { silent: true });
   if (vergleicheVersionen(neu, eigene) <= 0) return;
 
+  const aenderungen = aenderungenAus(release.body);
   const ziel = isMobile ? PLAY_STORE : (String(release.html_url ?? '').startsWith('https://') ? release.html_url : RELEASES);
   const res = await dialog({
     title: t('updates.titel', { version: esc(neu) }),
-    content: `<p>${t('updates.text', { version: esc(neu), aktuell: esc(eigene) })}</p>`,
+    content: `<p>${t('updates.text', { version: esc(neu), aktuell: esc(eigene) })}</p>${aenderungen.length
+      ? `<p><strong>${t('updates.neu')}</strong></p><ul class="update-changes">${aenderungen.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`
+      : ''}`,
     confirmText: isMobile ? t('updates.playStore') : t('updates.github'),
     cancelText: t('updates.spaeter')
   });
