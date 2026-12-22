@@ -1201,7 +1201,7 @@
         {
           "type": "stack",
           "left": 6,
-          "right": 66,
+          "right": 69,
           "top": 0,
           "bottom": 0,
           "items": [
@@ -1261,7 +1261,7 @@
         {
           "type": "phone",
           "screen": "../appdata/screenshots/{lang}/narrow-8_light.png",
-          "left": 30,
+          "left": 34,
           "top": 14,
           "height": 76
         }
