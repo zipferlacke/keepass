@@ -1,0 +1,5 @@
+• Ny mappe rett fra opprettingen av en oppføring
+• Tomme mapper vises overalt, også under Filer og Passnøkler
+• Gjeldende TOTP-kode med gjenværende tid rett i oppføringen
+• Melding om nye versjoner, også manuelt i innstillingene
+• Rettelse: Papirkurven ble også vist som en tom mappe

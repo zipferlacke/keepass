@@ -75,5 +75,6 @@ modules:
           - .git
           - .flatpak-builder
           - flatpak-build
-          - appdata/werbung
+          - appdata/store
+          - appdata/screenshots
           - keepass-android

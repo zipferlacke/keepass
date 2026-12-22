@@ -5,6 +5,8 @@
 #
 #   tests/lib/lauf.sh <pfad-ab-projektwurzel> <wartesekunden> [bild.png] [breite] [hoehe]
 #
+# SPRACHE (z. B. SPRACHE=en-GB) setzt die Sprache des Browsers.
+#
 # Firefox beendet sich nur nach einem Screenshot; das Bild entsteht deshalb
 # immer und wird verworfen, wenn keines gewünscht ist.
 set -euo pipefail
@@ -21,6 +23,10 @@ port="${PORT:-8749}"
 profil="$(mktemp -d)"
 protokoll="$(mktemp)"
 knipsziel="${bild:-$(mktemp -u --suffix=.png)}"
+
+if [ -n "${SPRACHE:-}" ]; then
+  printf 'user_pref("intl.accept_languages", "%s");\n' "$SPRACHE" >"$profil/user.js"
+fi
 
 # Beendet einen Server aus einem abgebrochenen Lauf, der den Port belegt.
 pkill -f "server[.]py $port" 2>/dev/null || true

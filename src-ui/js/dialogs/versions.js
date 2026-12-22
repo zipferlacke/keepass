@@ -10,7 +10,7 @@ import { dialog, banner, closeHostDialog, zurueckZu } from '../ui/libs.js';
 import { $, esc } from '../core/state.js';
 import { t } from '../core/i18n.js';
 import { renderAll, refreshFromVault } from '../core/render.js';
-import { zeitLabel } from '../core/entries.js';
+import { zeitLabel, imPapierkorb, ordnerAnzeige } from '../core/entries.js';
 
 /* =========================================================
    Versionen
@@ -51,12 +51,18 @@ function art(kind) {
   }
 }
 
+/** Alter oder neuer Wert eines Felds; Ordnerpfade in der Anzeigeform. */
+function feldWert(f, wert) {
+  if (!wert) return '—';
+  return f.name === 'Ordner' ? ordnerAnzeige(wert) : wert;
+}
+
 /** „geändert", „neu", „gelöscht" — oder genauer, wenn nur der Ordner wechselte. */
 function wasPassiert(c) {
   if (c.kind === 'geaendert' && c.fields.length === 1 && c.fields[0].name === 'Ordner') {
     const nach = c.fields[0].after ?? '';
-    if (nach === 'Papierkorb' || nach.startsWith('Papierkorb/')) return t('dialoge.versionen.passiert.papierkorb');
-    if ((c.fields[0].before ?? '').startsWith('Papierkorb')) return t('dialoge.versionen.passiert.wiederhergestellt');
+    if (imPapierkorb(nach)) return t('dialoge.versionen.passiert.papierkorb');
+    if (imPapierkorb(c.fields[0].before)) return t('dialoge.versionen.passiert.wiederhergestellt');
     return t('dialoge.versionen.passiert.verschoben');
   }
   return art(c.kind)[2];
@@ -147,12 +153,12 @@ async function openVersionChangesDialog(stand) {
     const [label, icon] = art(c.kind);
     const felder = c.fields.map(f => f.before == null && f.after == null
       ? `<li>${t('dialoge.versionen.stand.feldGeaendert', { name: esc(f.name) })}</li>`
-      : `<li>${esc(f.name)}: <del>${esc(f.before || '—')}</del> <span class="msr">arrow_forward</span> ${esc(f.after || '—')}</li>`).join('');
+      : `<li>${esc(f.name)}: <del>${esc(feldWert(f, f.before))}</del> <span class="msr">arrow_forward</span> ${esc(feldWert(f, f.after))}</li>`).join('');
     return `<div class="version-change" data-kind="${c.kind}">
       <div class="version-change-head">
         <span class="msr">${icon}</span>
         <strong>${esc(c.name || t('dialoge.versionen.ohneTitel'))}</strong>
-        <small>${esc(label)}${c.folder ? ` · ${esc(c.folder)}` : ''}${c.origin ? ` · ${esc(herkunft(c.origin))}` : ''}</small>
+        <small>${esc(label)}${c.folder ? ` · ${esc(ordnerAnzeige(c.folder))}` : ''}${c.origin ? ` · ${esc(herkunft(c.origin))}` : ''}</small>
         <button type="button" class="button" data-undo="${esc(c.id)}"
                 title="${t('dialoge.versionen.stand.zuruecknehmenTitel')}">${t('dialoge.versionen.stand.zuruecknehmen')}</button>
       </div>

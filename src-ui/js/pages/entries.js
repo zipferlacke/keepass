@@ -23,7 +23,7 @@ import { avatarMarkup, hostFromUrl } from '../core/icons.js';
 import { isTauri, isMobile, invoke } from '../core/platform.js';
 import { state, $, $$, esc, SECRET_MASK, viewTitle } from '../core/state.js';
 import { liveEntries, visibleEntries, expiryState, byId, hasFiles, isFileEntry,
-         markUsed, formatDate } from '../core/entries.js';
+         markUsed, formatDate, WURZEL, imPapierkorb, ordnerAnzeige } from '../core/entries.js';
 import { seite, zeichne, renderAll, refreshFromVault, nachStrukturaenderung } from '../core/render.js';
 import { loadAttachments, formatBytes, saveAttachment, downloadWithWarning } from '../data/attachments.js';
 import { openEntryDialog, openAttachmentViewer } from '../dialogs/entry.js';
@@ -114,7 +114,7 @@ export function showContextMenu(x, y, { entryId = null, folderPath = null } = {}
   const items = [];
 
   // Im Papierkorb: wiederherstellen oder endgültig löschen.
-  const inBin = entry?.recycled || isRecycledFolder(folder);
+  const inBin = entry?.recycled || imPapierkorb(folder);
   if (inBin) {
     if (entry) {
       items.push(
@@ -165,12 +165,7 @@ export function showContextMenu(x, y, { entryId = null, folderPath = null } = {}
   return renderContextMenu(items, x, y, { entryId, folderPath, folder });
 }
 
-/** Liegt dieser Ordner im Papierkorb? */
-function isRecycledFolder(path) {
-  return path === RECYCLE_BIN || String(path).startsWith(`${RECYCLE_BIN}/`);
-}
 
-const RECYCLE_BIN = 'Papierkorb';
 
 function renderContextMenu(items, x, y, { entryId, folderPath, folder }) {
   const menu = document.createElement('div');
@@ -207,7 +202,7 @@ async function runMenuAction(action, { entryId, folderPath, folder }) {
     case 'restore': {
       // Wiederherstellen nach „Allgemein"; KDBX speichert den ursprünglichen
       // Ordner nicht.
-      await vault.moveEntry(entryId, 'Allgemein');
+      await vault.moveEntry(entryId, WURZEL);
       await vault.commit();
       await refreshFromVault();
       renderAll({ ohne: ['einstellungen'] });
@@ -332,7 +327,7 @@ export function clearCut() {
 /** Legt das Ausgeschnittene in diesen Ordner. */
 export async function pasteInto(folder) {
   if (!state.cut.length) return banner(t('eintraege.einfuegen.nichts'), 'info', 2500);
-  if (!folder || isRecycledFolder(folder)) return banner(t('eintraege.einfuegen.nichtHier'), 'warning');
+  if (!folder || imPapierkorb(folder)) return banner(t('eintraege.einfuegen.nichtHier'), 'warning');
 
   const moving = state.cut.filter(id => byId(id) && byId(id).folder !== folder);
   state.cut = [];
@@ -550,7 +545,7 @@ function cellHtml(col, e, { iconsOn }) {
       return `<td data-col="url">${esc(e.url || '—')}</td>`;
 
     case 'folder':
-      return `<td data-col="folder">${esc(e.folder)}</td>`;
+      return `<td data-col="folder">${esc(ordnerAnzeige(e.folder))}</td>`;
 
     case 'safety': {
       const s = safetyOf(e);
@@ -683,7 +678,7 @@ function leereOrdner(list) {
     const parts = folderParts(e);
     parts.forEach((_, i) => belegt.add(parts.slice(0, i + 1).join('/')));
   }
-  return vault.folders().filter(f => f && f !== 'Allgemein' && !isRecycledFolder(f) && !belegt.has(f)
+  return vault.folders().filter(f => f && f !== WURZEL && !imPapierkorb(f) && !belegt.has(f)
     // Nur die tiefsten: „Bank/Neu" bringt „Bank" mit.
     && !vault.folders().some(g => g.startsWith(`${f}/`) && !belegt.has(g)));
 }
@@ -692,7 +687,7 @@ function leereOrdner(list) {
 const GROUP_SEP = '\x1f';
 
 function folderParts(e) {
-  return String(e.folder || 'Allgemein').split('/').map(p => p.trim()).filter(Boolean);
+  return String(e.folder || WURZEL).split('/').map(p => p.trim()).filter(Boolean);
 }
 
 /**
@@ -729,7 +724,13 @@ function decorateFolderRows(table) {
     tr.dataset.folder = folder;
     if (!content) return;
     content.dataset.dragId = `folder:${folder}`;
-    content.dataset.dragLabel = folder.split('/').pop();
+    content.dataset.dragLabel = folder === WURZEL ? ordnerAnzeige(folder) : folder.split('/').pop();
+    // Der Wurzelordner gruppiert unter seiner festen Bezeichnung und zeigt
+    // den Namen in der Sprache der Oberfläche.
+    if (folder === WURZEL) {
+      const wert = content.querySelector('.tv-group-value');
+      if (wert) wert.textContent = ordnerAnzeige(folder);
+    }
     content.dataset.dropPath = folder;
     const trail = content.querySelector('.tv-group-trail');
     if (trail && !trail.querySelector('.folder-icon')) {
@@ -916,7 +917,7 @@ export function renderFiles(host, list) {
   // Gleichnamige Einträge bleiben getrennte Gruppen.
   const names = new Map();
   for (const e of entries) names.set(e.name, (names.get(e.name) ?? 0) + 1);
-  const groupName = e => names.get(e.name) > 1 ? `${e.name} (${e.folder || 'Allgemein'})` : e.name;
+  const groupName = e => names.get(e.name) > 1 ? `${e.name} (${ordnerAnzeige(e.folder || WURZEL)})` : e.name;
 
   const levels = Math.max(1, ...entries.map(e => folderParts(e).length), ...leer.map(f => f.split('/').length));
   const entryCol = FILE_COLS + levels;

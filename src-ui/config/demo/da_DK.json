@@ -1,0 +1,43 @@
+{
+  "texte": {
+    "Arbeit": "Arbejde",
+    "Einkauf": "Indkøb",
+    "Entwicklung": "Udvikling",
+    "Freizeit": "Fritid",
+    "Privat": "Privat",
+    "Gesundheit": "Sundhed",
+    "Projektverwaltung": "Projektstyring",
+    "Paketregister": "Pakkeregister",
+    "Server-Konsole": "Serverkonsol",
+    "Ausweis & Verträge": "ID & kontrakter",
+    "Cloud-Speicher": "Cloudlager",
+    "Onlineshop": "Webshop",
+    "Auktionsplattform": "Auktionsside",
+    "Streamingdienst": "Streamingtjeneste",
+    "Spieleplattform": "Spilplatform",
+    "Altes Forum": "Gammelt forum",
+    "Impfpass": "Vaccinationskort",
+    "Arbeitsvertrag": "Ansættelseskontrakt",
+    "m.beispiel": "m.eksempel",
+    "dev-konto": "dev-konto",
+    "Ausweis-Muster.svg": "ID-eksempel.svg",
+    "Mietvertrag.md": "Lejekontrakt.md",
+    "Versicherungen.txt": "Forsikringer.txt",
+    "Grundriss.svg": "Plantegning.svg",
+    "Impfpass.md": "Vaccinationskort.md",
+    "Arbeitsvertrag.txt": "Ansaettelseskontrakt.txt",
+    "Gehaltsabrechnung-August.txt": "Lonseddel-august.txt",
+    "Demodaten": "Demodata",
+    "(Demo-Daten)": "(demodata)",
+    "Papierkorb": "Papirkurv"
+  },
+  "anhaenge": {
+    "demo-1": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 856 540\" width=\"856\" height=\"540\">\n<rect width=\"856\" height=\"540\" rx=\"36\" fill=\"#e8f3ee\"/>\n<rect x=\"0\" y=\"0\" width=\"856\" height=\"96\" rx=\"36\" fill=\"#26A269\"/><rect y=\"60\" width=\"856\" height=\"36\" fill=\"#26A269\"/>\n<text x=\"40\" y=\"62\" font-family=\"sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#fff\">EKSEMPEL-ID</text>\n<rect x=\"40\" y=\"136\" width=\"220\" height=\"280\" rx=\"16\" fill=\"#c9ddd3\"/>\n<circle cx=\"150\" cy=\"235\" r=\"58\" fill=\"#9fbfb0\"/><rect x=\"72\" y=\"310\" width=\"156\" height=\"90\" rx=\"45\" fill=\"#9fbfb0\"/>\n<g font-family=\"sans-serif\" fill=\"#1d3b2e\"><text x=\"300\" y=\"170\" font-size=\"20\" fill=\"#5b7a6b\">Navn</text><text x=\"300\" y=\"204\" font-size=\"32\" font-weight=\"700\">Max Eksempel</text>\n<text x=\"300\" y=\"260\" font-size=\"20\" fill=\"#5b7a6b\">Fødselsdato</text><text x=\"300\" y=\"292\" font-size=\"28\">01.01.1990</text>\n<text x=\"300\" y=\"348\" font-size=\"20\" fill=\"#5b7a6b\">Gyldig til</text><text x=\"300\" y=\"380\" font-size=\"28\">31.12.2034</text></g>\n<text x=\"40\" y=\"492\" font-family=\"monospace\" font-size=\"26\" fill=\"#5b7a6b\">IDD&lt;&lt;T000000000&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>\n</svg>",
+    "demo-2": "# Lejekontrakt — Lejlighed, Eksempelvej 12\n\n**Udlejer:** Eksempel Ejendomme ApS\n**Start:** 01.04.2024 · **Husleje:** 8.200 kr.\n\n## Vigtige punkter\n- Opsigelsesvarsel: 3 måneder\n- Depositum: 24.600 kr.\n- Istandsættelse: ingen pligt\n\n## Plantegning\n![Plantegning af lejligheden](Plantegning.svg)\n\n> 67 m², 2 værelser, køkken, bad — indflytningsrapporten ligger i samme post.\n",
+    "demo-3": "Forsikringer (eksempeldata)\n\nAnsvar         Nr. HP-0000-1234\nIndbo          Nr. HR-0000-5678\nSygeforsikring Medlemsnr. A000000000\n",
+    "demo-4": "# Vaccinationskort (eksempeldata)\n\n| Vaccine | Dato | Næste |\n|---|---|---|\n| Stivkrampe/difteri | 12.03.2021 | 2031 |\n| TBE | 04.05.2024 | 2027 |\n| Influenza | 15.10.2025 | Efterår 2026 |\n\n> Originalen ligger i mappen „Dokumenter“ i skrivebordet.\n",
+    "demo-5": "Ansættelseskontrakt (eksempeldata)\n\nArbejdsgiver: Eksempel ApS\nStart: 01.02.2025\nArbejdstid: 37 timer om ugen\nFerie: 30 dage\nOpsigelsesvarsel: 3 måneder til udgangen af en måned\n",
+    "demo-6": "Lønseddel august 2026 (eksempeldata)\n\nBrutto: 42.000,00 kr.\nNetto: 27.051,30 kr.\nUdbetaling: 29.08.2026\n",
+    "demo-7": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 480\" width=\"800\" height=\"480\">\n<rect width=\"800\" height=\"480\" rx=\"24\" fill=\"#f4f8f6\"/>\n<g fill=\"#ffffff\" stroke=\"#1d3b2e\" stroke-width=\"8\" stroke-linejoin=\"round\">\n<rect x=\"40\" y=\"40\" width=\"430\" height=\"250\"/>\n<rect x=\"470\" y=\"40\" width=\"290\" height=\"170\"/>\n<rect x=\"470\" y=\"210\" width=\"290\" height=\"230\"/>\n<rect x=\"40\" y=\"290\" width=\"200\" height=\"150\"/>\n<rect x=\"240\" y=\"290\" width=\"230\" height=\"150\"/>\n</g>\n<g stroke=\"#f4f8f6\" stroke-width=\"10\">\n<line x1=\"300\" y1=\"290\" x2=\"360\" y2=\"290\"/><line x1=\"470\" y1=\"110\" x2=\"470\" y2=\"170\"/>\n<line x1=\"470\" y1=\"300\" x2=\"470\" y2=\"360\"/><line x1=\"240\" y1=\"340\" x2=\"240\" y2=\"400\"/>\n<line x1=\"560\" y1=\"440\" x2=\"640\" y2=\"440\"/>\n</g>\n<g fill=\"#26A269\" opacity=\"0.18\"><rect x=\"44\" y=\"44\" width=\"422\" height=\"242\"/></g>\n<g font-family=\"sans-serif\" fill=\"#1d3b2e\" text-anchor=\"middle\">\n<text x=\"255\" y=\"160\" font-size=\"30\" font-weight=\"700\">Stue</text><text x=\"255\" y=\"196\" font-size=\"20\" fill=\"#5b7a6b\">28 m²</text>\n<text x=\"615\" y=\"120\" font-size=\"26\" font-weight=\"700\">Soveværelse</text><text x=\"615\" y=\"152\" font-size=\"18\" fill=\"#5b7a6b\">14 m²</text>\n<text x=\"615\" y=\"320\" font-size=\"26\" font-weight=\"700\">Køkken</text><text x=\"615\" y=\"352\" font-size=\"18\" fill=\"#5b7a6b\">11 m²</text>\n<text x=\"140\" y=\"370\" font-size=\"24\" font-weight=\"700\">Bad</text><text x=\"140\" y=\"400\" font-size=\"18\" fill=\"#5b7a6b\">6 m²</text>\n<text x=\"355\" y=\"370\" font-size=\"24\" font-weight=\"700\">Gang</text><text x=\"355\" y=\"400\" font-size=\"18\" fill=\"#5b7a6b\">8 m²</text>\n</g>\n</svg>\n"
+  }
+}

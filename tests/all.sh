@@ -30,6 +30,8 @@ lauf() {
 
 [ "${1:-}" = "--ohne-rust" ] || lauf "Kern (cargo test)" tests/rust.sh
 lauf "Sprachdateien" python3 tools/sprachen.py
+lauf "Metainfo aus den Store-Texten" python3 tools/metainfo.py --check
+lauf "Play-Versionshinweise" python3 tools/play-changelog.py --check
 lauf "Module" tests/einheit/lauf.sh
 
 for f in tests/oberflaeche/*.sh; do

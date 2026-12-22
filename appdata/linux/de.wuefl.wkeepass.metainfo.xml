@@ -2,28 +2,236 @@
 <component type="desktop-application">
   <id>de.wuefl.wkeepass</id>
   <name>WKeePass</name>
-  <summary>Passwortverwaltung für KeePass-Datenbanken</summary>
+  <summary>Passwords, 2FA codes and passkeys – local, in KeePass format, no account</summary>
+  <summary xml:lang="de">Passwörter, 2FA-Codes und Passkeys – lokal im KeePass-Format, ohne Konto</summary>
+  <summary xml:lang="en_GB">Passwords, 2FA codes and passkeys – local, in KeePass format, no account</summary>
+  <summary xml:lang="fr">Mots de passe, codes 2FA et passkeys – en local au format KeePass, sans compte</summary>
+  <summary xml:lang="da">Adgangskoder, 2FA-koder og passkeys – lokalt i KeePass-format, uden konto</summary>
+  <summary xml:lang="nb">Passord, 2FA-koder og passkeys – lokalt i KeePass-format, uten konto</summary>
+  <summary xml:lang="pl">Hasła, kody 2FA i passkeys – lokalnie w formacie KeePass, bez konta</summary>
+  <summary xml:lang="sv">Lösenord, 2FA-koder och passkeys – lokalt i KeePass-format, utan konto</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>Apache-2.0</project_license>
   <developer id="de.wuefl">
     <name>wuefl</name>
   </developer>
   <description>
-    <p>
-      WKeePass ist ein Passwortmanager auf Basis des KeePass-Formats. Die Zugangsdaten liegen
-      verschlüsselt in einer Datei, die Ihnen gehört – kein Konto, kein Abo, keine Werbung.
-    </p>
+    <p>WKeePass is a modern password manager built on the proven KeePass format. Your credentials are stored encrypted in a file that belongs to you – not in a provider's cloud. No account, no subscription, no ads.</p>
+    <p>Everything in one app</p>
     <ul>
-      <li>Passwörter in Ordnern, mit Suche, Generator und Stärke-Anzeige</li>
-      <li>2FA-Codes (TOTP) und Passkeys direkt beim Eintrag</li>
-      <li>Ausfüllen im Browser über die Erweiterung KeePassXC-Browser</li>
-      <li>Verschlüsselte Dateiablage mit Vorschau</li>
-      <li>Abgleich über Nextcloud, Dropbox oder jeden anderen Cloud-Ordner – gleichzeitige Änderungen werden zusammengeführt</li>
-      <li>Liest und schreibt KDBX 4.1 – dieselbe Datei öffnen KeePassXC, KeePassDX und Strongbox</li>
+      <li>Passwords in folders, with tags, search, password generator and strength indicator</li>
+      <li>2FA codes (TOTP) right next to the password – scan the QR code with the camera, including exports from Google Authenticator</li>
+      <li>Passkeys for passwordless sign-in – WKeePass can be used as the system's passkey provider</li>
+      <li>Autofill: insert username and password directly in apps and in the browser</li>
+      <li>File storage: keep IDs, contracts or recovery codes encrypted and view them</li>
+      <li>Website icons and entries that are automatically named after the service</li>
+      <li>Recycle Bin: deleted items can be restored for 30 days, after which they are gone for good</li>
     </ul>
-    <p>
-      Die Passwörter verarbeitet der Kern der App; die Oberfläche sieht nie den Klartext.
-    </p>
+    <p>KeePass-compatible</p>
+    <p>WKeePass reads and writes KDBX 4.1. You can open the same file with KeePassXC, KeePassDX or Strongbox – you're not tied to any provider.</p>
+    <p>On all your devices</p>
+    <p>Put the database in a cloud folder you already use – such as Nextcloud, Dropbox, Google Drive or OneDrive. If you change something on two devices at the same time, WKeePass merges both versions entry by entry: the newer version wins, the older one stays in the history. The last 30 to 100 versions of the file (your choice) are kept on the device – each shows what it changed and can be restored individually or in full. If the folder can't be reached, you carry on working with an offline copy. WKeePass is also available for Linux, Windows and macOS.</p>
+    <p>Security</p>
+    <ul>
+      <li>Encryption to the KeePass standard with Argon2</li>
+      <li>Passwords are processed in the core of the app; the interface never sees the plain text</li>
+      <li>Unlock with fingerprint, face recognition or PIN – your master password stays protected</li>
+      <li>Auto-lock after a period of inactivity; the clipboard is cleared automatically</li>
+      <li>Security check: weak, duplicate and expired passwords; comparison with known data breaches (Have I Been Pwned) without your password ever leaving the device</li>
+    </ul>
+    <p>Switching made easy</p>
+    <p>Import from Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass XML, 2FAS, Aegis, andOTP and Proton Authenticator. With CSV files, you assign the columns yourself.</p>
+    <p>Open source</p>
+    <p>WKeePass is open source under the Apache License 2.0.</p>
+    <p xml:lang="de">WKeePass ist ein moderner Passwortmanager auf Basis des bewährten KeePass-Formats. Ihre Zugangsdaten liegen verschlüsselt in einer Datei, die Ihnen gehört – nicht in der Cloud eines Anbieters. Kein Konto, kein Abo, keine Werbung.</p>
+    <p xml:lang="de">Alles in einer App</p>
+    <ul>
+      <li xml:lang="de">Passwörter in Ordnern, mit Tags, Suche, Passwortgenerator und Stärke-Anzeige</li>
+      <li xml:lang="de">2FA-Codes (TOTP) direkt neben dem Passwort – QR-Code mit der Kamera scannen, auch Exporte aus dem Google Authenticator</li>
+      <li xml:lang="de">Passkeys für die passwortlose Anmeldung – WKeePass ist als Passkey-Anbieter des Systems nutzbar</li>
+      <li xml:lang="de">Autofill: Benutzername und Passwort direkt in Apps und im Browser einfügen</li>
+      <li xml:lang="de">Dateiablage: Ausweise, Verträge oder Wiederherstellungscodes verschlüsselt ablegen und ansehen</li>
+      <li xml:lang="de">Website-Symbole und Einträge, die automatisch wie der Dienst heißen</li>
+      <li xml:lang="de">Papierkorb: Gelöschtes lässt sich 30 Tage lang zurückholen, danach ist es endgültig weg</li>
+    </ul>
+    <p xml:lang="de">KeePass-kompatibel</p>
+    <p xml:lang="de">WKeePass liest und schreibt KDBX 4.1. Dieselbe Datei öffnen Sie auch mit KeePassXC, KeePassDX oder Strongbox – Sie sind an keinen Anbieter gebunden.</p>
+    <p xml:lang="de">Auf allen Geräten</p>
+    <p xml:lang="de">Legen Sie die Datenbank in einen Cloud-Ordner, den Sie ohnehin nutzen – etwa Nextcloud, Dropbox, Google Drive oder OneDrive. Ändern Sie auf zwei Geräten gleichzeitig etwas, führt WKeePass beide Stände Eintrag für Eintrag zusammen: Die neuere Fassung gewinnt, die ältere bleibt im Verlauf. Die letzten 30 bis 100 Stände der Datei (einstellbar) bleiben auf dem Gerät – jeder zeigt, was er geändert hat, und lässt sich einzeln oder ganz zurückholen. Ist der Ordner nicht erreichbar, arbeiten Sie mit einer Offline-Kopie weiter. WKeePass gibt es auch für Linux, Windows und macOS.</p>
+    <p xml:lang="de">Sicherheit</p>
+    <ul>
+      <li xml:lang="de">Verschlüsselung nach KeePass-Standard mit Argon2</li>
+      <li xml:lang="de">Passwörter werden im Kern der App verarbeitet, die Oberfläche sieht nie den Klartext</li>
+      <li xml:lang="de">Entsperren mit Fingerabdruck, Gesichtserkennung oder PIN – das Master-Passwort bleibt geschützt</li>
+      <li xml:lang="de">Selbstsperre nach einer Weile ohne Nutzung, Zwischenablage wird automatisch geleert</li>
+      <li xml:lang="de">Sicherheitscheck: schwache, doppelte und abgelaufene Passwörter; Abgleich mit bekannten Datenlecks (Have I Been Pwned), ohne dass Ihr Passwort das Gerät verlässt</li>
+    </ul>
+    <p xml:lang="de">Umzug leicht gemacht</p>
+    <p xml:lang="de">Import aus Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass-XML, 2FAS, Aegis, andOTP und Proton Authenticator. Bei CSV-Dateien ordnen Sie die Spalten selbst zu.</p>
+    <p xml:lang="de">Open Source</p>
+    <p xml:lang="de">WKeePass ist Open Source unter der Apache-Lizenz 2.0.</p>
+    <p xml:lang="en_GB">WKeePass is a modern password manager built on the proven KeePass format. Your credentials are stored encrypted in a file that belongs to you – not in a provider's cloud. No account, no subscription, no ads.</p>
+    <p xml:lang="en_GB">Everything in one app</p>
+    <ul>
+      <li xml:lang="en_GB">Passwords in folders, with tags, search, password generator and strength indicator</li>
+      <li xml:lang="en_GB">2FA codes (TOTP) right next to the password – scan the QR code with the camera, including exports from Google Authenticator</li>
+      <li xml:lang="en_GB">Passkeys for passwordless sign-in – WKeePass can be used as the system's passkey provider</li>
+      <li xml:lang="en_GB">Autofill: insert username and password directly in apps and in the browser</li>
+      <li xml:lang="en_GB">File storage: keep IDs, contracts or recovery codes encrypted and view them</li>
+      <li xml:lang="en_GB">Website icons and entries that are automatically named after the service</li>
+      <li xml:lang="en_GB">Recycle Bin: deleted items can be restored for 30 days, after which they are gone for good</li>
+    </ul>
+    <p xml:lang="en_GB">KeePass-compatible</p>
+    <p xml:lang="en_GB">WKeePass reads and writes KDBX 4.1. You can open the same file with KeePassXC, KeePassDX or Strongbox – you're not tied to any provider.</p>
+    <p xml:lang="en_GB">On all your devices</p>
+    <p xml:lang="en_GB">Put the database in a cloud folder you already use – such as Nextcloud, Dropbox, Google Drive or OneDrive. If you change something on two devices at the same time, WKeePass merges both versions entry by entry: the newer version wins, the older one stays in the history. The last 30 to 100 versions of the file (your choice) are kept on the device – each shows what it changed and can be restored individually or in full. If the folder can't be reached, you carry on working with an offline copy. WKeePass is also available for Linux, Windows and macOS.</p>
+    <p xml:lang="en_GB">Security</p>
+    <ul>
+      <li xml:lang="en_GB">Encryption to the KeePass standard with Argon2</li>
+      <li xml:lang="en_GB">Passwords are processed in the core of the app; the interface never sees the plain text</li>
+      <li xml:lang="en_GB">Unlock with fingerprint, face recognition or PIN – your master password stays protected</li>
+      <li xml:lang="en_GB">Auto-lock after a period of inactivity; the clipboard is cleared automatically</li>
+      <li xml:lang="en_GB">Security check: weak, duplicate and expired passwords; comparison with known data breaches (Have I Been Pwned) without your password ever leaving the device</li>
+    </ul>
+    <p xml:lang="en_GB">Switching made easy</p>
+    <p xml:lang="en_GB">Import from Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass XML, 2FAS, Aegis, andOTP and Proton Authenticator. With CSV files, you assign the columns yourself.</p>
+    <p xml:lang="en_GB">Open source</p>
+    <p xml:lang="en_GB">WKeePass is open source under the Apache License 2.0.</p>
+    <p xml:lang="fr">WKeePass est un gestionnaire de mots de passe moderne, basé sur le format KeePass éprouvé. Vos identifiants sont stockés chiffrés dans un fichier qui vous appartient – et non dans le cloud d’un fournisseur. Pas de compte, pas d’abonnement, pas de publicité.</p>
+    <p xml:lang="fr">Tout dans une seule app</p>
+    <ul>
+      <li xml:lang="fr">Mots de passe classés en dossiers, avec tags, recherche, générateur de mots de passe et indicateur de robustesse</li>
+      <li xml:lang="fr">Codes 2FA (TOTP) juste à côté du mot de passe – scannez le code QR avec la caméra, y compris les exports de Google Authenticator</li>
+      <li xml:lang="fr">Passkeys pour se connecter sans mot de passe – WKeePass peut servir de fournisseur de passkeys du système</li>
+      <li xml:lang="fr">Remplissage automatique : insérez le nom d’utilisateur et le mot de passe directement dans les apps et le navigateur</li>
+      <li xml:lang="fr">Stockage de fichiers : conservez et consultez chiffrés pièces d’identité, contrats ou codes de récupération</li>
+      <li xml:lang="fr">Icônes de sites web et entrées qui portent automatiquement le nom du service</li>
+      <li xml:lang="fr">Corbeille : les éléments supprimés peuvent être récupérés pendant 30 jours, après quoi ils disparaissent définitivement</li>
+    </ul>
+    <p xml:lang="fr">Compatible KeePass</p>
+    <p xml:lang="fr">WKeePass lit et écrit KDBX 4.1. Vous pouvez ouvrir le même fichier avec KeePassXC, KeePassDX ou Strongbox – vous ne dépendez d’aucun fournisseur.</p>
+    <p xml:lang="fr">Sur tous vos appareils</p>
+    <p xml:lang="fr">Placez la base de données dans un dossier cloud que vous utilisez déjà – par exemple Nextcloud, Dropbox, Google Drive ou OneDrive. Si vous modifiez quelque chose sur deux appareils en même temps, WKeePass fusionne les deux versions entrée par entrée : la plus récente l’emporte, l’ancienne reste dans l’historique. Les 30 à 100 dernières versions du fichier (au choix) sont conservées sur l’appareil – chacune indique ce qu’elle a modifié et peut être restaurée en partie ou en totalité. Si le dossier est inaccessible, vous continuez à travailler avec une copie hors ligne. WKeePass existe aussi pour Linux, Windows et macOS.</p>
+    <p xml:lang="fr">Sécurité</p>
+    <ul>
+      <li xml:lang="fr">Chiffrement selon le standard KeePass avec Argon2</li>
+      <li xml:lang="fr">Les mots de passe sont traités dans le noyau de l’app, l’interface ne voit jamais le texte en clair</li>
+      <li xml:lang="fr">Déverrouillage par empreinte digitale, reconnaissance faciale ou PIN – le mot de passe principal reste protégé</li>
+      <li xml:lang="fr">Verrouillage automatique après un temps d’inactivité, presse-papiers vidé automatiquement</li>
+      <li xml:lang="fr">Contrôle de sécurité : mots de passe faibles, en double et expirés ; comparaison avec les fuites de données connues (Have I Been Pwned), sans que votre mot de passe ne quitte l’appareil</li>
+    </ul>
+    <p xml:lang="fr">Changement facile</p>
+    <p xml:lang="fr">Import depuis Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass XML, 2FAS, Aegis, andOTP et Proton Authenticator. Pour les fichiers CSV, vous associez vous-même les colonnes.</p>
+    <p xml:lang="fr">Open source</p>
+    <p xml:lang="fr">WKeePass est open source sous licence Apache 2.0.</p>
+    <p xml:lang="da">WKeePass er en moderne adgangskodeadministrator baseret på det gennemprøvede KeePass-format. Dine loginoplysninger ligger krypteret i en fil, som tilhører dig – ikke i en udbyders cloud. Ingen konto, intet abonnement, ingen reklamer.</p>
+    <p xml:lang="da">Alt i én app</p>
+    <ul>
+      <li xml:lang="da">Adgangskoder i mapper, med tags, søgning, adgangskodegenerator og styrkevisning</li>
+      <li xml:lang="da">2FA-koder (TOTP) lige ved siden af adgangskoden – scan QR-koden med kameraet, også eksporter fra Google Authenticator</li>
+      <li xml:lang="da">Passkeys til login uden adgangskode – WKeePass kan bruges som systemets passkey-udbyder</li>
+      <li xml:lang="da">Autofyld: indsæt brugernavn og adgangskode direkte i apps og i browseren</li>
+      <li xml:lang="da">Filarkiv: gem og se id-kort, kontrakter eller gendannelseskoder krypteret</li>
+      <li xml:lang="da">Websiteikoner og poster, der automatisk får tjenestens navn</li>
+      <li xml:lang="da">Papirkurv: slettede poster kan hentes tilbage i 30 dage, derefter er de væk for altid</li>
+    </ul>
+    <p xml:lang="da">KeePass-kompatibel</p>
+    <p xml:lang="da">WKeePass læser og skriver KDBX 4.1. Samme fil kan du også åbne med KeePassXC, KeePassDX eller Strongbox – du er ikke bundet til nogen udbyder.</p>
+    <p xml:lang="da">På alle enheder</p>
+    <p xml:lang="da">Læg databasen i en cloudmappe, du allerede bruger – for eksempel Nextcloud, Dropbox, Google Drive eller OneDrive. Ændrer du noget på to enheder samtidig, fletter WKeePass begge versioner sammen post for post: den nyeste version vinder, den ældre bevares i historikken. De seneste 30 til 100 versioner af filen (kan indstilles) bliver på enheden – hver viser, hvad den har ændret, og kan gendannes enkeltvis eller helt. Kan mappen ikke nås, arbejder du videre med en offline-kopi. WKeePass findes også til Linux, Windows og macOS.</p>
+    <p xml:lang="da">Sikkerhed</p>
+    <ul>
+      <li xml:lang="da">Kryptering efter KeePass-standarden med Argon2</li>
+      <li xml:lang="da">Adgangskoder behandles i appens kerne, brugerfladen ser aldrig klartekst</li>
+      <li xml:lang="da">Lås op med fingeraftryk, ansigtsgenkendelse eller PIN – hovedadgangskoden forbliver beskyttet</li>
+      <li xml:lang="da">Automatisk lås efter et stykke tid uden brug, udklipsholderen ryddes automatisk</li>
+      <li xml:lang="da">Sikkerhedstjek: svage, dobbelte og udløbne adgangskoder; sammenligning med kendte datalækager (Have I Been Pwned), uden at din adgangskode forlader enheden</li>
+    </ul>
+    <p xml:lang="da">Nem flytning</p>
+    <p xml:lang="da">Import fra Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass-XML, 2FAS, Aegis, andOTP og Proton Authenticator. Ved CSV-filer knytter du selv kolonnerne.</p>
+    <p xml:lang="da">Open source</p>
+    <p xml:lang="da">WKeePass er open source under Apache-licensen 2.0.</p>
+    <p xml:lang="nb">WKeePass er en moderne passordbehandler basert på det velprøvde KeePass-formatet. Påloggingsinformasjonen din ligger kryptert i en fil som tilhører deg – ikke i en leverandørs sky. Ingen konto, intet abonnement, ingen reklame.</p>
+    <p xml:lang="nb">Alt i én app</p>
+    <ul>
+      <li xml:lang="nb">Passord i mapper, med etiketter, søk, passordgenerator og styrkeindikator</li>
+      <li xml:lang="nb">2FA-koder (TOTP) rett ved siden av passordet – skann QR-koden med kameraet, også eksporter fra Google Authenticator</li>
+      <li xml:lang="nb">Passkeys for passordløs pålogging – WKeePass kan brukes som systemets passkey-leverandør</li>
+      <li xml:lang="nb">Autofyll: sett inn brukernavn og passord direkte i apper og i nettleseren</li>
+      <li xml:lang="nb">Filarkiv: lagre og vis ID-dokumenter, avtaler eller gjenopprettingskoder kryptert</li>
+      <li xml:lang="nb">Nettstedsikoner og oppføringer som automatisk får samme navn som tjenesten</li>
+      <li xml:lang="nb">Papirkurv: slettede oppføringer kan hentes tilbake i 30 dager, deretter er de borte for godt</li>
+    </ul>
+    <p xml:lang="nb">KeePass-kompatibel</p>
+    <p xml:lang="nb">WKeePass leser og skriver KDBX 4.1. Den samme filen kan du også åpne med KeePassXC, KeePassDX eller Strongbox – du er ikke bundet til noen leverandør.</p>
+    <p xml:lang="nb">På alle enheter</p>
+    <p xml:lang="nb">Legg databasen i en skymappe du uansett bruker – for eksempel Nextcloud, Dropbox, Google Drive eller OneDrive. Endrer du noe på to enheter samtidig, slår WKeePass de to versjonene sammen oppføring for oppføring: Den nyeste versjonen vinner, den eldre blir liggende i historikken. De siste 30 til 100 versjonene av filen (kan stilles inn) beholdes på enheten – hver av dem viser hva den endret, og kan hentes tilbake enkeltvis eller helt. Er mappen ikke tilgjengelig, kan du jobbe videre med en offline-kopi. WKeePass finnes også for Linux, Windows og macOS.</p>
+    <p xml:lang="nb">Sikkerhet</p>
+    <ul>
+      <li xml:lang="nb">Kryptering etter KeePass-standarden med Argon2</li>
+      <li xml:lang="nb">Passord behandles i appens kjerne, brukergrensesnittet ser aldri klarteksten</li>
+      <li xml:lang="nb">Lås opp med fingeravtrykk, ansiktsgjenkjenning eller PIN – hovedpassordet forblir beskyttet</li>
+      <li xml:lang="nb">Automatisk låsing etter en stund uten bruk, utklippstavlen tømmes automatisk</li>
+      <li xml:lang="nb">Sikkerhetssjekk: svake, dupliserte og utløpte passord; sammenligning med kjente datalekkasjer (Have I Been Pwned) uten at passordet ditt forlater enheten</li>
+    </ul>
+    <p xml:lang="nb">Enkel flytting</p>
+    <p xml:lang="nb">Import fra Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass-XML, 2FAS, Aegis, andOTP og Proton Authenticator. Ved CSV-filer kobler du kolonnene selv.</p>
+    <p xml:lang="nb">Åpen kildekode</p>
+    <p xml:lang="nb">WKeePass er åpen kildekode under Apache-lisensen 2.0.</p>
+    <p xml:lang="pl">WKeePass to nowoczesny menedżer haseł oparty na sprawdzonym formacie KeePass. Twoje dane logowania są zaszyfrowane w pliku, który należy do ciebie – a nie w chmurze dostawcy. Bez konta, bez subskrypcji, bez reklam.</p>
+    <p xml:lang="pl">Wszystko w jednej aplikacji</p>
+    <ul>
+      <li xml:lang="pl">Hasła w folderach, z tagami, wyszukiwarką, generatorem haseł i wskaźnikiem siły</li>
+      <li xml:lang="pl">Kody 2FA (TOTP) tuż obok hasła – zeskanuj kod QR aparatem, także eksporty z Google Authenticator</li>
+      <li xml:lang="pl">Passkeys do logowania bez hasła – WKeePass może działać jako systemowy dostawca passkeys</li>
+      <li xml:lang="pl">Autouzupełnianie: wstawianie nazwy użytkownika i hasła bezpośrednio w aplikacjach i przeglądarce</li>
+      <li xml:lang="pl">Przechowywanie plików: dowody tożsamości, umowy czy kody odzyskiwania zapisane w postaci zaszyfrowanej, z możliwością podglądu</li>
+      <li xml:lang="pl">Ikony stron oraz wpisy, które automatycznie przyjmują nazwę usługi</li>
+      <li xml:lang="pl">Kosz: usunięte wpisy można przywrócić przez 30 dni, potem znikają na stałe</li>
+    </ul>
+    <p xml:lang="pl">Zgodność z KeePass</p>
+    <p xml:lang="pl">WKeePass odczytuje i zapisuje KDBX 4.1. Ten sam plik otworzysz też w KeePassXC, KeePassDX lub Strongbox – nie jesteś związany z żadnym dostawcą.</p>
+    <p xml:lang="pl">Na wszystkich urządzeniach</p>
+    <p xml:lang="pl">Umieść bazę danych w folderze chmury, z którego i tak korzystasz – na przykład Nextcloud, Dropbox, Google Drive lub OneDrive. Jeśli zmienisz coś na dwóch urządzeniach jednocześnie, WKeePass scali obie wersje wpis po wpisie: wygrywa nowsza wersja, starsza zostaje w historii. Ostatnie 30–100 wersji pliku (do wyboru) zostaje na urządzeniu – każda pokazuje, co zmieniła, i można ją przywrócić pojedynczo lub w całości. Jeśli folder jest niedostępny, pracujesz dalej na kopii offline. WKeePass jest dostępny także dla Linuksa, Windowsa i macOS.</p>
+    <p xml:lang="pl">Bezpieczeństwo</p>
+    <ul>
+      <li xml:lang="pl">Szyfrowanie zgodne ze standardem KeePass z użyciem Argon2</li>
+      <li xml:lang="pl">Hasła są przetwarzane w rdzeniu aplikacji, interfejs nigdy nie widzi jawnego tekstu</li>
+      <li xml:lang="pl">Odblokowanie odciskiem palca, rozpoznawaniem twarzy lub PIN-em – hasło główne pozostaje chronione</li>
+      <li xml:lang="pl">Automatyczne blokowanie po chwili bezczynności, schowek jest czyszczony automatycznie</li>
+      <li xml:lang="pl">Kontrola bezpieczeństwa: słabe, powtarzające się i wygasłe hasła; porównanie ze znanymi wyciekami danych (Have I Been Pwned), bez opuszczania urządzenia przez twoje hasło</li>
+    </ul>
+    <p xml:lang="pl">Łatwa przeprowadzka</p>
+    <p xml:lang="pl">Import z Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass-XML, 2FAS, Aegis, andOTP i Proton Authenticator. W plikach CSV kolumny przypisujesz samodzielnie.</p>
+    <p xml:lang="pl">Open source</p>
+    <p xml:lang="pl">WKeePass jest oprogramowaniem open source na licencji Apache 2.0.</p>
+    <p xml:lang="sv">WKeePass är en modern lösenordshanterare baserad på det beprövade KeePass-formatet. Dina inloggningsuppgifter ligger krypterade i en fil som du äger – inte i en leverantörs moln. Inget konto, ingen prenumeration, inga annonser.</p>
+    <p xml:lang="sv">Allt i en app</p>
+    <ul>
+      <li xml:lang="sv">Lösenord i mappar, med taggar, sök, lösenordsgenerator och styrkemätare</li>
+      <li xml:lang="sv">2FA-koder (TOTP) direkt bredvid lösenordet – skanna QR-koden med kameran, även exporter från Google Authenticator</li>
+      <li xml:lang="sv">Passkeys för inloggning utan lösenord – WKeePass kan användas som systemets passkey-leverantör</li>
+      <li xml:lang="sv">Autofyll: fyll i användarnamn och lösenord direkt i appar och i webbläsaren</li>
+      <li xml:lang="sv">Filarkiv: förvara och visa ID-handlingar, avtal eller återställningskoder krypterat</li>
+      <li xml:lang="sv">Webbplatsikoner och poster som automatiskt får tjänstens namn</li>
+      <li xml:lang="sv">Papperskorg: det som tas bort kan återställas i 30 dagar, därefter är det borta för gott</li>
+    </ul>
+    <p xml:lang="sv">KeePass-kompatibel</p>
+    <p xml:lang="sv">WKeePass läser och skriver KDBX 4.1. Samma fil kan du öppna med KeePassXC, KeePassDX eller Strongbox – du är inte bunden till någon leverantör.</p>
+    <p xml:lang="sv">På alla enheter</p>
+    <p xml:lang="sv">Lägg databasen i en molnmapp som du ändå använder – till exempel Nextcloud, Dropbox, Google Drive eller OneDrive. Ändrar du något på två enheter samtidigt slår WKeePass ihop båda versionerna post för post: den nyare versionen vinner, den äldre finns kvar i historiken. De senaste 30 till 100 versionerna av filen (valfritt) sparas på enheten – varje version visar vad den ändrade och kan återställas enskilt eller helt. Går mappen inte att nå fortsätter du arbeta med en offlinekopia. WKeePass finns även för Linux, Windows och macOS.</p>
+    <p xml:lang="sv">Säkerhet</p>
+    <ul>
+      <li xml:lang="sv">Kryptering enligt KeePass-standarden med Argon2</li>
+      <li xml:lang="sv">Lösenord hanteras i appens kärna, gränssnittet ser aldrig klartexten</li>
+      <li xml:lang="sv">Lås upp med fingeravtryck, ansiktsigenkänning eller PIN-kod – huvudlösenordet förblir skyddat</li>
+      <li xml:lang="sv">Självlåsning efter en stunds inaktivitet, Urklipp töms automatiskt</li>
+      <li xml:lang="sv">Säkerhetskontroll: svaga, dubbla och utgångna lösenord; jämförelse med kända dataläckor (Have I Been Pwned) utan att ditt lösenord lämnar enheten</li>
+    </ul>
+    <p xml:lang="sv">Enkel flytt</p>
+    <p xml:lang="sv">Import från Bitwarden, 1Password, LastPass, Proton Pass, Chrome, Firefox, KeePass-XML, 2FAS, Aegis, andOTP och Proton Authenticator. Vid CSV-filer kopplar du kolumnerna själv.</p>
+    <p xml:lang="sv">Öppen källkod</p>
+    <p xml:lang="sv">WKeePass är öppen källkod under Apache-licensen 2.0.</p>
   </description>
   <launchable type="desktop-id">WKeePass.desktop</launchable>
   <icon type="stock">wkeepass</icon>
@@ -47,24 +255,59 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/werbung/breit-2-uebersicht.png</image>
-      <caption>Übersicht mit den zuletzt genutzten Einträgen</caption>
+      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/8-geraete.png</image>
+      <caption>The same database on computer and phone</caption>
+      <caption xml:lang="de">Dieselbe Datenbank auf Rechner und Handy</caption>
+      <caption xml:lang="en_GB">The same database on computer and phone</caption>
+      <caption xml:lang="fr">La même base sur ordinateur et téléphone</caption>
+      <caption xml:lang="da">Samme database på computer og telefon</caption>
+      <caption xml:lang="nb">Samme database på datamaskin og telefon</caption>
+      <caption xml:lang="pl">Ta sama baza na komputerze i telefonie</caption>
+      <caption xml:lang="sv">Samma databas på dator och telefon</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/werbung/breit-3-passwoerter.png</image>
-      <caption>Passwörter in Ordnern, mit Suche und Stärke-Anzeige</caption>
+      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/2-uebersicht.png</image>
+      <caption>Overview with recently used entries</caption>
+      <caption xml:lang="de">Übersicht mit den zuletzt genutzten Einträgen</caption>
+      <caption xml:lang="en_GB">Overview with recently used entries</caption>
+      <caption xml:lang="fr">Vue d’ensemble avec les entrées récentes</caption>
+      <caption xml:lang="da">Overblik med senest brugte poster</caption>
+      <caption xml:lang="nb">Oversikt med sist brukte oppføringer</caption>
+      <caption xml:lang="pl">Przegląd z ostatnio używanymi wpisami</caption>
+      <caption xml:lang="sv">Översikt med senast använda poster</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/werbung/breit-4-dateien.png</image>
-      <caption>Verschlüsselte Dateiablage</caption>
+      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/3-passwoerter.png</image>
+      <caption>Passwords in folders, with search and strength indicator</caption>
+      <caption xml:lang="de">Passwörter in Ordnern, mit Suche und Stärke-Anzeige</caption>
+      <caption xml:lang="en_GB">Passwords in folders, with search and strength indicator</caption>
+      <caption xml:lang="fr">Mots de passe en dossiers, avec recherche et indicateur de robustesse</caption>
+      <caption xml:lang="da">Adgangskoder i mapper med søgning og styrkevisning</caption>
+      <caption xml:lang="nb">Passord i mapper, med søk og styrkevisning</caption>
+      <caption xml:lang="pl">Hasła w folderach, z wyszukiwaniem i wskaźnikiem siły</caption>
+      <caption xml:lang="sv">Lösenord i mappar, med sökning och styrkeindikator</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/werbung/breit-6-vorschau.png</image>
-      <caption>Vorschau von Anhängen – Markdown mit Bildern</caption>
+      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/4-dateien.png</image>
+      <caption>Encrypted file storage</caption>
+      <caption xml:lang="de">Verschlüsselte Dateiablage</caption>
+      <caption xml:lang="en_GB">Encrypted file storage</caption>
+      <caption xml:lang="fr">Stockage de fichiers chiffré</caption>
+      <caption xml:lang="da">Krypteret fillager</caption>
+      <caption xml:lang="nb">Kryptert fillagring</caption>
+      <caption xml:lang="pl">Szyfrowane przechowywanie plików</caption>
+      <caption xml:lang="sv">Krypterad fillagring</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/werbung/breit-8-geraete.png</image>
-      <caption>Dieselbe Datenbank auf Rechner und Handy</caption>
+      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/6-vorschau.png</image>
+      <caption>Attachment preview – Markdown with images</caption>
+      <caption xml:lang="de">Vorschau von Anhängen – Markdown mit Bildern</caption>
+      <caption xml:lang="en_GB">Attachment preview – Markdown with images</caption>
+      <caption xml:lang="fr">Aperçu des pièces jointes – Markdown avec images</caption>
+      <caption xml:lang="da">Forhåndsvisning af vedhæftninger – Markdown med billeder</caption>
+      <caption xml:lang="nb">Forhåndsvisning av vedlegg – Markdown med bilder</caption>
+      <caption xml:lang="pl">Podgląd załączników – Markdown z obrazami</caption>
+      <caption xml:lang="sv">Förhandsvisning av bilagor – Markdown med bilder</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>

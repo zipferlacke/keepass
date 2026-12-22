@@ -12,7 +12,7 @@ use zeroize::Zeroizing;
 
 use crate::dto;
 use crate::seal;
-use crate::state::{all_folders, folder_path, is_recycled};
+use crate::state::{all_folders, folder_path, is_recycled, recycle_bin};
 use crate::Vault;
 
 /// Feldnamen, unter denen KeePass-Anwendungen das TOTP-Geheimnis ablegen.
@@ -794,6 +794,14 @@ pub fn vault_list_entries(state: tauri::State<'_, Vault>) -> Result<Vec<dto::Ent
 pub fn vault_folders(state: tauri::State<'_, Vault>) -> Result<Vec<String>, String> {
     let vault = state.lock().map_err(|_| "Kern blockiert.".to_string())?;
     Ok(all_folders(vault.database()?))
+}
+
+/// Pfad des Papierkorbs, falls die Datenbank einen hat.
+#[tauri::command]
+pub fn vault_recycle_bin(state: tauri::State<'_, Vault>) -> Result<Option<String>, String> {
+    let vault = state.lock().map_err(|_| "Kern blockiert.".to_string())?;
+    let db = vault.database()?;
+    Ok(recycle_bin(db).map(|id| folder_path(db, id)))
 }
 
 /// Übersetzt einen Eintrag in die Form, die die Oberfläche erwartet.

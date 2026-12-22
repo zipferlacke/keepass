@@ -4,14 +4,23 @@
  * Läuft die Oberfläche nicht in Tauri, beantwortet dieses Modul anstelle
  * von Rust dieselben Kommandos, mit Daten aus `config/demo.json`.
  *
+ * Die Beispieldaten sind deutsch. Für jede andere Sprache der Oberfläche
+ * ersetzt `config/demo/<sprache>.json` die Texte darin: `texte` (Ordner,
+ * Papierkorb, Namen, Tags, Dateinamen; ganze Werte oder Glieder eines
+ * Ordnerpfads) und `anhaenge` (Inhalt einer Beispieldatei als Text, je
+ * Verweis). Der Wurzelordner „Allgemein“ ist eine feste Bezeichnung
+ * zwischen Kern und Oberfläche und wird erst bei der Anzeige übersetzt.
+ *
  * Zwischen Kern und Demo unterscheidet allein `platform.js`; der übrige
  * Code ruft stets `invoke()` auf. In der App wird das Modul nie geladen.
  */
 
 import { passwordStrength } from './security.js';
 import { generateTotp, secondsRemaining } from './totp.js';
+import { aktiveSprache } from '../core/i18n.js';
 
 const DEMO_URL = './config/demo.json';
+const DEMO_SPRACHE_URL = code => `./config/demo/${code}.json`;
 
 /* =========================================================
    Zustand
@@ -36,6 +45,7 @@ function ensureLoaded() {
     const res = await fetch(DEMO_URL, { cache: 'no-store' });
     if (!res.ok) throw new Error(`Demo-Daten nicht lesbar (${res.status}).`);
     data = await res.json();
+    await uebersetzeDemo(data);
 
     // Beispielanhänge liegen in der Demo direkt in der JSON-Datei.
     for (const [ref, att] of Object.entries(data.attachments ?? {})) binaries.set(ref, att);
@@ -49,6 +59,45 @@ function ensureLoaded() {
   })();
 
   return loading;
+}
+
+/** Ersetzt die deutschen Texte der Beispieldaten durch die der aktiven Sprache. */
+async function uebersetzeDemo(daten) {
+  const code = aktiveSprache();
+  if (!code || code === 'de_DE') return;
+  let u;
+  try {
+    const res = await fetch(DEMO_SPRACHE_URL(code), { cache: 'no-store' });
+    if (!res.ok) return;
+    u = await res.json();
+  } catch { return; }
+
+  const texte = u.texte ?? {};
+  const wort = w => texte[w] ?? w;
+  const pfad = p => String(p).split('/').map(wort).join('/');
+
+  daten.folders = daten.folders.map(pfad);
+  RECYCLE_BIN = wort(RECYCLE_BIN);
+  if (daten.database) {
+    daten.database.name = wort(daten.database.name);
+    daten.database.path = wort(daten.database.path);
+  }
+  demoSecurity.name = wort(demoSecurity.name);
+  for (const e of daten.entries) {
+    e.name = wort(e.name);
+    e.folder = pfad(e.folder);
+    e.username = wort(e.username);
+    e.tags = (e.tags ?? []).map(wort);
+    e.attachments = (e.attachments ?? []).map(a => ({ ...a, name: wort(a.name) }));
+  }
+  for (const [ref, att] of Object.entries(daten.attachments ?? {})) {
+    att.name = wort(att.name);
+    const inhalt = u.anhaenge?.[ref];
+    if (typeof inhalt === 'string') {
+      const bytes = new TextEncoder().encode(inhalt);
+      att.data = `data:${att.type};base64,${btoa(String.fromCharCode(...bytes))}`;
+    }
+  }
 }
 
 const clone = value => structuredClone(value);
@@ -82,8 +131,8 @@ function ensureFolder(path) {
   return changed;
 }
 
-/** So heißt der Papierkorb, wenn die Datenbank noch keinen hat. */
-const RECYCLE_BIN = 'Papierkorb';
+/** Name des Papierkorbs der Beispieldaten, in der Sprache der Oberfläche. */
+let RECYCLE_BIN = 'Papierkorb';
 
 const inRecycleBin = folder => folder === RECYCLE_BIN || folder.startsWith(`${RECYCLE_BIN}/`);
 
@@ -298,9 +347,15 @@ const commands = {
     });
   },
 
+  /** Wie im Kern: der Papierkorb steht nicht in der Ordnerliste. */
   async vault_folders() {
     await ensureLoaded();
-    return clone(data.folders);
+    return clone(data.folders.filter(f => !inRecycleBin(f)));
+  },
+
+  async vault_recycle_bin() {
+    await ensureLoaded();
+    return data.folders.includes(RECYCLE_BIN) ? RECYCLE_BIN : null;
   },
 
   /** In der Demo wird nichts geschrieben; Änderungen bleiben im Speicher. */

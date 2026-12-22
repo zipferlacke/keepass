@@ -201,6 +201,12 @@ Die Version steht im obersten Eintrag von `appdata/messages.json`; `python3 appd
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` und die Flatpak-Metainfo ein. Gebaut wird über GitHub Actions
 (`.github/workflows/build.yml`) für Linux, Windows, macOS und Android, sobald ein Tag `vX.Y.Z` kommt.
 
+Store-Texte und -Bilder haben je Sprache eine Quelle, `appdata/store/<locale>/` (de-DE, en-GB, en-US, fr-FR,
+da-DK, no-NO, pl-PL, sv-SE). `takeshots keepass` nimmt die Screenshots in jeder Sprache auf – auch die
+Beispieldaten der Demo sind übersetzt (`src-ui/config/demo/`) – und legt die fertigen Bilder wie bei fastlane
+unter `images/` ab; eingecheckt sind davon nur die deutschen. `tools/metainfo.py` schreibt daraus Beschreibung und Screenshots der Flatpak-Metainfo,
+`tools/webseite-bilder.sh` die Bilder der Webseite.
+
 Die macOS-Fassung ist ad-hoc signiert, ohne Zertifikat von Apple (`bundle.macOS.signingIdentity: "-"`).
 macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, dann unter
 „Systemeinstellungen → Datenschutz & Sicherheit“ auf „Dennoch öffnen“ klicken. Die Windows-Fassung ist

@@ -233,6 +233,7 @@ Entsperren   unlock_methods → {password,pin,biometric}
 
 Datenbank    vault_list_entries → Entry[]
              vault_folders → String[]
+             vault_recycle_bin → String | null
              vault_commit · vault_lock
 
 Einträge     vault_save_entry{entry} → Entry

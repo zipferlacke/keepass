@@ -3,6 +3,16 @@
     "light": "_light",
     "dark": ""
   },
+  "languages": {
+    "de-DE": "de_DE",
+    "en-GB": "en_GB",
+    "en-US": "en_GB",
+    "fr-FR": "fr_FR",
+    "da-DK": "da_DK",
+    "no-NO": "nb_NO",
+    "pl-PL": "pl_PL",
+    "sv-SE": "sv_SE"
+  },
   "formats": {
     "narrow": [
       412,
@@ -22,19 +32,24 @@
     "promo-wide": [
       1920,
       1080,
-      2
+      1
     ],
     "social": [
       1200,
       630,
-      2
+      1
+    ],
+    "feature": [
+      1024,
+      500,
+      1
     ]
   },
   "offline": true,
   "shots": [
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-1{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-1{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -59,7 +74,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-2{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-2{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -101,7 +116,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-3{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-3{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -145,16 +160,16 @@
           600
         ],
         [
-          "click",
-          "#entry-table tr.tv-group-row[data-folder='Arbeit'] .tv-group-content"
+          "until",
+          "(r => { while (r && !(r.matches('tr.tv-group-row') && r.dataset.folder && !r.dataset.folder.includes('/'))) r = r.previousElementSibling; r?.querySelector('.tv-group-content')?.click(); return Boolean(r); })(document.querySelector(\"#entry-table tr[data-id$='000000000001']\"))"
         ],
         [
           "wait",
           300
         ],
         [
-          "click",
-          "#entry-table tr.tv-group-row[data-folder='Privat'] .tv-group-content"
+          "until",
+          "(r => { while (r && !(r.matches('tr.tv-group-row') && r.dataset.folder && !r.dataset.folder.includes('/'))) r = r.previousElementSibling; r?.querySelector('.tv-group-content')?.click(); return Boolean(r); })(document.querySelector(\"#entry-table tr[data-id$='000000000006']\"))"
         ],
         [
           "wait",
@@ -167,7 +182,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-4{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-4{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -217,7 +232,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-5{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-5{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -267,7 +282,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-6{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-6{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -312,7 +327,7 @@
         ],
         [
           "click",
-          "dialog[open] .file-row[title^='Mietvertrag']"
+          "dialog[open] .file-row[data-open-att='1']"
         ],
         [
           "wait",
@@ -325,7 +340,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-7{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-7{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -369,8 +384,8 @@
           800
         ],
         [
-          "click",
-          "#entry-table tr.tv-group-row[data-folder='Privat'] .tv-group-content"
+          "until",
+          "(r => { while (r && !(r.matches('tr.tv-group-row') && r.dataset.folder && !r.dataset.folder.includes('/'))) r = r.previousElementSibling; r?.querySelector('.tv-group-content')?.click(); return Boolean(r); })(document.querySelector(\"#entry-table tr[data-file-entry$='000000000013']\"))"
         ],
         [
           "wait",
@@ -391,7 +406,7 @@
     },
     {
       "url": "http://localhost:8765/src-ui/index.html",
-      "out": "../appdata/screenshot-{format}-8{theme}.png",
+      "out": "../appdata/screenshots/{lang}/{format}-8{theme}.png",
       "formats": [
         "narrow",
         "wide"
@@ -435,8 +450,8 @@
           800
         ],
         [
-          "click",
-          "#entry-table tr.tv-group-row[data-folder='Privat'] .tv-group-content"
+          "until",
+          "(r => { while (r && !(r.matches('tr.tv-group-row') && r.dataset.folder && !r.dataset.folder.includes('/'))) r = r.previousElementSibling; r?.querySelector('.tv-group-content')?.click(); return Boolean(r); })(document.querySelector(\"#entry-table tr[data-file-entry$='000000000013']\"))"
         ],
         [
           "wait",
@@ -452,7 +467,7 @@
         ],
         [
           "click",
-          "#entry-table tr[data-file-name='Mietvertrag.md'] td[data-col=name]"
+          "#entry-table tr[data-file-entry$='000000000013'][data-file-name$='.md'] td[data-col=name]"
         ],
         [
           "wait",
@@ -466,7 +481,16 @@
   ],
   "brand": {
     "name": "WKeePass",
-    "claim": "Passwortmanger & 2FA-Codes \n\n  Mit Passkey-Unterstützung und Dateienablage. \n — \n Sicher lokal speichern, ohne Konto und bei Bedarf geräteübergreifend.",
+    "claim": {
+      "de-DE": "Passwortmanager & 2FA-Codes \n\n  Mit Passkey-Unterstützung und Dateiablage. \n — \n Sicher lokal speichern, ohne Konto und bei Bedarf geräteübergreifend.",
+      "en-GB": "Password manager & 2FA codes \n\n  With passkey support and file storage. \n — \n Stored safely on your device, no account, across all your devices if you like.",
+      "en-US": "Password manager & 2FA codes \n\n  With passkey support and file storage. \n — \n Stored safely on your device, no account, across all your devices if you like.",
+      "fr-FR": "Gestionnaire de mots de passe & codes 2FA \n\n  Avec passkeys et stockage de fichiers. \n — \n Stockage local et sûr, sans compte, sur tous vos appareils si besoin.",
+      "da-DK": "Adgangskodeadministrator & 2FA-koder \n\n  Med passkeys og fillager. \n — \n Gemt sikkert lokalt, uden konto og på tværs af enheder efter behov.",
+      "no-NO": "Passordbehandler og 2FA-koder \n\n  Med passkeys og fillagring. \n — \n Trygt lagret lokalt, uten konto og på tvers av enheter ved behov.",
+      "pl-PL": "Menedżer haseł i kody 2FA \n\n  Z obsługą passkeys i przechowywaniem plików. \n — \n Bezpiecznie i lokalnie, bez konta, w razie potrzeby na wszystkich urządzeniach.",
+      "sv-SE": "Lösenordshanterare och 2FA-koder \n\n  Med passkeys och fillagring. \n — \n Säkert lagrat lokalt, utan konto och på alla enheter vid behov."
+    },
     "logo": "../appdata/icons/icon.png",
     "colors": {
       "from": "#76cc47",
@@ -477,7 +501,7 @@
   },
   "compose": [
     {
-      "out": "../appdata/werbung/handy-1-titel.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/1-titel.png",
       "formats": [
         "promo-narrow"
       ],
@@ -512,7 +536,7 @@
       ]
     },
     {
-      "out": "../appdata/werbung/handy-8-geraete.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/8-geraete.png",
       "formats": [
         "promo-narrow"
       ],
@@ -530,33 +554,60 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Offen & geräteübergreifend",
+              "text": {
+                "de-DE": "Offen & geräteübergreifend",
+                "en-GB": "Open & cross-device",
+                "en-US": "Open & cross-device",
+                "fr-FR": "Ouvert & multi-appareils",
+                "da-DK": "Åben & på tværs af enheder",
+                "no-NO": "Åpen og på tvers av enheter",
+                "pl-PL": "Otwarty i na wszystkich urządzeniach",
+                "sv-SE": "Öppen och på alla enheter"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Eine Datei, alle Geräte",
+              "text": {
+                "de-DE": "Eine Datei, alle Geräte",
+                "en-GB": "One file, every device",
+                "en-US": "One file, every device",
+                "fr-FR": "Un fichier, tous vos appareils",
+                "da-DK": "Én fil, alle enheder",
+                "no-NO": "Én fil, alle enheter",
+                "pl-PL": "Jeden plik, wszystkie urządzenia",
+                "sv-SE": "En fil, alla enheter"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Open Source auf dem KeePass-Standard: Deine Datenbank öffnet jede KeePass-App — und bleibt auf all deinen Geräten sicher synchron.",
+              "text": {
+                "de-DE": "Open Source auf dem KeePass-Standard: Deine Datenbank öffnet jede KeePass-App — und bleibt auf all deinen Geräten sicher synchron.",
+                "en-GB": "Open source on the KeePass standard: any KeePass app opens your database — and it stays securely in sync on all your devices.",
+                "en-US": "Open source on the KeePass standard: any KeePass app opens your database — and it stays securely in sync on all your devices.",
+                "fr-FR": "Open source et au standard KeePass : toute app KeePass ouvre votre base — et elle reste synchronisée en toute sécurité sur tous vos appareils.",
+                "da-DK": "Open source på KeePass-standarden: Enhver KeePass-app åbner din database — og den holdes sikkert synkroniseret på alle dine enheder.",
+                "no-NO": "Åpen kildekode på KeePass-standarden: Enhver KeePass-app åpner databasen din — og den holdes trygt synkronisert på alle enhetene dine.",
+                "pl-PL": "Open source w standardzie KeePass: Twoją bazę otworzy każda aplikacja KeePass — a na wszystkich urządzeniach pozostaje bezpiecznie zsynchronizowana.",
+                "sv-SE": "Öppen källkod enligt KeePass-standarden: Alla KeePass-appar öppnar din databas — och den hålls säkert synkad på alla dina enheter."
+              },
               "size": 3.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-2.png",
+          "screen": "../appdata/screenshots/{lang}/wide-2.png",
           "left": 5,
           "top": 36,
           "width": 128
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-2_light.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-2_light.png",
           "right": 6,
           "top": 39,
           "width": 50
@@ -564,7 +615,7 @@
       ]
     },
     {
-      "out": "../appdata/werbung/breit-8-geraete.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/8-geraete.png",
       "formats": [
         "promo-wide"
       ],
@@ -579,24 +630,51 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Offen & geräteübergreifend"
+              "text": {
+                "de-DE": "Offen & geräteübergreifend",
+                "en-GB": "Open & cross-device",
+                "en-US": "Open & cross-device",
+                "fr-FR": "Ouvert & multi-appareils",
+                "da-DK": "Åben & på tværs af enheder",
+                "no-NO": "Åpen og på tvers av enheter",
+                "pl-PL": "Otwarty i na wszystkich urządzeniach",
+                "sv-SE": "Öppen och på alla enheter"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Eine Datei, alle Geräte"
+              "text": {
+                "de-DE": "Eine Datei, alle Geräte",
+                "en-GB": "One file, every device",
+                "en-US": "One file, every device",
+                "fr-FR": "Un fichier, tous vos appareils",
+                "da-DK": "Én fil, alle enheder",
+                "no-NO": "Én fil, alle enheter",
+                "pl-PL": "Jeden plik, wszystkie urządzenia",
+                "sv-SE": "En fil, alla enheter"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Open Source auf dem KeePass-Standard: Deine Datenbank öffnet jede KeePass-App — und bleibt auf all deinen Geräten sicher synchron.",
+              "text": {
+                "de-DE": "Open Source auf dem KeePass-Standard: Deine Datenbank öffnet jede KeePass-App — und bleibt auf all deinen Geräten sicher synchron.",
+                "en-GB": "Open source on the KeePass standard: any KeePass app opens your database — and it stays securely in sync on all your devices.",
+                "en-US": "Open source on the KeePass standard: any KeePass app opens your database — and it stays securely in sync on all your devices.",
+                "fr-FR": "Open source et au standard KeePass : toute app KeePass ouvre votre base — et elle reste synchronisée en toute sécurité sur tous vos appareils.",
+                "da-DK": "Open source på KeePass-standarden: Enhver KeePass-app åbner din database — og den holdes sikkert synkroniseret på alle dine enheder.",
+                "no-NO": "Åpen kildekode på KeePass-standarden: Enhver KeePass-app åpner databasen din — og den holdes trygt synkronisert på alle enhetene dine.",
+                "pl-PL": "Open source w standardzie KeePass: Twoją bazę otworzy każda aplikacja KeePass — a na wszystkich urządzeniach pozostaje bezpiecznie zsynchronizowana.",
+                "sv-SE": "Öppen källkod enligt KeePass-standarden: Alla KeePass-appar öppnar din databas — och den hålls säkert synkad på alla dina enheter."
+              },
               "size": 2.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-2.png",
+          "screen": "../appdata/screenshots/{lang}/wide-2.png",
           "left": 55,
           "right": 3,
           "top": 14,
@@ -604,22 +682,32 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-3.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-3.png",
           "left": 33,
           "top": 6,
           "height": 76
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-2_light.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-2_light.png",
           "left": 42,
           "top": 18,
           "height": 76
         }
-      ]
+      ],
+      "caption": {
+        "de-DE": "Dieselbe Datenbank auf Rechner und Handy",
+        "en-GB": "The same database on computer and phone",
+        "en-US": "The same database on computer and phone",
+        "fr-FR": "La même base sur ordinateur et téléphone",
+        "da-DK": "Samme database på computer og telefon",
+        "no-NO": "Samme database på datamaskin og telefon",
+        "pl-PL": "Ta sama baza na komputerze i telefonie",
+        "sv-SE": "Samma databas på dator och telefon"
+      }
     },
     {
-      "out": "../appdata/werbung/handy-2-uebersicht.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/2-uebersicht.png",
       "formats": [
         "promo-narrow"
       ],
@@ -637,26 +725,53 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Übersicht",
+              "text": {
+                "de-DE": "Übersicht",
+                "en-GB": "Overview",
+                "en-US": "Overview",
+                "fr-FR": "Vue d’ensemble",
+                "da-DK": "Overblik",
+                "no-NO": "Oversikt",
+                "pl-PL": "Przegląd",
+                "sv-SE": "Översikt"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Alles auf einen Blick",
+              "text": {
+                "de-DE": "Alles auf einen Blick",
+                "en-GB": "Everything at a glance",
+                "en-US": "Everything at a glance",
+                "fr-FR": "Tout en un coup d’œil",
+                "da-DK": "Alt på ét blik",
+                "no-NO": "Alt på ett blikk",
+                "pl-PL": "Wszystko w jednym miejscu",
+                "sv-SE": "Allt i en överblick"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Passwörter, Passkeys, 2FA-Codes und Dateien — dazu der Sicherheitscheck für Passwörter & Emails.",
+              "text": {
+                "de-DE": "Passwörter, Passkeys, 2FA-Codes und Dateien — dazu der Sicherheitscheck für Passwörter & Emails.",
+                "en-GB": "Passwords, passkeys, 2FA codes and files — plus a security check for passwords & email addresses.",
+                "en-US": "Passwords, passkeys, 2FA codes and files — plus a security check for passwords & email addresses.",
+                "fr-FR": "Mots de passe, passkeys, codes 2FA et fichiers — avec un contrôle de sécurité des mots de passe et adresses e-mail.",
+                "da-DK": "Adgangskoder, passkeys, 2FA-koder og filer — plus et sikkerhedstjek af adgangskoder og e-mails.",
+                "no-NO": "Passord, passkeys, 2FA-koder og filer — pluss en sikkerhetssjekk av passord og e-postadresser.",
+                "pl-PL": "Hasła, passkeys, kody 2FA i pliki — do tego kontrola bezpieczeństwa haseł i adresów e-mail.",
+                "sv-SE": "Lösenord, passkeys, 2FA-koder och filer — plus en säkerhetskontroll av lösenord och e-postadresser."
+              },
               "size": 3.8
             }
           ]
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-2_light.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-2_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -665,7 +780,7 @@
       ]
     },
     {
-      "out": "../appdata/werbung/handy-3-passwoerter.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/3-passwoerter.png",
       "formats": [
         "promo-narrow"
       ],
@@ -683,26 +798,53 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Passwörter",
+              "text": {
+                "de-DE": "Passwörter",
+                "en-GB": "Passwords",
+                "en-US": "Passwords",
+                "fr-FR": "Mots de passe",
+                "da-DK": "Adgangskoder",
+                "no-NO": "Passord",
+                "pl-PL": "Hasła",
+                "sv-SE": "Lösenord"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Ordnung, die mitdenkt",
+              "text": {
+                "de-DE": "Ordnung, die mitdenkt",
+                "en-GB": "Order that thinks ahead",
+                "en-US": "Order that thinks ahead",
+                "fr-FR": "Un rangement qui pense pour vous",
+                "da-DK": "Orden, der tænker med",
+                "no-NO": "Orden som tenker med",
+                "pl-PL": "Porządek, który myśli za Ciebie",
+                "sv-SE": "Ordning som tänker med"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Ordner und Tags um den Überblick zu behalten. Eine Ampel um den Passwortstatus immer im Blick zu haben (schwach, geleakt, mehrfach genutzt).",
+              "text": {
+                "de-DE": "Ordner und Tags um den Überblick zu behalten. Eine Ampel um den Passwortstatus immer im Blick zu haben (schwach, geleakt, mehrfach genutzt).",
+                "en-GB": "Folders and tags keep things tidy. A traffic light always shows the state of each password (weak, leaked, reused).",
+                "en-US": "Folders and tags keep things tidy. A traffic light always shows the state of each password (weak, leaked, reused).",
+                "fr-FR": "Dossiers et tags pour garder une vue claire. Un feu tricolore indique toujours l’état de chaque mot de passe (faible, divulgué, réutilisé).",
+                "da-DK": "Mapper og tags giver overblik. Et trafiklys viser altid status for hver adgangskode (svag, lækket, genbrugt).",
+                "no-NO": "Mapper og tagger gir oversikt. Et trafikklys viser alltid statusen til hvert passord (svakt, lekket, gjenbrukt).",
+                "pl-PL": "Foldery i tagi dla porządku. Sygnalizator zawsze pokazuje stan każdego hasła (słabe, wyciekło, użyte wielokrotnie).",
+                "sv-SE": "Mappar och taggar ger överblick. Ett trafikljus visar alltid status för varje lösenord (svagt, läckt, återanvänt)."
+              },
               "size": 3.8
             }
           ]
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-3.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-3.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -711,7 +853,7 @@
       ]
     },
     {
-      "out": "../appdata/werbung/handy-4-dateien.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/4-dateien.png",
       "formats": [
         "promo-narrow"
       ],
@@ -729,33 +871,60 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Dateiablage",
+              "text": {
+                "de-DE": "Dateiablage",
+                "en-GB": "File storage",
+                "en-US": "File storage",
+                "fr-FR": "Stockage de fichiers",
+                "da-DK": "Fillager",
+                "no-NO": "Fillagring",
+                "pl-PL": "Przechowywanie plików",
+                "sv-SE": "Fillagring"
+              },
               "size": 2.6
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Dokumente sicher verwahren",
+              "text": {
+                "de-DE": "Dokumente sicher verwahren",
+                "en-GB": "Keep documents safe",
+                "en-US": "Keep documents safe",
+                "fr-FR": "Vos documents en sécurité",
+                "da-DK": "Opbevar dokumenter sikkert",
+                "no-NO": "Oppbevar dokumenter trygt",
+                "pl-PL": "Dokumenty w bezpiecznym miejscu",
+                "sv-SE": "Förvara dokument säkert"
+              },
               "size": 7.8
             },
             {
               "type": "text",
               "style": "body",
-              "text": "In denselben Ordnern wie deine Passwörter: Ausweise, Verträge und Notizen sicher in der KeePass-Datei — ein Tipp öffnet die Datei.",
+              "text": {
+                "de-DE": "In denselben Ordnern wie deine Passwörter: Ausweise, Verträge und Notizen sicher in der KeePass-Datei — ein Tipp öffnet die Datei.",
+                "en-GB": "In the same folders as your passwords: IDs, contracts and notes stored safely in the KeePass file — one tap opens the file.",
+                "en-US": "In the same folders as your passwords: IDs, contracts and notes stored safely in the KeePass file — one tap opens the file.",
+                "fr-FR": "Dans les mêmes dossiers que vos mots de passe : pièces d’identité, contrats et notes en sécurité dans le fichier KeePass — un appui ouvre le fichier.",
+                "da-DK": "I de samme mapper som dine adgangskoder: ID, kontrakter og noter sikkert i KeePass-filen — ét tryk åbner filen.",
+                "no-NO": "I de samme mappene som passordene dine: ID, kontrakter og notater trygt i KeePass-filen — ett trykk åpner filen.",
+                "pl-PL": "W tych samych folderach co hasła: dowody, umowy i notatki bezpiecznie w pliku KeePass — jedno dotknięcie otwiera plik.",
+                "sv-SE": "I samma mappar som dina lösenord: ID-handlingar, avtal och anteckningar säkert i KeePass-filen — ett tryck öppnar filen."
+              },
               "size": 3.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-7_light.png",
+          "screen": "../appdata/screenshots/{lang}/wide-7_light.png",
           "left": 5,
           "top": 36,
           "width": 128
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-8_light.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-8_light.png",
           "right": 6,
           "top": 39,
           "width": 50
@@ -763,19 +932,19 @@
       ]
     },
     {
-      "copy": "../appdata/screenshot-narrow-4_light.png",
-      "out": "../appdata/werbung/handy-5-totp.png"
+      "copy": "../appdata/screenshots/{lang}/narrow-4_light.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/5-totp.png"
     },
     {
-      "copy": "../appdata/screenshot-narrow-6_light.png",
-      "out": "../appdata/werbung/handy-6-vorschau.png"
+      "copy": "../appdata/screenshots/{lang}/narrow-6_light.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/6-vorschau.png"
     },
     {
-      "copy": "../appdata/screenshot-narrow-1_light.png",
-      "out": "../appdata/werbung/handy-7-entsperren.png"
+      "copy": "../appdata/screenshots/{lang}/narrow-1_light.png",
+      "out": "../appdata/store/{lang}/images/phoneScreenshots/7-entsperren.png"
     },
     {
-      "out": "../appdata/werbung/breit-1-titel.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/1-titel.png",
       "formats": [
         "promo-wide"
       ],
@@ -811,7 +980,64 @@
       ]
     },
     {
-      "out": "../appdata/werbung/breit-2-uebersicht.png",
+      "out": "../appdata/store/{lang}/images/featureGraphic.png",
+      "formats": [
+        "feature"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 6,
+          "right": 6,
+          "top": 0,
+          "bottom": 0,
+          "align": "left",
+          "valign": "center",
+          "gap": 2.4,
+          "items": [
+            {
+              "type": "logo",
+              "size": 30
+            }
+          ]
+        },
+        {
+          "type": "stack",
+          "left": 40,
+          "right": 6,
+          "top": 0,
+          "bottom": 0,
+          "align": "left",
+          "valign": "center",
+          "gap": 2.4,
+          "items": [
+            {
+              "type": "text",
+              "style": "title",
+              "text": "{name}",
+              "size": 16
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Passwörter, 2FA-Codes & Passkeys – lokal, ohne Konto",
+                "en-GB": "Passwords, 2FA codes & passkeys – local, no account",
+                "en-US": "Passwords, 2FA codes & passkeys – local, no account",
+                "fr-FR": "Mots de passe, codes 2FA & passkeys – en local, sans compte",
+                "da-DK": "Adgangskoder, 2FA-koder og passkeys – lokalt, uden konto",
+                "no-NO": "Passord, 2FA-koder og passkeys – lokalt, uten konto",
+                "pl-PL": "Hasła, kody 2FA i passkeys – lokalnie, bez konta",
+                "sv-SE": "Lösenord, 2FA-koder och passkeys – lokalt, utan konto"
+              },
+              "size": 6.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/2-uebersicht.png",
       "formats": [
         "promo-wide"
       ],
@@ -826,33 +1052,70 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Übersicht"
+              "text": {
+                "de-DE": "Übersicht",
+                "en-GB": "Overview",
+                "en-US": "Overview",
+                "fr-FR": "Vue d’ensemble",
+                "da-DK": "Overblik",
+                "no-NO": "Oversikt",
+                "pl-PL": "Przegląd",
+                "sv-SE": "Översikt"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Alles auf einen Blick"
+              "text": {
+                "de-DE": "Alles auf einen Blick",
+                "en-GB": "Everything at a glance",
+                "en-US": "Everything at a glance",
+                "fr-FR": "Tout en un coup d’œil",
+                "da-DK": "Alt på ét blik",
+                "no-NO": "Alt på ett blikk",
+                "pl-PL": "Wszystko w jednym miejscu",
+                "sv-SE": "Allt i en överblick"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Passwörter, Passkeys, 2FA-Codes und Dateien — dazu der Sicherheitscheck für Passwörter & Emails.",
+              "text": {
+                "de-DE": "Passwörter, Passkeys, 2FA-Codes und Dateien — dazu der Sicherheitscheck für Passwörter & Emails.",
+                "en-GB": "Passwords, passkeys, 2FA codes and files — plus a security check for passwords & email addresses.",
+                "en-US": "Passwords, passkeys, 2FA codes and files — plus a security check for passwords & email addresses.",
+                "fr-FR": "Mots de passe, passkeys, codes 2FA et fichiers — avec un contrôle de sécurité des mots de passe et adresses e-mail.",
+                "da-DK": "Adgangskoder, passkeys, 2FA-koder og filer — plus et sikkerhedstjek af adgangskoder og e-mails.",
+                "no-NO": "Passord, passkeys, 2FA-koder og filer — pluss en sikkerhetssjekk av passord og e-postadresser.",
+                "pl-PL": "Hasła, passkeys, kody 2FA i pliki — do tego kontrola bezpieczeństwa haseł i adresów e-mail.",
+                "sv-SE": "Lösenord, passkeys, 2FA-koder och filer — plus en säkerhetskontroll av lösenord och e-postadresser."
+              },
               "size": 2.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-2_light.png",
+          "screen": "../appdata/screenshots/{lang}/wide-2_light.png",
           "left": 38,
           "right": 4,
           "top": 10,
           "bottom": 10
         }
-      ]
+      ],
+      "caption": {
+        "de-DE": "Übersicht mit den zuletzt genutzten Einträgen",
+        "en-GB": "Overview with recently used entries",
+        "en-US": "Overview with recently used entries",
+        "fr-FR": "Vue d’ensemble avec les entrées récentes",
+        "da-DK": "Overblik med senest brugte poster",
+        "no-NO": "Oversikt med sist brukte oppføringer",
+        "pl-PL": "Przegląd z ostatnio używanymi wpisami",
+        "sv-SE": "Översikt med senast använda poster"
+      }
     },
     {
-      "out": "../appdata/werbung/breit-3-passwoerter.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/3-passwoerter.png",
       "formats": [
         "promo-wide"
       ],
@@ -867,33 +1130,70 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Passwörter"
+              "text": {
+                "de-DE": "Passwörter",
+                "en-GB": "Passwords",
+                "en-US": "Passwords",
+                "fr-FR": "Mots de passe",
+                "da-DK": "Adgangskoder",
+                "no-NO": "Passord",
+                "pl-PL": "Hasła",
+                "sv-SE": "Lösenord"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Ordnung, die mitdenkt"
+              "text": {
+                "de-DE": "Ordnung, die mitdenkt",
+                "en-GB": "Order that thinks ahead",
+                "en-US": "Order that thinks ahead",
+                "fr-FR": "Un rangement qui pense pour vous",
+                "da-DK": "Orden, der tænker med",
+                "no-NO": "Orden som tenker med",
+                "pl-PL": "Porządek, który myśli za Ciebie",
+                "sv-SE": "Ordning som tänker med"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "Ordner und Tags um den Überblick zu behalten. Eine Ampel um den Passwortstatus immer im Blick zu haben (schwach, geleakt, mehrfach genutzt).",
+              "text": {
+                "de-DE": "Ordner und Tags um den Überblick zu behalten. Eine Ampel um den Passwortstatus immer im Blick zu haben (schwach, geleakt, mehrfach genutzt).",
+                "en-GB": "Folders and tags keep things tidy. A traffic light always shows the state of each password (weak, leaked, reused).",
+                "en-US": "Folders and tags keep things tidy. A traffic light always shows the state of each password (weak, leaked, reused).",
+                "fr-FR": "Dossiers et tags pour garder une vue claire. Un feu tricolore indique toujours l’état de chaque mot de passe (faible, divulgué, réutilisé).",
+                "da-DK": "Mapper og tags giver overblik. Et trafiklys viser altid status for hver adgangskode (svag, lækket, genbrugt).",
+                "no-NO": "Mapper og tagger gir oversikt. Et trafikklys viser alltid statusen til hvert passord (svakt, lekket, gjenbrukt).",
+                "pl-PL": "Foldery i tagi dla porządku. Sygnalizator zawsze pokazuje stan każdego hasła (słabe, wyciekło, użyte wielokrotnie).",
+                "sv-SE": "Mappar och taggar ger överblick. Ett trafikljus visar alltid status för varje lösenord (svagt, läckt, återanvänt)."
+              },
               "size": 2.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-3.png",
+          "screen": "../appdata/screenshots/{lang}/wide-3.png",
           "left": 4,
           "right": 38,
           "top": 10,
           "bottom": 10
         }
-      ]
+      ],
+      "caption": {
+        "de-DE": "Passwörter in Ordnern, mit Suche und Stärke-Anzeige",
+        "en-GB": "Passwords in folders, with search and strength indicator",
+        "en-US": "Passwords in folders, with search and strength indicator",
+        "fr-FR": "Mots de passe en dossiers, avec recherche et indicateur de robustesse",
+        "da-DK": "Adgangskoder i mapper med søgning og styrkevisning",
+        "no-NO": "Passord i mapper, med søk og styrkevisning",
+        "pl-PL": "Hasła w folderach, z wyszukiwaniem i wskaźnikiem siły",
+        "sv-SE": "Lösenord i mappar, med sökning och styrkeindikator"
+      }
     },
     {
-      "out": "../appdata/werbung/breit-4-dateien.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/4-dateien.png",
       "formats": [
         "promo-wide"
       ],
@@ -908,24 +1208,51 @@
             {
               "type": "text",
               "style": "caption",
-              "text": "Dateiablage"
+              "text": {
+                "de-DE": "Dateiablage",
+                "en-GB": "File storage",
+                "en-US": "File storage",
+                "fr-FR": "Stockage de fichiers",
+                "da-DK": "Fillager",
+                "no-NO": "Fillagring",
+                "pl-PL": "Przechowywanie plików",
+                "sv-SE": "Fillagring"
+              }
             },
             {
               "type": "text",
               "style": "heading",
-              "text": "Dokumente sicher verwahren"
+              "text": {
+                "de-DE": "Dokumente sicher verwahren",
+                "en-GB": "Keep documents safe",
+                "en-US": "Keep documents safe",
+                "fr-FR": "Vos documents en sécurité",
+                "da-DK": "Opbevar dokumenter sikkert",
+                "no-NO": "Oppbevar dokumenter trygt",
+                "pl-PL": "Dokumenty w bezpiecznym miejscu",
+                "sv-SE": "Förvara dokument säkert"
+              }
             },
             {
               "type": "text",
               "style": "body",
-              "text": "In denselben Ordnern wie deine Passwörter: Ausweise, Verträge und Notizen sicher in der KeePass-Datei — ein Klick öffnet die Datei.",
+              "text": {
+                "de-DE": "In denselben Ordnern wie deine Passwörter: Ausweise, Verträge und Notizen sicher in der KeePass-Datei — ein Klick öffnet die Datei.",
+                "en-GB": "In the same folders as your passwords: IDs, contracts and notes stored safely in the KeePass file — one click opens the file.",
+                "en-US": "In the same folders as your passwords: IDs, contracts and notes stored safely in the KeePass file — one click opens the file.",
+                "fr-FR": "Dans les mêmes dossiers que vos mots de passe : pièces d’identité, contrats et notes en sécurité dans le fichier KeePass — un clic ouvre le fichier.",
+                "da-DK": "I de samme mapper som dine adgangskoder: ID, kontrakter og noter sikkert i KeePass-filen — ét klik åbner filen.",
+                "no-NO": "I de samme mappene som passordene dine: ID, kontrakter og notater trygt i KeePass-filen — ett klikk åpner filen.",
+                "pl-PL": "W tych samych folderach co hasła: dowody, umowy i notatki bezpiecznie w pliku KeePass — jedno kliknięcie otwiera plik.",
+                "sv-SE": "I samma mappar som dina lösenord: ID-handlingar, avtal och anteckningar säkert i KeePass-filen — ett klick öppnar filen."
+              },
               "size": 2.8
             }
           ]
         },
         {
           "type": "tablet",
-          "screen": "../appdata/screenshot-wide-7_light.png",
+          "screen": "../appdata/screenshots/{lang}/wide-7_light.png",
           "left": 38,
           "right": 4,
           "top": 10,
@@ -933,27 +1260,47 @@
         },
         {
           "type": "phone",
-          "screen": "../appdata/screenshot-narrow-8_light.png",
+          "screen": "../appdata/screenshots/{lang}/narrow-8_light.png",
           "left": 30,
           "top": 14,
           "height": 76
         }
-      ]
+      ],
+      "caption": {
+        "de-DE": "Verschlüsselte Dateiablage",
+        "en-GB": "Encrypted file storage",
+        "en-US": "Encrypted file storage",
+        "fr-FR": "Stockage de fichiers chiffré",
+        "da-DK": "Krypteret fillager",
+        "no-NO": "Kryptert fillagring",
+        "pl-PL": "Szyfrowane przechowywanie plików",
+        "sv-SE": "Krypterad fillagring"
+      }
     },
     {
-      "copy": "../appdata/screenshot-wide-4_light.png",
-      "out": "../appdata/werbung/breit-5-totp.png"
+      "copy": "../appdata/screenshots/{lang}/wide-4_light.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/5-totp.png"
     },
     {
-      "copy": "../appdata/screenshot-wide-6_light.png",
-      "out": "../appdata/werbung/breit-6-vorschau.png"
+      "copy": "../appdata/screenshots/{lang}/wide-6_light.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/6-vorschau.png",
+      "caption": {
+        "de-DE": "Vorschau von Anhängen – Markdown mit Bildern",
+        "en-GB": "Attachment preview – Markdown with images",
+        "en-US": "Attachment preview – Markdown with images",
+        "fr-FR": "Aperçu des pièces jointes – Markdown avec images",
+        "da-DK": "Forhåndsvisning af vedhæftninger – Markdown med billeder",
+        "no-NO": "Forhåndsvisning av vedlegg – Markdown med bilder",
+        "pl-PL": "Podgląd załączników – Markdown z obrazami",
+        "sv-SE": "Förhandsvisning av bilagor – Markdown med bilder"
+      }
     },
     {
-      "copy": "../appdata/screenshot-wide-1_light.png",
-      "out": "../appdata/werbung/breit-7-entsperren.png"
+      "copy": "../appdata/screenshots/{lang}/wide-1_light.png",
+      "out": "../appdata/store/{lang}/images/tenInchScreenshots/7-entsperren.png"
     },
     {
-      "out": "../appdata/werbung/social.png",
+      "out": "../appdata/store/{lang}/images/social.png",
       "formats": [
         "social"
       ],
@@ -987,6 +1334,10 @@
           ]
         }
       ]
+    },
+    {
+      "copy": "../appdata/icons/icon.png",
+      "out": "../appdata/store/{lang}/images/icon.png"
     }
   ]
 }

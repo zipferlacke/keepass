@@ -288,6 +288,7 @@ pub fn run() {
             // Datenbank
             database::vault_list_entries,
             database::vault_folders,
+            database::vault_recycle_bin,
             database::vault_commit,
             database::vault_sync,
             database::vault_versions,
