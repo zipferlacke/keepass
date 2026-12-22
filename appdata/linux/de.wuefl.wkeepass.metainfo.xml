@@ -255,18 +255,14 @@
   </branding>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/8-geraete.png</image>
-      <caption>The same database on computer and phone</caption>
-      <caption xml:lang="de">Dieselbe Datenbank auf Rechner und Handy</caption>
-      <caption xml:lang="en_GB">The same database on computer and phone</caption>
-      <caption xml:lang="fr">La même base sur ordinateur et téléphone</caption>
-      <caption xml:lang="da">Samme database på computer og telefon</caption>
-      <caption xml:lang="nb">Samme database på datamaskin og telefon</caption>
-      <caption xml:lang="pl">Ta sama baza na komputerze i telefonie</caption>
-      <caption xml:lang="sv">Samma databas på dator och telefon</caption>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/2-uebersicht.png</image>
+      <image>https://wuefl.de/wkeepass/store/en-US/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="de">https://wuefl.de/wkeepass/store/de-DE/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="en_GB">https://wuefl.de/wkeepass/store/en-GB/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="fr">https://wuefl.de/wkeepass/store/fr-FR/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="da">https://wuefl.de/wkeepass/store/da-DK/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="nb">https://wuefl.de/wkeepass/store/no-NO/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="pl">https://wuefl.de/wkeepass/store/pl-PL/tenInchScreenshots/2-uebersicht.png</image>
+      <image xml:lang="sv">https://wuefl.de/wkeepass/store/sv-SE/tenInchScreenshots/2-uebersicht.png</image>
       <caption>Overview with recently used entries</caption>
       <caption xml:lang="de">Übersicht mit den zuletzt genutzten Einträgen</caption>
       <caption xml:lang="en_GB">Overview with recently used entries</caption>
@@ -277,7 +273,14 @@
       <caption xml:lang="sv">Översikt med senast använda poster</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/3-passwoerter.png</image>
+      <image>https://wuefl.de/wkeepass/store/en-US/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="de">https://wuefl.de/wkeepass/store/de-DE/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="en_GB">https://wuefl.de/wkeepass/store/en-GB/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="fr">https://wuefl.de/wkeepass/store/fr-FR/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="da">https://wuefl.de/wkeepass/store/da-DK/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="nb">https://wuefl.de/wkeepass/store/no-NO/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="pl">https://wuefl.de/wkeepass/store/pl-PL/tenInchScreenshots/3-passwoerter.png</image>
+      <image xml:lang="sv">https://wuefl.de/wkeepass/store/sv-SE/tenInchScreenshots/3-passwoerter.png</image>
       <caption>Passwords in folders, with search and strength indicator</caption>
       <caption xml:lang="de">Passwörter in Ordnern, mit Suche und Stärke-Anzeige</caption>
       <caption xml:lang="en_GB">Passwords in folders, with search and strength indicator</caption>
@@ -288,7 +291,14 @@
       <caption xml:lang="sv">Lösenord i mappar, med sökning och styrkeindikator</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/4-dateien.png</image>
+      <image>https://wuefl.de/wkeepass/store/en-US/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="de">https://wuefl.de/wkeepass/store/de-DE/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="en_GB">https://wuefl.de/wkeepass/store/en-GB/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="fr">https://wuefl.de/wkeepass/store/fr-FR/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="da">https://wuefl.de/wkeepass/store/da-DK/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="nb">https://wuefl.de/wkeepass/store/no-NO/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="pl">https://wuefl.de/wkeepass/store/pl-PL/tenInchScreenshots/4-dateien.png</image>
+      <image xml:lang="sv">https://wuefl.de/wkeepass/store/sv-SE/tenInchScreenshots/4-dateien.png</image>
       <caption>Encrypted file storage</caption>
       <caption xml:lang="de">Verschlüsselte Dateiablage</caption>
       <caption xml:lang="en_GB">Encrypted file storage</caption>
@@ -299,7 +309,14 @@
       <caption xml:lang="sv">Krypterad fillagring</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/tenInchScreenshots/6-vorschau.png</image>
+      <image>https://wuefl.de/wkeepass/store/en-US/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="de">https://wuefl.de/wkeepass/store/de-DE/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="en_GB">https://wuefl.de/wkeepass/store/en-GB/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="fr">https://wuefl.de/wkeepass/store/fr-FR/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="da">https://wuefl.de/wkeepass/store/da-DK/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="nb">https://wuefl.de/wkeepass/store/no-NO/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="pl">https://wuefl.de/wkeepass/store/pl-PL/tenInchScreenshots/6-vorschau.png</image>
+      <image xml:lang="sv">https://wuefl.de/wkeepass/store/sv-SE/tenInchScreenshots/6-vorschau.png</image>
       <caption>Attachment preview – Markdown with images</caption>
       <caption xml:lang="de">Vorschau von Anhängen – Markdown mit Bildern</caption>
       <caption xml:lang="en_GB">Attachment preview – Markdown with images</caption>
@@ -308,6 +325,24 @@
       <caption xml:lang="nb">Forhåndsvisning av vedlegg – Markdown med bilder</caption>
       <caption xml:lang="pl">Podgląd załączników – Markdown z obrazami</caption>
       <caption xml:lang="sv">Förhandsvisning av bilagor – Markdown med bilder</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://wuefl.de/wkeepass/store/en-US/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="de">https://wuefl.de/wkeepass/store/de-DE/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="en_GB">https://wuefl.de/wkeepass/store/en-GB/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="fr">https://wuefl.de/wkeepass/store/fr-FR/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="da">https://wuefl.de/wkeepass/store/da-DK/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="nb">https://wuefl.de/wkeepass/store/no-NO/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="pl">https://wuefl.de/wkeepass/store/pl-PL/tenInchScreenshots/8-geraete.png</image>
+      <image xml:lang="sv">https://wuefl.de/wkeepass/store/sv-SE/tenInchScreenshots/8-geraete.png</image>
+      <caption>The same database on computer and phone</caption>
+      <caption xml:lang="de">Dieselbe Datenbank auf Rechner und Handy</caption>
+      <caption xml:lang="en_GB">The same database on computer and phone</caption>
+      <caption xml:lang="fr">La même base sur ordinateur et téléphone</caption>
+      <caption xml:lang="da">Samme database på computer og telefon</caption>
+      <caption xml:lang="nb">Samme database på datamaskin og telefon</caption>
+      <caption xml:lang="pl">Ta sama baza na komputerze i telefonie</caption>
+      <caption xml:lang="sv">Samma databas på dator och telefon</caption>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>

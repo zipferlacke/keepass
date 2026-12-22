@@ -7,8 +7,8 @@ Quellen:
 - appdata/store/<locale>/short_description.txt  → <summary>
 - appdata/store/<locale>/full_description.txt   → <description>
 - tools/takeshots.json, Einträge in `compose` mit `caption` → <screenshots>
-  (Bild aus appdata/store/de-DE/images/…, Beschriftung je Sprache; nur die
-  deutschen Bilder sind eingecheckt)
+  (Bild je Sprache von der Webseite, wohin tools/webseite-bilder.sh die Bilder
+  aus appdata/store/<locale>/images/ legt; Beschriftung je Sprache)
 
 Ohne xml:lang steht Englisch (en-US), wie AppStream es erwartet; die übrigen
 Sprachen tragen ihr xml:lang. Alles außerhalb der drei Blöcke bleibt, wie es ist.
@@ -28,7 +28,7 @@ STORE = WURZEL / 'appdata' / 'store'
 TAKESHOTS = WURZEL / 'tools' / 'takeshots.json'
 ZIELE = [WURZEL / 'flatpak' / 'de.wuefl.wkeepass.metainfo.xml',
          WURZEL / 'appdata' / 'linux' / 'de.wuefl.wkeepass.metainfo.xml']
-BILDER = 'https://raw.githubusercontent.com/zipferlacke/keepass/main/appdata/store/de-DE/images/{pfad}'
+BILDER = 'https://wuefl.de/wkeepass/store/{locale}/{pfad}'
 
 # Store-Locale → xml:lang; None ist die Vorgabe ohne Attribut.
 SPRACHEN = {'en-US': None, 'de-DE': 'de', 'en-GB': 'en_GB', 'fr-FR': 'fr', 'da-DK': 'da',
@@ -80,14 +80,17 @@ def screenshots(einzug):
     cfg = json.loads(TAKESHOTS.read_text(encoding='utf-8'))
     zeilen = [f'{einzug}<screenshots>']
     erstes = True
-    for bild in cfg['compose']:
-        caption = bild.get('caption')
-        if not caption:
-            continue
+    # Nach der Nummer im Dateinamen; das erste ist der Standard
+    bilder = sorted((b for b in cfg['compose'] if b.get('caption')),
+                    key=lambda b: b['out'].rsplit('/', 1)[1])
+    for bild in bilder:
+        caption = bild['caption']
         pfad = bild['out'].split('/images/', 1)[1]
         art = ' type="default"' if erstes else ''
         zeilen.append(f'{einzug}  <screenshot{art}>')
-        zeilen.append(f'{einzug}    <image>{escape(BILDER.format(pfad=pfad))}</image>')
+        for locale, lang in SPRACHEN.items():
+            url = BILDER.format(locale=locale, pfad=pfad)
+            zeilen.append(f'{einzug}    <image{attr(lang)}>{escape(url)}</image>')
         for locale, lang in SPRACHEN.items():
             zeilen.append(f'{einzug}    <caption{attr(lang)}>{escape(caption[locale])}</caption>')
         zeilen.append(f'{einzug}  </screenshot>')

@@ -204,8 +204,9 @@ Die Version steht im obersten Eintrag von `appdata/messages.json`; `python3 appd
 Store-Texte und -Bilder haben je Sprache eine Quelle, `appdata/store/<locale>/` (de-DE, en-GB, en-US, fr-FR,
 da-DK, no-NO, pl-PL, sv-SE). `takeshots keepass` nimmt die Screenshots in jeder Sprache auf – auch die
 Beispieldaten der Demo sind übersetzt (`src-ui/config/demo/`) – und legt die fertigen Bilder wie bei fastlane
-unter `images/` ab; eingecheckt sind davon nur die deutschen. `tools/metainfo.py` schreibt daraus Beschreibung und Screenshots der Flatpak-Metainfo,
-`tools/webseite-bilder.sh` die Bilder der Webseite.
+unter `images/` ab; eingecheckt sind sie nicht. `tools/metainfo.py` schreibt daraus Beschreibung und Screenshots der Flatpak-Metainfo,
+`tools/webseite-bilder.sh` legt die Bilder auf die Webseite
+(`wuefl.de/wkeepass/store/<locale>/`), von wo die Metainfo sie holt.
 
 Die macOS-Fassung ist ad-hoc signiert, ohne Zertifikat von Apple (`bundle.macOS.signingIdentity: "-"`).
 macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, dann unter
