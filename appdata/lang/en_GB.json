@@ -80,6 +80,7 @@
       "benutzernameKopieren": "Copy username",
       "passwortKopieren": "Copy password",
       "totpKopieren": "Copy TOTP",
+      "auswaehlen": "Select",
       "ausschneiden": "Cut",
       "iconNeuLaden": "Reload icon",
       "namenUebernehmen": "Use name from website",
@@ -122,6 +123,7 @@
         "other": "{n} names applied."
       }
     },
+    "wurzel": "General",
     "spalten": {
       "name": "Name",
       "benutzer": "User",
@@ -308,9 +310,6 @@
       "markdown": {
         "details": "Details",
         "bild": "[Image: {text}]"
-      },
-      "pdf": {
-        "hinweis": "If the embedded viewer shows nothing, download the file using the button at the top right."
       },
       "keineVorschau": "There is no preview for this file type.<br>Download it using the button at the top right to open it.",
       "fehler": "Preview not possible: {fehler}"
@@ -625,6 +624,7 @@
         "keine": "No attachments yet.",
         "zumAnzeigen": "{name} — click to view",
         "entfernen": "Remove",
+        "entfernenLang": "Remove only this file – the entry stays",
         "herunterladen": "Download",
         "leer": "(empty)",
         "dateienKeine": "No files yet",
@@ -657,7 +657,13 @@
         "wurdeBearbeitet": "“{name}” has been edited.",
         "nameUngueltig": "The name must not be empty or contain a slash.",
         "speichernFehlgeschlagen": "Saving failed: {fehler}",
-        "umbenennenFehlgeschlagen": "Renaming failed: {fehler}"
+        "umbenennenFehlgeschlagen": "Renaming failed: {fehler}",
+        "typWarnung": {
+          "titel": "Change file type?",
+          "text": "“{alt}” becomes “{neu}”. The content stays the same, but programs recognise a file by its extension – with the new one it may no longer open.",
+          "aendern": "Change type",
+          "behalten": "Keep {endung}"
+        }
       },
       "neueDatei": {
         "titel": "New file",
@@ -680,6 +686,13 @@
         "schonAngehaengt": "“{name}” is already attached to this entry.",
         "nameVergeben": "“{name}” already exists in this entry.",
         "anlegenFehlgeschlagen": "Creating failed: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "No files left",
+        "text": "“{name}” will then contain no file. Move the whole entry to the recycle bin?",
+        "loeschen": "Move to recycle bin",
+        "behalten": "Keep it empty",
+        "geloescht": "Entry moved to the recycle bin."
       }
     },
     "ordner": {
@@ -1275,6 +1288,11 @@
     "online": {
       "titel": "What may go online?",
       "text": "WKeePass needs no account and no server of its own. Some convenience features do query third-party services, though — choose which of them you want.",
+      "gruppen": {
+        "websites": "Websites",
+        "sicherheit": "Security check",
+        "updates": "Updates"
+      },
       "symbole": "Load website icons",
       "symboleHinweis": "Fetches a site’s icon directly from it (e.g. github.com). The site sees your IP address.",
       "namen": "Fetch website names",

@@ -31,13 +31,15 @@ const PASSKEY_FOLDER = 'Passkeys';
 
 let entriesCache = [];
 let foldersCache = [];
+let recycleBinPath = null;
 let dirty = false;
 let opened = false;
 
 async function refresh() {
-  [entriesCache, foldersCache] = await Promise.all([
+  [entriesCache, foldersCache, recycleBinPath] = await Promise.all([
     invoke('vault_list_entries'),
-    invoke('vault_folders')
+    invoke('vault_folders'),
+    invoke('vault_recycle_bin')
   ]);
 }
 
@@ -129,6 +131,7 @@ export async function lock() {
   await invoke('vault_lock');
   entriesCache = [];
   foldersCache = [];
+  recycleBinPath = null;
   dirty = false;
   opened = false;
 }
@@ -225,6 +228,11 @@ export function getEntry(id) {
 
 export function folders() {
   return [...foldersCache].sort((a, b) => a.localeCompare(b, 'de'));
+}
+
+/** Pfad des Papierkorbs, oder null, solange die Datenbank keinen hat. */
+export function recycleBin() {
+  return recycleBinPath;
 }
 
 export function allTags() {

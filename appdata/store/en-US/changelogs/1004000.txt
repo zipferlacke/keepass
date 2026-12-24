@@ -1,0 +1,6 @@
+• PDFs now show everywhere, including on the phone
+• A short hold opens the menu, a longer hold moves entries and files
+• “+” creates in the tapped folder
+• Confirmation before a file’s extension changes
+• Fix: attached files keep their name and extension
+• Fix: long file names wrap

@@ -1,0 +1,6 @@
+• PDFs werden jetzt überall angezeigt, auch am Handy
+• Kurz halten öffnet das Menü, länger halten verschiebt Einträge und Dateien
+• „+“ legt im angetippten Ordner an
+• Rückfrage, bevor sich die Endung einer Datei ändert
+• Fix: Angehängte Dateien behalten ihren Namen und ihre Endung
+• Fix: Lange Dateinamen brechen um

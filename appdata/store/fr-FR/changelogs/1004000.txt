@@ -1,0 +1,6 @@
+• Les PDF s’affichent partout, aussi sur le téléphone
+• Un appui court ouvre le menu, un appui long déplace entrées et fichiers
+• « + » crée dans le dossier touché
+• Confirmation avant de changer l’extension d’un fichier
+• Correctif : les fichiers joints gardent leur nom et leur extension
+• Correctif : les noms de fichiers longs passent à la ligne

@@ -1,0 +1,5 @@
+• Ny mapp direkt när du skapar en post
+• Tomma mappar syns överallt, även under Filer och Nycklar
+• Aktuell TOTP-kod med återstående tid direkt i posten
+• Meddelande om nya versioner, även manuellt i inställningarna
+• Åtgärd: Papperskorgen visades också som en tom mapp

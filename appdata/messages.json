@@ -8,6 +8,21 @@
 
     "changelog":[
         {
+            "version":"1.4.0",
+            "date":"2026-12-24",
+            "changes":[
+                "PDFs werden jetzt überall angezeigt, auch am Handy – Seite für Seite, direkt in der App",
+                "Halten am Handy: kurz halten öffnet das Menü mit „Neuer Eintrag“, „Neuer Ordner“ und „Auswählen“, länger halten verschiebt Einträge und Dateien in einen anderen Ordner; mit der Maus Rechtsklick fürs Menü und gedrückt ziehen zum Verschieben",
+                "Dateien lassen sich in der Dateiansicht in andere Ordner ziehen",
+                "„+“ legt im angetippten Ordner an",
+                "Ändert sich beim Umbenennen einer Datei die Endung, fragt die App nach – so bleibt ein PDF ein PDF",
+                "Entfernt man einem Datei-Eintrag die letzte Datei, fragt die App, ob der Eintrag in den Papierkorb soll",
+                "„Was darf ins Netz?“ übersichtlicher: Websites, Sicherheitscheck und Updates je in einer Kachel",
+                "Fix, Android: Angehängte Dateien hießen „Datenbank in Downloads“ und verloren ihre Endung",
+                "Fix: Lange Dateinamen ohne Leerzeichen brechen um, statt die Knöpfe aus dem Bild zu schieben"
+            ]
+        },
+        {
             "version":"1.3.2",
             "date":"2026-12-21",
             "changes":[

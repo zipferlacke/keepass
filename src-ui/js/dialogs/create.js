@@ -75,9 +75,12 @@ export async function startCreation() {
   if (!choice) return;
 
   // Jeder Weg bietet oben links einen Pfeil zurück zu dieser Auswahl.
-  if (choice === 'manual') { openEntryDialog(null, {}, { zurueck: startCreation }); return; }
-  if (choice === 'files') { openEntryDialog(null, {}, { mode: 'files', zurueck: startCreation }); return; }
-  if (choice === 'folder') { openFolderDialog({ zurueck: startCreation }); return; }
+  // Ein angetippter Ordner der Liste ist das Ziel.
+  const ordner = state.view === 'passwords' ? state.zielOrdner : null;
+  const vorgabe = ordner ? { folder: ordner } : {};
+  if (choice === 'manual') { openEntryDialog(null, vorgabe, { zurueck: startCreation }); return; }
+  if (choice === 'files') { openEntryDialog(null, vorgabe, { mode: 'files', zurueck: startCreation }); return; }
+  if (choice === 'folder') { openFolderDialog({ parent: ordner ?? '', zurueck: startCreation }); return; }
   if (choice === 'import') { importFromOtherApps({ zurueck: startCreation }); return; }
 
   try {

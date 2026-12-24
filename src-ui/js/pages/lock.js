@@ -347,35 +347,38 @@ function biometrieFehlt() {
 /**
  * Fragt einmal, was die App aus dem Netz holen darf (neue und bestehende
  * Installationen, `ui.onlineAsked`). Jeder Punkt nennt Ziel und Inhalt; vorbelegt
- * ist der bisherige Stand. Später unter Einstellungen → Prüfungen bzw. Einträge änderbar.
+ * ist der bisherige Stand. Die Punkte stehen nach Zweck gruppiert in je einer
+ * Kachel. Später unter Einstellungen → Prüfungen bzw. Einträge änderbar.
  */
 const ONLINE = [
-  ['icons.download', 'symbole'],
-  ['names.fromWebsite', 'namen'],
-  ['checks.passwordBreach', 'leaks'],
-  ['checks.emailBreach', 'email'],
-  ['checks.deletionLinks', 'loeschlinks'],
-  ['updates.check', 'updates']
+  ['websites', [['icons.download', 'symbole'], ['names.fromWebsite', 'namen']]],
+  ['sicherheit', [['checks.passwordBreach', 'leaks'], ['checks.emailBreach', 'email'], ['checks.deletionLinks', 'loeschlinks']]],
+  ['updates', [['updates.check', 'updates']]]
 ];
 
 export async function showOnlineQuestion() {
   return new Promise(resolve => {
     $('#welcome').hidden = false;
+    // i18n: entsperren.online.gruppen.websites entsperren.online.gruppen.sicherheit entsperren.online.gruppen.updates
     // i18n: entsperren.online.symbole entsperren.online.symboleHinweis entsperren.online.namen entsperren.online.namenHinweis entsperren.online.leaks entsperren.online.leaksHinweis entsperren.online.email entsperren.online.emailHinweis entsperren.online.loeschlinks entsperren.online.loeschlinksHinweis entsperren.online.updates entsperren.online.updatesHinweis
     $('#welcome-card').innerHTML = `
       ${BRAND_MARK}
       <h2>${t('entsperren.online.titel')}</h2>
       <p class="lock-sub">${t('entsperren.online.text')}</p>
-      ${ONLINE.map(([pfad, name]) => `
-        <div class="setting">
-          <div class="setting-label">
-            <strong>${t(`entsperren.online.${name}`)}</strong>
-            <small>${t(`entsperren.online.${name}Hinweis`)}</small>
-          </div>
-          <div class="setting-control">
-            <input type="checkbox" data-shape="toggle" data-online="${pfad}" ${settings.get(pfad, false) ? 'checked' : ''}>
-          </div>
-        </div>`).join('')}
+      ${ONLINE.map(([gruppe, punkte]) => `
+        <section class="online-gruppe">
+          <h3>${t(`entsperren.online.gruppen.${gruppe}`)}</h3>
+          ${punkte.map(([pfad, name]) => `
+            <div class="setting">
+              <div class="setting-label">
+                <strong>${t(`entsperren.online.${name}`)}</strong>
+                <small>${t(`entsperren.online.${name}Hinweis`)}</small>
+              </div>
+              <div class="setting-control">
+                <input type="checkbox" data-shape="toggle" data-online="${pfad}" ${settings.get(pfad, false) ? 'checked' : ''}>
+              </div>
+            </div>`).join('')}
+        </section>`).join('')}
       <p class="lock-sub">${t('entsperren.online.spaeter')}</p>
       <div class="lock-actions">
         <button type="button" class="button hightlight" data-shape="full" id="online-ok"><span class="msr">check</span>&nbsp;${t('entsperren.online.uebernehmen')}</button>

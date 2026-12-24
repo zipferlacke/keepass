@@ -56,7 +56,9 @@ export function systemSprache(codes = sprachen.map(l => l.code)) {
     if (codes.includes(voll)) return voll;
   }
   for (const tag of geraet) {
-    const kurz = String(tag ?? '').slice(0, 2).toLowerCase();
+    let kurz = String(tag ?? '').slice(0, 2).toLowerCase();
+    // Norwegisch melden Geräte als „no“, „nb“ oder „nn“; die Oberfläche hat Bokmål.
+    if (kurz === 'no' || kurz === 'nn') kurz = 'nb';
     const treffer = codes.find(c => c.slice(0, 2) === kurz);
     if (treffer) return treffer;
   }

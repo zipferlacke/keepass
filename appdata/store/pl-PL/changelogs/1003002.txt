@@ -1,0 +1,5 @@
+• Nowy folder od razu przy tworzeniu wpisu
+• Puste foldery widać wszędzie, także w Plikach i Kluczach dostępu
+• Bieżący kod TOTP z pozostałym czasem bezpośrednio we wpisie
+• Powiadomienie o nowych wersjach, także ręcznie w ustawieniach
+• Poprawka: kosz pojawiał się też jako pusty folder

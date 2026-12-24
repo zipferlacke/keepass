@@ -80,6 +80,7 @@
       "benutzernameKopieren": "Copier le nom d’utilisateur",
       "passwortKopieren": "Copier le mot de passe",
       "totpKopieren": "Copier le TOTP",
+      "auswaehlen": "Sélectionner",
       "ausschneiden": "Couper",
       "iconNeuLaden": "Recharger l’icône",
       "namenUebernehmen": "Reprendre le nom du site web",
@@ -122,6 +123,7 @@
         "other": "{n} noms repris."
       }
     },
+    "wurzel": "Général",
     "spalten": {
       "name": "Nom",
       "benutzer": "Utilisateur",
@@ -308,9 +310,6 @@
       "markdown": {
         "details": "Détails",
         "bild": "[Image : {text}]"
-      },
-      "pdf": {
-        "hinweis": "Si la visionneuse intégrée n’affiche rien, téléchargez le fichier avec le bouton en haut à droite."
       },
       "keineVorschau": "Aucun aperçu n’est disponible pour ce type de fichier.<br>Téléchargez-le avec le bouton en haut à droite pour l’ouvrir.",
       "fehler": "Aperçu impossible : {fehler}"
@@ -625,6 +624,7 @@
         "keine": "Aucune pièce jointe pour l’instant.",
         "zumAnzeigen": "{name} — cliquer pour afficher",
         "entfernen": "Retirer",
+        "entfernenLang": "Retirer seulement ce fichier – l’entrée reste",
         "herunterladen": "Télécharger",
         "leer": "(vide)",
         "dateienKeine": "Aucun fichier pour l’instant",
@@ -657,7 +657,13 @@
         "wurdeBearbeitet": "« {name} » a été modifié.",
         "nameUngueltig": "Le nom ne peut pas être vide ni contenir de barre oblique.",
         "speichernFehlgeschlagen": "Échec de l’enregistrement : {fehler}",
-        "umbenennenFehlgeschlagen": "Échec du renommage : {fehler}"
+        "umbenennenFehlgeschlagen": "Échec du renommage : {fehler}",
+        "typWarnung": {
+          "titel": "Changer le type de fichier ?",
+          "text": "« {alt} » devient « {neu} ». Le contenu reste le même, mais les programmes reconnaissent un fichier à son extension – avec la nouvelle, il risque de ne plus s’ouvrir.",
+          "aendern": "Changer le type",
+          "behalten": "Garder {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Nouveau fichier",
@@ -680,6 +686,13 @@
         "schonAngehaengt": "« {name} » est déjà joint à cette entrée.",
         "nameVergeben": "« {name} » existe déjà dans cette entrée.",
         "anlegenFehlgeschlagen": "Échec de la création : {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Plus aucun fichier",
+        "text": "« {name} » ne contiendra alors plus aucun fichier. Mettre toute l’entrée à la corbeille ?",
+        "loeschen": "Mettre à la corbeille",
+        "behalten": "La garder vide",
+        "geloescht": "Entrée mise à la corbeille."
       }
     },
     "ordner": {
@@ -1275,6 +1288,11 @@
     "online": {
       "titel": "Qu’est-ce qui peut aller sur le réseau ?",
       "text": "WKeePass n’a besoin ni de compte ni de serveur propre. Quelques fonctions de confort interrogent toutefois des services tiers — choisissez celles que vous souhaitez.",
+      "gruppen": {
+        "websites": "Sites web",
+        "sicherheit": "Contrôle de sécurité",
+        "updates": "Mises à jour"
+      },
       "symbole": "Charger les icônes des sites web",
       "symboleHinweis": "Récupère l’icône d’un site directement auprès de lui (par exemple github.com). Le site voit alors votre adresse IP.",
       "namen": "Récupérer les noms des sites web",

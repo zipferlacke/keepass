@@ -82,12 +82,17 @@ pub fn write(path: &str, bytes: &[u8]) -> Result<(), String> {
 
 /// Der Dateiname ohne Verzeichnis, für die Anzeige.
 ///
-/// In einer Adresse steht der Name nur teilweise: Der Dateispeicher von
+/// Bei einer Adresse fragt sie zuerst den Anbieter (`OpenableColumns.DISPLAY_NAME`).
+/// Sonst steht der Name nur teilweise in der Adresse: Der Dateispeicher von
 /// Android enthält ihn (`primary%3ADownload%2Ftest.kdbx`), Nextcloud und der
 /// Download-Anbieter nur eine Kennung. Dann wird die Herkunft angezeigt; der
 /// Name aus der Datenbank selbst steht nach dem Öffnen zur Verfügung.
 pub fn file_name(path: &str) -> String {
     if is_uri(path) {
+        // Der Anbieter kennt den Namen; in der Adresse steht oft nur eine Kennung.
+        if let Some(name) = uri::display_name(path).filter(|n| !n.trim().is_empty()) {
+            return name;
+        }
         let last = path.rsplit(['/', ':']).next().unwrap_or(path);
         let decoded = last
             .replace("%2F", "/")

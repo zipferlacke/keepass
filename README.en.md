@@ -24,12 +24,12 @@ described in [CONTEXT.md](CONTEXT.md) (in German).
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Database                 | Open and write KDBX 4, key file, six levels of encryption strength (default 16 MiB, also opens on an iPhone/iPad)                                                                   | `database.rs`, `pages/settings.js`                                      |
 | Unlock                   | Master password, app PIN, fingerprint/face, device key (Windows Hello etc.)                                                                                                         | `seal.rs`, `biometric.rs`, `keystore.rs`, `pages/lock.js`               |
-| Entries                  | Folders as collapsible groups (empty ones too, also in the file view), new folder straight from the entry, tags, drag to reorder, multi-select, cut and paste                                                                                  | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
+| Entries                  | Folders as collapsible groups (empty ones too, also in the file view), new folder straight from the entry, “+” creates in the tapped folder, tags, menu by right-click or a short hold, drag (mouse held down, finger held longer), multi-select, cut and paste                                                                                  | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
 | Keyboard                 | Ctrl+N, Ctrl+F, type to search, arrows, Enter, Del, Ctrl+X/V (see below)                                                                                                           | `pages/tasten.js`                                                       |
 | Recycle Bin              | Its own block below the entries; permanently gone after 30 days                                                                                                                     | `state.rs`, `pages/entries.js`                                          |
 | 2FA                      | TOTP codes (also live in the entry), QR code via camera or from an image, bulk exports (Google Authenticator)                                                                                                | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
 | Passkeys                 | WebAuthn keys in the database, on Android via the Credential Manager                                                                                                                | `passkey.rs`, `android_services.rs`                                     |
-| Files                    | Store attachments encrypted, with preview (image, PDF, text, Markdown)                                                                                                              | `dialogs/entry.js`, `data/preview.js`                                   |
+| Files                    | Store attachments encrypted, with preview (image, PDF via the bundled pdf.js, text, Markdown); drag into other folders; a different extension only after confirming                                       | `dialogs/entry.js`, `data/preview.js`                                   |
 | Sync                     | The same file on several devices; the app works with its own copy, the file is fetched, merged and written in the background; conflicts are resolved automatically where unambiguous, otherwise you choose per field                  | `database.rs`, `konflikt.rs`, `dialogs/konflikte.js`                    |
 | Versions                 | The last 30–100 versions (adjustable), each saying what it changed – after a merge, with its origin; revert individually or entirely                                                | `versions.rs`, `dialogs/versions.js`                                    |
 | Offline                  | Its own copy of every opened file: opening is instant from it, and changes land there first                                                                                         | `offline.rs`                                                            |
@@ -200,6 +200,13 @@ page's console comes out as text, and an error turns the run red. What needs two
 The version is in the topmost entry of `appdata/messages.json`; `python3 appdata/version.py` writes it into
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` and the Flatpak metainfo. Builds run through GitHub Actions
 (`.github/workflows/build.yml`) for Linux, Windows, macOS and Android as soon as a tag `vX.Y.Z` is pushed.
+
+Store texts and images have one source per language, `appdata/store/<locale>/` (de-DE, en-GB, en-US, fr-FR,
+da-DK, no-NO, pl-PL, sv-SE). `takeshots keepass` takes the screenshots in every language – the demo's sample
+data is translated too (`src-ui/config/demo/`) – and puts the finished images under `images/`, laid out as
+fastlane expects; they are not checked in. `tools/metainfo.py` writes the Flatpak metainfo's description and screenshots from them,
+`tools/webseite-bilder.sh` puts the images on the website
+(`wuefl.de/wkeepass/store/<locale>/`), where the metainfo fetches them from.
 
 The macOS build is ad-hoc signed, without a certificate from Apple (`bundle.macOS.signingIdentity: "-"`).
 macOS therefore does not open it by itself on first launch: open it once, then click “Open Anyway” under

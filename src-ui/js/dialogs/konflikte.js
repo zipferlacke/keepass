@@ -17,6 +17,7 @@ import * as vault from '../data/vault.js';
 import { dialog, banner } from '../ui/libs.js';
 import { esc } from '../core/state.js';
 import { t } from '../core/i18n.js';
+import { ordnerAnzeige } from '../core/entries.js';
 import { renderAll, refreshFromVault } from '../core/render.js';
 
 /** Verhindert, dass der Dialog zweimal geöffnet wird. */
@@ -70,7 +71,7 @@ function karte(k) {
       <div class="konflikt-kopf">
         <span class="msr">${k.kind === 'ordner' ? 'folder' : 'call_split'}</span>
         <strong>${esc(k.name || t('dialoge.konflikte.ohneTitel'))}</strong>
-        ${k.folder ? `<small>${esc(k.folder)}</small>` : ''}
+        ${k.folder ? `<small>${esc(ordnerAnzeige(k.folder))}</small>` : ''}
       </div>
       ${k.kind === 'ordner' ? '' : `
       <div class="konflikt-seiten">

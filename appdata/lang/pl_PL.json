@@ -88,6 +88,7 @@
       "benutzernameKopieren": "Kopiuj nazwę użytkownika",
       "passwortKopieren": "Kopiuj hasło",
       "totpKopieren": "Kopiuj TOTP",
+      "auswaehlen": "Zaznacz",
       "ausschneiden": "Wytnij",
       "iconNeuLaden": "Załaduj ikonę ponownie",
       "namenUebernehmen": "Przejmij nazwę ze strony",
@@ -132,6 +133,7 @@
         "other": "Przejęto {n} nazwy."
       }
     },
+    "wurzel": "Ogólne",
     "spalten": {
       "name": "Nazwa",
       "benutzer": "Użytkownik",
@@ -338,9 +340,6 @@
       "markdown": {
         "details": "Szczegóły",
         "bild": "[Obraz: {text}]"
-      },
-      "pdf": {
-        "hinweis": "Jeśli wbudowana przeglądarka niczego nie pokazuje, pobierz plik przyciskiem w prawym górnym rogu."
       },
       "keineVorschau": "Ten typ pliku nie ma podglądu.<br>Aby go otworzyć, pobierz go przyciskiem w prawym górnym rogu.",
       "fehler": "Podgląd niemożliwy: {fehler}"
@@ -657,6 +656,7 @@
         "keine": "Nie ma jeszcze załączników.",
         "zumAnzeigen": "{name} — kliknij, aby wyświetlić",
         "entfernen": "Usuń",
+        "entfernenLang": "Usuń tylko ten plik – wpis zostaje",
         "herunterladen": "Pobierz",
         "leer": "(pusty)",
         "dateienKeine": "Nie ma jeszcze plików",
@@ -689,7 +689,13 @@
         "wurdeBearbeitet": "Plik „{name}” został zmieniony.",
         "nameUngueltig": "Nazwa nie może być pusta ani zawierać ukośnika.",
         "speichernFehlgeschlagen": "Zapis nie powiódł się: {fehler}",
-        "umbenennenFehlgeschlagen": "Zmiana nazwy nie powiodła się: {fehler}"
+        "umbenennenFehlgeschlagen": "Zmiana nazwy nie powiodła się: {fehler}",
+        "typWarnung": {
+          "titel": "Zmienić typ pliku?",
+          "text": "„{alt}” zmieni się w „{neu}”. Zawartość pozostaje ta sama, ale programy rozpoznają plik po rozszerzeniu – z nowym może się już nie otworzyć.",
+          "aendern": "Zmień typ",
+          "behalten": "Zachowaj {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Nowy plik",
@@ -712,6 +718,13 @@
         "schonAngehaengt": "„{name}” jest już dołączony do tego wpisu.",
         "nameVergeben": "„{name}” już istnieje w tym wpisie.",
         "anlegenFehlgeschlagen": "Tworzenie nie powiodło się: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Brak plików",
+        "text": "„{name}” nie będzie już zawierać żadnego pliku. Przenieść cały wpis do kosza?",
+        "loeschen": "Przenieś do kosza",
+        "behalten": "Zostaw pusty",
+        "geloescht": "Wpis przeniesiono do kosza."
       }
     },
     "ordner": {
@@ -1315,6 +1328,11 @@
     "online": {
       "titel": "Co może łączyć się z siecią?",
       "text": "WKeePass nie potrzebuje konta ani własnego serwera. Niektóre wygodne funkcje odpytują jednak obce usługi — wybierz, które chcesz mieć.",
+      "gruppen": {
+        "websites": "Witryny",
+        "sicherheit": "Kontrola bezpieczeństwa",
+        "updates": "Aktualizacje"
+      },
       "symbole": "Wczytuj ikony witryn",
       "symboleHinweis": "Pobiera ikonę strony bezpośrednio z niej (np. github.com). Strona widzi przy tym twój adres IP.",
       "namen": "Pobieraj nazwy witryn",

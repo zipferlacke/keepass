@@ -1,0 +1,5 @@
+• Ny mappe direkte, når du opretter en post
+• Tomme mapper vises overalt, også under Filer og Adgangsnøgler
+• Aktuel TOTP-kode med resterende tid direkte i posten
+• Besked om nye versioner, også manuelt i indstillingerne
+• Rettelse: Papirkurven blev også vist som en tom mappe

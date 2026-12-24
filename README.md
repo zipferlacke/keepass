@@ -24,12 +24,12 @@ das Programm ins Netz schickt.
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
 | Datenbank                | KDBX 4 öffnen und schreiben, Schlüsseldatei, sechs Stufen der Verschlüsselungsstärke (Standard 16 MiB, geht auch am iPhone/iPad auf)                                              | `database.rs`, `pages/settings.js`                                      |
 | Entsperren               | Master-Passwort, App-PIN, Fingerabdruck/Gesicht, Geräteschlüssel (Windows Hello u. a.)                                                                                              | `seal.rs`, `biometric.rs`, `keystore.rs`, `pages/lock.js`               |
-| Einträge                 | Ordner als aufklappbare Gruppen (auch leere, auch in der Dateiansicht), neuer Ordner direkt aus dem Eintrag, Tags, Ziehen zum Umsortieren, Mehrfachauswahl, Ausschneiden und Einfügen                                                              | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
+| Einträge                 | Ordner als aufklappbare Gruppen (auch leere, auch in der Dateiansicht), neuer Ordner direkt aus dem Eintrag, „+“ legt im angetippten Ordner an, Tags, Menü per Rechtsklick oder kurzem Halten, Ziehen (Maus gedrückt, Finger länger halten), Mehrfachauswahl, Ausschneiden und Einfügen                                                              | `entries.rs`, `pages/entries.js`, `ui/dragmove.js`, `ui/multiselect.js` |
 | Tastatur                 | Strg+N, Strg+F, Tippen sucht, Pfeile, Enter, Entf, Strg+X/V (siehe unten)                                                                                                           | `pages/tasten.js`                                                       |
 | Papierkorb               | eigener Block unter den Einträgen; nach 30 Tagen endgültig weg                                                                                                                      | `state.rs`, `pages/entries.js`                                          |
 | 2FA                      | TOTP-Codes (auch laufend im Eintrag), QR-Code per Kamera oder aus einem Bild, Sammelexporte (Google Authenticator)                                                                                            | `secrets.rs`, `qr.rs`, `pages/totp.js`, `dialogs/create.js`             |
 | Passkeys                 | WebAuthn-Schlüssel in der Datenbank, auf Android über den Credential Manager                                                                                                        | `passkey.rs`, `android_services.rs`                                     |
-| Dateien                  | Anhänge verschlüsselt ablegen, mit Vorschau (Bild, PDF, Text, Markdown)                                                                                                             | `dialogs/entry.js`, `data/preview.js`                                   |
+| Dateien                  | Anhänge verschlüsselt ablegen, mit Vorschau (Bild, PDF über das mitgelieferte pdf.js, Text, Markdown); per Ziehen in andere Ordner; andere Endung nur nach Rückfrage                                             | `dialogs/entry.js`, `data/preview.js`                                   |
 | Abgleich                 | dieselbe Datei auf mehreren Geräten; die App arbeitet mit ihrer eigenen Fassung, die Datei wird im Hintergrund geholt, zusammengeführt, geschrieben; Konflikte löst die App selbst, wo es eindeutig ist, sonst Wahl je Feld             | `database.rs`, `konflikt.rs`, `dialogs/konflikte.js`                    |
 | Versionen                | die letzten 30–100 Stände (einstellbar), jeder sagt, was er geändert hat – nach dem Zusammenführen mit Herkunft; einzeln oder ganz zurücknehmen                                     | `versions.rs`, `dialogs/versions.js`                                    |
 | Offline                  | eigene Fassung jeder geöffneten Datei: daraus wird sofort geöffnet, Änderungen landen zuerst dort                                                                                   | `offline.rs`                                                            |
@@ -200,6 +200,13 @@ braucht — der Abgleich —, wird mit `examples/dbwerkzeug.rs` von Hand geprüf
 Die Version steht im obersten Eintrag von `appdata/messages.json`; `python3 appdata/version.py` trägt sie in
 `tauri.conf.json`, `Cargo.toml`, `Cargo.lock` und die Flatpak-Metainfo ein. Gebaut wird über GitHub Actions
 (`.github/workflows/build.yml`) für Linux, Windows, macOS und Android, sobald ein Tag `vX.Y.Z` kommt.
+
+Store-Texte und -Bilder haben je Sprache eine Quelle, `appdata/store/<locale>/` (de-DE, en-GB, en-US, fr-FR,
+da-DK, no-NO, pl-PL, sv-SE). `takeshots keepass` nimmt die Screenshots in jeder Sprache auf – auch die
+Beispieldaten der Demo sind übersetzt (`src-ui/config/demo/`) – und legt die fertigen Bilder wie bei fastlane
+unter `images/` ab; eingecheckt sind sie nicht. `tools/metainfo.py` schreibt daraus Beschreibung und Screenshots der Flatpak-Metainfo,
+`tools/webseite-bilder.sh` legt die Bilder auf die Webseite
+(`wuefl.de/wkeepass/store/<locale>/`), von wo die Metainfo sie holt.
 
 Die macOS-Fassung ist ad-hoc signiert, ohne Zertifikat von Apple (`bundle.macOS.signingIdentity: "-"`).
 macOS öffnet sie deshalb beim ersten Start nicht von selbst: einmal öffnen, dann unter

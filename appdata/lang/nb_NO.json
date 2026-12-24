@@ -80,6 +80,7 @@
       "benutzernameKopieren": "Kopier brukernavn",
       "passwortKopieren": "Kopier passord",
       "totpKopieren": "Kopier TOTP",
+      "auswaehlen": "Velg",
       "ausschneiden": "Klipp ut",
       "iconNeuLaden": "Last inn ikon på nytt",
       "namenUebernehmen": "Bruk navnet fra nettstedet",
@@ -122,6 +123,7 @@
         "other": "{n} navn er brukt."
       }
     },
+    "wurzel": "Generelt",
     "spalten": {
       "name": "Navn",
       "benutzer": "Bruker",
@@ -308,9 +310,6 @@
       "markdown": {
         "details": "Detaljer",
         "bild": "[Bilde: {text}]"
-      },
-      "pdf": {
-        "hinweis": "Hvis den innebygde visningen ikke viser noe, kan du laste ned filen med knappen øverst til høyre."
       },
       "keineVorschau": "Denne filtypen har ingen forhåndsvisning.<br>Last ned med knappen øverst til høyre for å åpne den.",
       "fehler": "Forhåndsvisning er ikke mulig: {fehler}"
@@ -625,6 +624,7 @@
         "keine": "Ingen vedlegg ennå.",
         "zumAnzeigen": "{name} – klikk for å vise",
         "entfernen": "Fjern",
+        "entfernenLang": "Fjern bare denne filen – oppføringen blir",
         "herunterladen": "Last ned",
         "leer": "(tom)",
         "dateienKeine": "Ingen filer ennå",
@@ -657,7 +657,13 @@
         "wurdeBearbeitet": "«{name}» er redigert.",
         "nameUngueltig": "Navnet kan ikke være tomt og kan ikke inneholde skråstrek.",
         "speichernFehlgeschlagen": "Lagring mislyktes: {fehler}",
-        "umbenennenFehlgeschlagen": "Omdøping mislyktes: {fehler}"
+        "umbenennenFehlgeschlagen": "Omdøping mislyktes: {fehler}",
+        "typWarnung": {
+          "titel": "Endre filtype?",
+          "text": "«{alt}» blir til «{neu}». Innholdet er det samme, men programmer kjenner igjen en fil på endelsen – med den nye kan den kanskje ikke åpnes.",
+          "aendern": "Endre type",
+          "behalten": "Behold {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Ny fil",
@@ -680,6 +686,13 @@
         "schonAngehaengt": "«{name}» er allerede lagt ved denne oppføringen.",
         "nameVergeben": "«{name}» finnes allerede i denne oppføringen.",
         "anlegenFehlgeschlagen": "Oppretting mislyktes: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Ingen filer igjen",
+        "text": "«{name}» inneholder da ingen fil. Skal hele oppføringen i papirkurven?",
+        "loeschen": "Legg i papirkurven",
+        "behalten": "Behold den tom",
+        "geloescht": "Oppføringen er lagt i papirkurven."
       }
     },
     "ordner": {
@@ -1275,6 +1288,11 @@
     "online": {
       "titel": "Hva får gå ut på nettet?",
       "text": "WKeePass trenger ingen konto og ingen egen server. Noen komfortfunksjoner spør likevel eksterne tjenester – velg hva du vil bruke.",
+      "gruppen": {
+        "websites": "Nettsteder",
+        "sicherheit": "Sikkerhetssjekk",
+        "updates": "Oppdateringer"
+      },
       "symbole": "Last inn nettstedsikoner",
       "symboleHinweis": "Henter ikonet til et nettsted direkte fra det (for eksempel github.com). Nettstedet ser da IP-adressen din.",
       "namen": "Hent navn på nettsteder",

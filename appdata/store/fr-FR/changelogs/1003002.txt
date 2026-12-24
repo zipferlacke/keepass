@@ -1,0 +1,5 @@
+• Nouveau dossier directement depuis la création d’une entrée
+• Les dossiers vides apparaissent partout, aussi dans Fichiers et Passkeys
+• Code TOTP en cours avec le temps restant, directement dans l’entrée
+• Avis de nouvelle version, aussi manuellement dans les réglages
+• Correctif : la corbeille apparaissait aussi comme dossier vide

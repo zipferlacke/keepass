@@ -1307,9 +1307,21 @@
 
   .preview-pdf {
     width: 100%;
-    height: 62dvh;
-    border: none;
-    background: var(--clr-neutral-100);
+    max-height: 62dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: var(--clr-neutral-200);
+
+    .preview-pdf-seite {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    }
   }
 
   .preview-media { width: 100%; }
@@ -1595,7 +1607,11 @@
     /* Eine Spalte in Bildschirmbreite. Die Kartenbreite (26rem) ist breiter als
        ein Handy, und Android zoomte sonst die Seite heraus. */
     grid-template-columns: minmax(0, 1fr);
-    place-items: center;
+    /* „safe": Ist die Karte höher als der Bildschirm, beginnt sie oben und
+       lässt sich ganz durchscrollen, statt oben über den Rand zu ragen. */
+    place-items: safe center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding:
       calc(1.25rem + env(safe-area-inset-top, 0px))
       1.25rem
@@ -2198,6 +2214,10 @@
 
     td[data-col="name"] .cell-name { font-weight: var(--fw-600); }
 
+    /* Namen ohne Leerzeichen (etwa nur mit Unterstrichen) brechen an
+       beliebiger Stelle um, statt die Knöpfe aus der Zeile zu schieben. */
+    td[data-col="name"] { overflow-wrap: anywhere; }
+
     td[data-col="user"], td[data-col="url"], td[data-col="folder"] {
       color: var(--text-hover);
       max-width: 16rem;
@@ -2714,7 +2734,8 @@
     
     .setting{
       
-      &:nth-of-type(1){
+      /* PIN-Zeile des Willkommensbildschirms: Felder unter der Beschriftung */
+      &:has(#wc-pin){
         display:grid;
         grid-template-columns: 1fr;
         max-width: auto;
@@ -2737,6 +2758,36 @@
       border: 1px solid var(--clr-neutral-200);
       
     }
+    /* Frage nach den Netzfunktionen: eine Kachel je Zweck, darin die
+       Punkte als Zeilen mit Trennlinie. */
+    .online-gruppe {
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--br-default);
+      background: var(--clr-neutral-100);
+      border: 1px solid var(--clr-neutral-200);
+
+      h3 {
+        margin: 0.35rem 0 0;
+        font-size: var(--fs-100);
+        font-weight: var(--fw-600);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-hover);
+      }
+
+      .setting {
+        margin: 0;
+        padding: 0.6rem 0;
+        border: none;
+        border-radius: 0;
+        background: none;
+        flex-wrap: nowrap;
+
+        & + .setting { border-top: 1px solid var(--clr-neutral-200); }
+        .setting-control { flex: 0 0 auto; }
+      }
+    }
+
     /* Marke als Bilddatei statt eingebautem SVG */
     .lock-mark { width: 8rem; height: auto; }
 
@@ -3044,6 +3095,10 @@
       min-width: 0;
     }
 
+    /* Rechts und links der Knöpfe bleibt der Name in seiner Spalte und
+       bricht um, auch ohne Leerzeichen. */
+    .uD-header .uD-title { min-width: 0; }
+
     /* Der Name ist zugleich der Knopf zum Umbenennen */
     .file-viewer-name {
       display: inline-flex;
@@ -3060,8 +3115,11 @@
       font-weight: normal;
       cursor: text;
 
-      strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .msr { font-size: 1rem; color: var(--text-hover); opacity: 0; }
+      min-width: 0;
+      text-align: center;
+
+      strong { min-width: 0; overflow-wrap: anywhere; }
+      .msr { flex: 0 0 auto; font-size: 1rem; color: var(--text-hover); opacity: 0; }
 
       &:hover { background: var(--clr-neutral-200); .msr { opacity: 1; } }
     }
@@ -3090,7 +3148,8 @@
         object-fit: contain;
       }
 
-      .preview-pdf { flex: 1; height: auto; min-height: 0; }
+      /* In der Vorschau scrollt der Rahmen, nicht die PDF-Fläche. */
+      .preview-pdf { flex: 1 0 auto; max-height: none; overflow: visible; }
 
       .preview-text, .preview-markdown {
         max-height: none;

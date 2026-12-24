@@ -1,0 +1,6 @@
+• PDF:er visas nu överallt, även i mobilen
+• Ett kort tryck öppnar menyn, ett långt flyttar poster och filer
+• ”+” skapar i mappen du tryckt på
+• Bekräftelse innan en fils filändelse ändras
+• Fix: Bifogade filer behåller namn och filändelse
+• Fix: Långa filnamn radbryts

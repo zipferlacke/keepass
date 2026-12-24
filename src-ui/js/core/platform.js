@@ -62,7 +62,7 @@ async function resolveDemo() {
 /** Was im Hintergrund läuft oder ohnehin nur Millisekunden dauert. */
 const OHNE_ANZEIGE = new Set([
   'vault_totp', 'vault_touch', 'vault_mark_accessed', 'vault_list_entries',
-  'vault_folders', 'vault_strength', 'vault_hash_prefix', 'vault_duplicate_groups',
+  'vault_folders', 'vault_recycle_bin', 'vault_strength', 'vault_hash_prefix', 'vault_duplicate_groups',
   'vault_reveal_secret', 'vault_copy_secret', 'vault_new_secret', 'vault_set_secret',
   'vault_drop_secret', 'vault_attachment', 'vault_fetch_icons', 'vault_security',
   'settings_read', 'settings_write', 'path_label', 'open_link', 'startup_database',

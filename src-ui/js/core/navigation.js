@@ -19,6 +19,7 @@ import { zeichne } from './render.js';
 export function showView(name) {
   // Gesperrt ist nur die Ansicht „Einstellungen" verfügbar.
   if (state.locked && !document.body.dataset.settingsOnly) return;
+  if (state.view !== name) state.zielOrdner = null;
   state.view = name;
 
   $$('.view').forEach(v => v.toggleAttribute('data-active', v.id === `view-${name}`));

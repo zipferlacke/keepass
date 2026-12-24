@@ -80,6 +80,7 @@
       "benutzernameKopieren": "Kopiér brugernavn",
       "passwortKopieren": "Kopiér adgangskode",
       "totpKopieren": "Kopiér TOTP",
+      "auswaehlen": "Vælg",
       "ausschneiden": "Klip",
       "iconNeuLaden": "Indlæs ikon igen",
       "namenUebernehmen": "Brug navnet fra websitet",
@@ -122,6 +123,7 @@
         "other": "{n} navne overtaget."
       }
     },
+    "wurzel": "Generelt",
     "spalten": {
       "name": "Navn",
       "benutzer": "Bruger",
@@ -308,9 +310,6 @@
       "markdown": {
         "details": "Detaljer",
         "bild": "[Billede: {text}]"
-      },
-      "pdf": {
-        "hinweis": "Hvis den indbyggede fremviser ikke viser noget, kan du downloade filen med knappen øverst til højre."
       },
       "keineVorschau": "Denne filtype kan ikke vises i eksempelvisning.<br>Download den øverst til højre for at åbne den.",
       "fehler": "Eksempelvisning ikke mulig: {fehler}"
@@ -625,6 +624,7 @@
         "keine": "Ingen vedhæftninger endnu.",
         "zumAnzeigen": "{name} — klik for at se",
         "entfernen": "Fjern",
+        "entfernenLang": "Fjern kun denne fil – posten bliver",
         "herunterladen": "Download",
         "leer": "(tom)",
         "dateienKeine": "Ingen filer endnu",
@@ -657,7 +657,13 @@
         "wurdeBearbeitet": "»{name}« er blevet redigeret.",
         "nameUngueltig": "Navnet må ikke være tomt og ikke indeholde skråstreg.",
         "speichernFehlgeschlagen": "Kunne ikke gemme: {fehler}",
-        "umbenennenFehlgeschlagen": "Kunne ikke omdøbe: {fehler}"
+        "umbenennenFehlgeschlagen": "Kunne ikke omdøbe: {fehler}",
+        "typWarnung": {
+          "titel": "Skift filtype?",
+          "text": "„{alt}“ bliver til „{neu}“. Indholdet er det samme, men programmer genkender en fil på endelsen – med den nye kan den måske ikke åbnes.",
+          "aendern": "Skift type",
+          "behalten": "Behold {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Ny fil",
@@ -680,6 +686,13 @@
         "schonAngehaengt": "»{name}« er allerede vedhæftet denne post.",
         "nameVergeben": "»{name}« findes allerede i denne post.",
         "anlegenFehlgeschlagen": "Kunne ikke oprette: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Ingen filer tilbage",
+        "text": "„{name}“ indeholder så ingen fil. Skal hele posten i papirkurven?",
+        "loeschen": "Læg i papirkurven",
+        "behalten": "Behold den tom",
+        "geloescht": "Posten er lagt i papirkurven."
       }
     },
     "ordner": {
@@ -1275,6 +1288,11 @@
     "online": {
       "titel": "Hvad må gå på nettet?",
       "text": "WKeePass behøver ingen konto og ingen egen server. Nogle bekvemmelighedsfunktioner spørger dog eksterne tjenester – vælg, hvad du vil have.",
+      "gruppen": {
+        "websites": "Websteder",
+        "sicherheit": "Sikkerhedstjek",
+        "updates": "Opdateringer"
+      },
       "symbole": "Hent webstedsikoner",
       "symboleHinweis": "Henter en sides ikon direkte fra siden (f.eks. github.com). Siden ser din IP-adresse.",
       "namen": "Hent navne på websteder",

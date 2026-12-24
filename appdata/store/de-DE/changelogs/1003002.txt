@@ -1,0 +1,5 @@
+• Neuer Ordner direkt beim Anlegen eines Eintrags
+• Leere Ordner stehen überall, auch unter Dateien und Passkeys
+• Laufender TOTP-Code mit Restzeit direkt im Eintrag
+• Hinweis auf neue Versionen, auch von Hand in den Einstellungen
+• Fix: Der Papierkorb erschien zusätzlich als leerer Ordner

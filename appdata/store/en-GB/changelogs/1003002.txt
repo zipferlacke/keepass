@@ -1,0 +1,5 @@
+• New folder straight from creating an entry
+• Empty folders show everywhere, including Files and Passkeys
+• Live TOTP code with time left right in the entry
+• Notice about new versions, also by hand in the settings
+• Fix: the recycle bin also showed up as an empty folder

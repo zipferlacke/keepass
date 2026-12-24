@@ -25,8 +25,8 @@ import { dialog, banner, closeHostDialog, selectPicker, zurueckZu, renderQrCode 
 import { resolvedColor } from '../core/theme.js';
 import { state, esc, SECRET_MASK } from '../core/state.js';
 import { aufdeckbar } from '../ui/aufdecken.js';
-import { markUsed, byId, isFileEntry, formatDate } from '../core/entries.js';
-import { zeichne, renderAll, refreshFromVault } from '../core/render.js';
+import { markUsed, byId, isFileEntry, formatDate, WURZEL, ordnerAnzeige } from '../core/entries.js';
+import { zeichne, renderAll, refreshFromVault, nachStrukturaenderung } from '../core/render.js';
 import { isTauri, listen } from '../core/platform.js';
 import { t, gebiet } from '../core/i18n.js';
 import { openFolderDialog } from './folder.js';
@@ -47,7 +47,7 @@ import { tickTotp } from '../pages/totp.js';
  */
 export async function openEntryDialog(id, prefill = {}, { mode = null, files = [], zurueck = null } = {}) {
   const e = id != null ? vault.getEntry(id) : {
-    id: null, folder: vault.folders()[0] ?? 'Allgemein', name: '', username: '', url: '',
+    id: null, folder: vault.folders()[0] ?? WURZEL, name: '', username: '', url: '',
     notes: '', tags: [], passkey: false, expires: null, attachments: [],
     hasPassword: false, passwordToken: null,
     hasTotp: false, totpToken: null,
@@ -101,7 +101,7 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
         <label for="fld-folder">${t('dialoge.eintrag.felder.ordner')}</label>
         <div class="dlg-input-row">
           <select id="fld-folder" name="folder" data-sp-picker>
-            ${ordnerAuswahl(e.folder).map(f => `<option value="${esc(f)}" ${f === e.folder ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+            ${ordnerAuswahl(e.folder).map(f => `<option value="${esc(f)}" ${f === e.folder ? 'selected' : ''}>${esc(ordnerAnzeige(f))}</option>`).join('')}
             <option value="${NEUER_ORDNER}">${t('dialoge.eintrag.felder.neuerOrdner')}</option>
           </select>
         </div>
@@ -249,6 +249,23 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
 
   const d = result.data ?? {};
 
+  // Einem reinen Datei-Eintrag wurde die letzte Datei genommen: ganz in den
+  // Papierkorb oder als leeren Eintrag behalten?
+  if (e.id && isFileEntry(e) && !state.dialogAttachments.length) {
+    const weg = await dialog({
+      title: t('dialoge.eintrag.letzteDatei.titel'),
+      type: 'warning',
+      content: t('dialoge.eintrag.letzteDatei.text', { name: esc(e.name) }),
+      confirmText: t('dialoge.eintrag.letzteDatei.loeschen'),
+      cancelText: t('dialoge.eintrag.letzteDatei.behalten')
+    });
+    if (weg?.submit ?? weg) {
+      state.secretEdits = null;
+      await vault.deleteEntry(e.id);
+      return nachStrukturaenderung(t('dialoge.eintrag.letzteDatei.geloescht'));
+    }
+  }
+
   // --- Geheimnisse: nur bei Änderung übergeben ---
   let passwordToken = e.passwordToken;
   const newPassword = state.secretEdits?.password;
@@ -273,7 +290,7 @@ export async function openEntryDialog(id, prefill = {}, { mode = null, files = [
   const saved = await vault.saveEntry({
     id: e.id,
     name: String(d.name ?? '').trim(),
-    folder: String(d.folder ?? '').trim() || 'Allgemein',
+    folder: String(d.folder ?? '').trim() || WURZEL,
     username: String(d.username ?? ''),
     url: String(d.url ?? ''),
     notes: String(d.notes ?? ''),
@@ -430,7 +447,7 @@ const NEUER_ORDNER = '/neu';
 function ordnerAuswahl(aktuell) {
   const alle = vault.folders().filter(Boolean);
   if (aktuell && !alle.includes(aktuell)) alle.unshift(aktuell);
-  return alle.length ? alle : ['Allgemein'];
+  return alle.length ? alle : [WURZEL];
 }
 
 /** Aktueller TOTP-Code im Dialog: sofort füllen, Knopf kopiert ihn. */
@@ -844,7 +861,7 @@ function renderFileList(grid) {
         <small>${formatBytes(a.size ?? 0)}${String(a.ref).startsWith('staged:') ? ` · ${t('dialoge.eintrag.anhaenge.nochNichtGespeichert')}` : ''}</small>
       </span>
       <button type="button" class="button" data-shape="round no-background" data-save-att="${i}" title="${t('dialoge.eintrag.anhaenge.herunterladen')}" aria-label="${t('dialoge.eintrag.anhaenge.herunterladen')}"><span class="msr">download</span></button>
-      <button type="button" class="button" data-shape="round no-background" data-remove="${i}" title="${t('dialoge.eintrag.anhaenge.entfernen')}" aria-label="${t('dialoge.eintrag.anhaenge.entfernen')}"><span class="msr">delete</span></button>
+      <button type="button" class="button" data-shape="round no-background" data-remove="${i}" title="${t('dialoge.eintrag.anhaenge.entfernenLang')}" aria-label="${t('dialoge.eintrag.anhaenge.entfernenLang')}"><span class="msr">delete</span></button>
     </div>`).join('');
 
   grid.querySelectorAll('[data-remove]').forEach(btn => btn.addEventListener('click', ev => {
@@ -860,6 +877,35 @@ function renderFileList(grid) {
 
   grid.querySelectorAll('[data-open-att]').forEach(el => el.addEventListener('click', () =>
     openAttachmentViewer(state.dialogAttachments[Number(el.dataset.openAtt)])));
+}
+
+/** Endung eines Dateinamens, klein geschrieben, oder ''. */
+function endungVon(name) {
+  const punkt = name.lastIndexOf('.');
+  return punkt > 0 ? name.slice(punkt + 1).toLowerCase() : '';
+}
+
+/**
+ * Ändert ein neuer Name die Endung (und damit den Dateityp), muss das
+ * bestätigt werden. Ergebnis: der Name, der gilt — der neue oder der neue
+ * mit der alten Endung.
+ */
+async function endungPruefen(alt, neu) {
+  const vorher = endungVon(alt);
+  if (!vorher || endungVon(neu) === vorher) return neu;
+
+  const altEndung = alt.slice(alt.lastIndexOf('.'));
+  const res = await dialog({
+    title: t('dialoge.eintrag.viewer.typWarnung.titel'),
+    type: 'warning',
+    content: t('dialoge.eintrag.viewer.typWarnung.text', { alt: esc(alt), neu: esc(neu) }),
+    confirmText: t('dialoge.eintrag.viewer.typWarnung.aendern'),
+    cancelText: t('dialoge.eintrag.viewer.typWarnung.behalten', { endung: esc(altEndung) })
+  });
+  if (res?.submit ?? res) return neu;
+  // Alte Endung behalten: die neue (falls es eine gab) durch die alte ersetzen.
+  const punkt = neu.lastIndexOf('.');
+  return (punkt > 0 ? neu.slice(0, punkt) : neu) + altEndung;
 }
 
 /* ---------- Anhang-Vorschau ----------
@@ -1002,7 +1048,7 @@ export async function openAttachmentViewer(att, { edit = false } = {}) {
   const finishRename = async (apply) => {
     const feld = nameInput();
     if (feld.hidden) return;
-    const next = feld.value.trim();
+    let next = feld.value.trim();
     feld.hidden = true;
     $v('.file-viewer-name').hidden = false;
     if (!apply || next === att.name) return;
@@ -1011,6 +1057,10 @@ export async function openAttachmentViewer(att, { edit = false } = {}) {
       banner(t('dialoge.eintrag.viewer.nameUngueltig'), 'warning');
       return;
     }
+    // Die Endung bestimmt den Dateityp; eine andere nur nach Rückfrage.
+    next = await endungPruefen(att.name, next);
+    if (next === att.name) return;
+
     if (state.dialogAttachments.some(a => a !== att && a.name === next)) {
       banner(t('dialoge.eintrag.meldungen.nameVergeben', { name: next }), 'warning');
       return;

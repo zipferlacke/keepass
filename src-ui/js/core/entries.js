@@ -15,6 +15,27 @@ import * as settings from '../data/settings.js';
 import { state } from './state.js';
 import { zeichne } from './render.js';
 
+/** Bezeichnung des Wurzelordners zwischen Kern und Oberfläche. */
+export const WURZEL = 'Allgemein';
+
+/** Liegt dieser Ordnerpfad im Papierkorb der Datenbank? */
+export function imPapierkorb(pfad) {
+  const bin = vault.recycleBin();
+  const p = String(pfad ?? '');
+  return Boolean(bin) && (p === bin || p.startsWith(`${bin}/`));
+}
+
+/**
+ * Ordnerpfad zum Anzeigen: Wurzel und Papierkorb heißen so, wie die
+ * Oberfläche sie in ihrer Sprache nennt; alle anderen Namen bleiben.
+ */
+export function ordnerAnzeige(pfad) {
+  const p = String(pfad ?? '');
+  if (p === WURZEL) return t('eintraege.wurzel');
+  if (imPapierkorb(p)) return t('eintraege.papierkorb.titel') + p.slice(vault.recycleBin().length);
+  return p;
+}
+
 /**
  * Einträge ohne den Papierkorb.
  *

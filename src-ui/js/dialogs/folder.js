@@ -13,6 +13,7 @@ import * as vault from '../data/vault.js';
 import { dialog, banner, zurueckZu } from '../ui/libs.js';
 import { esc } from '../core/state.js';
 import { t } from '../core/i18n.js';
+import { ordnerAnzeige } from '../core/entries.js';
 import { nachStrukturaenderung, refreshFromVault, renderAll } from '../core/render.js';
 
 export async function openFolderDialog({ parent = '', path = null, zurueck = null } = {}) {
@@ -33,7 +34,7 @@ export async function openFolderDialog({ parent = '', path = null, zurueck = nul
         <label for="fld-folder-parent">${t('dialoge.ordner.felder.uebergeordnet')}</label>
         <div class="dlg-input-row">
           <select id="fld-folder-parent" name="parent" data-sp-picker>
-            ${options.map(f => `<option value="${esc(f)}" ${f === parentPath ? 'selected' : ''}>${f ? esc(f) : t('dialoge.ordner.felder.obersteEbene')}</option>`).join('')}
+            ${options.map(f => `<option value="${esc(f)}" ${f === parentPath ? 'selected' : ''}>${f ? esc(ordnerAnzeige(f)) : t('dialoge.ordner.felder.obersteEbene')}</option>`).join('')}
           </select>
         </div>
       </div>`,
