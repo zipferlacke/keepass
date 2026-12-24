@@ -1,56 +1,64 @@
 <de-DE>
-• Neuer Ordner direkt beim Anlegen eines Eintrags
-• Leere Ordner stehen überall, auch unter Dateien und Passkeys
-• Laufender TOTP-Code mit Restzeit direkt im Eintrag
-• Hinweis auf neue Versionen, auch von Hand in den Einstellungen
-• Fix: Der Papierkorb erschien zusätzlich als leerer Ordner
+• PDFs werden jetzt überall angezeigt, auch am Handy
+• Kurz halten öffnet das Menü, länger halten verschiebt Einträge und Dateien
+• „+“ legt im angetippten Ordner an
+• Rückfrage, bevor sich die Endung einer Datei ändert
+• Fix: Angehängte Dateien behalten ihren Namen und ihre Endung
+• Fix: Lange Dateinamen brechen um
 </de-DE>
 <en-GB>
-• New folder straight from creating an entry
-• Empty folders show everywhere, including Files and Passkeys
-• Live TOTP code with time left right in the entry
-• Notice about new versions, also by hand in the settings
-• Fix: the recycle bin also showed up as an empty folder
+• PDFs now show everywhere, including on the phone
+• A short hold opens the menu, a longer hold moves entries and files
+• “+” creates in the tapped folder
+• Confirmation before a file’s extension changes
+• Fix: attached files keep their name and extension
+• Fix: long file names wrap
 </en-GB>
 <en-US>
-• New folder straight from creating an entry
-• Empty folders show everywhere, including Files and Passkeys
-• Live TOTP code with time left right in the entry
-• Notice about new versions, also by hand in the settings
-• Fix: the recycle bin also showed up as an empty folder
+• PDFs now show everywhere, including on the phone
+• A short hold opens the menu, a longer hold moves entries and files
+• “+” creates in the tapped folder
+• Confirmation before a file’s extension changes
+• Fix: attached files keep their name and extension
+• Fix: long file names wrap
 </en-US>
 <fr-FR>
-• Nouveau dossier directement depuis la création d’une entrée
-• Les dossiers vides apparaissent partout, aussi dans Fichiers et Passkeys
-• Code TOTP en cours avec le temps restant, directement dans l’entrée
-• Avis de nouvelle version, aussi manuellement dans les réglages
-• Correctif : la corbeille apparaissait aussi comme dossier vide
+• Les PDF s’affichent partout, aussi sur le téléphone
+• Un appui court ouvre le menu, un appui long déplace entrées et fichiers
+• « + » crée dans le dossier touché
+• Confirmation avant de changer l’extension d’un fichier
+• Correctif : les fichiers joints gardent leur nom et leur extension
+• Correctif : les noms de fichiers longs passent à la ligne
 </fr-FR>
 <da-DK>
-• Ny mappe direkte, når du opretter en post
-• Tomme mapper vises overalt, også under Filer og Adgangsnøgler
-• Aktuel TOTP-kode med resterende tid direkte i posten
-• Besked om nye versioner, også manuelt i indstillingerne
-• Rettelse: Papirkurven blev også vist som en tom mappe
+• PDF’er vises nu overalt, også på telefonen
+• Et kort tryk åbner menuen, et langt tryk flytter poster og filer
+• “+” opretter i den mappe, du har trykket på
+• Bekræftelse, før en fils endelse ændres
+• Rettelse: Vedhæftede filer beholder navn og endelse
+• Rettelse: Lange filnavne ombrydes
 </da-DK>
 <no-NO>
-• Ny mappe rett fra opprettingen av en oppføring
-• Tomme mapper vises overalt, også under Filer og Passnøkler
-• Gjeldende TOTP-kode med gjenværende tid rett i oppføringen
-• Melding om nye versjoner, også manuelt i innstillingene
-• Rettelse: Papirkurven ble også vist som en tom mappe
+• PDF-er vises nå overalt, også på telefonen
+• Et kort trykk åpner menyen, et langt trykk flytter oppføringer og filer
+• «+» oppretter i mappen du trykket på
+• Bekreftelse før en fils filendelse endres
+• Retting: Vedlagte filer beholder navn og filendelse
+• Retting: Lange filnavn brytes
 </no-NO>
 <pl-PL>
-• Nowy folder od razu przy tworzeniu wpisu
-• Puste foldery widać wszędzie, także w Plikach i Kluczach dostępu
-• Bieżący kod TOTP z pozostałym czasem bezpośrednio we wpisie
-• Powiadomienie o nowych wersjach, także ręcznie w ustawieniach
-• Poprawka: kosz pojawiał się też jako pusty folder
+• Pliki PDF wyświetlają się wszędzie, także na telefonie
+• Krótkie przytrzymanie otwiera menu, dłuższe przenosi wpisy i pliki
+• „+” tworzy w dotkniętym folderze
+• Pytanie przed zmianą rozszerzenia pliku
+• Poprawka: załączone pliki zachowują nazwę i rozszerzenie
+• Poprawka: długie nazwy plików się zawijają
 </pl-PL>
 <sv-SE>
-• Ny mapp direkt när du skapar en post
-• Tomma mappar syns överallt, även under Filer och Nycklar
-• Aktuell TOTP-kod med återstående tid direkt i posten
-• Meddelande om nya versioner, även manuellt i inställningarna
-• Åtgärd: Papperskorgen visades också som en tom mapp
+• PDF:er visas nu överallt, även i mobilen
+• Ett kort tryck öppnar menyn, ett långt flyttar poster och filer
+• ”+” skapar i mappen du tryckt på
+• Bekräftelse innan en fils filändelse ändras
+• Fix: Bifogade filer behåller namn och filändelse
+• Fix: Långa filnamn radbryts
 </sv-SE>

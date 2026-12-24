@@ -1,0 +1,6 @@
+• Pliki PDF wyświetlają się wszędzie, także na telefonie
+• Krótkie przytrzymanie otwiera menu, dłuższe przenosi wpisy i pliki
+• „+” tworzy w dotkniętym folderze
+• Pytanie przed zmianą rozszerzenia pliku
+• Poprawka: załączone pliki zachowują nazwę i rozszerzenie
+• Poprawka: długie nazwy plików się zawijają

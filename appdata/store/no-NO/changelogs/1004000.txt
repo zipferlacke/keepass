@@ -1,0 +1,6 @@
+• PDF-er vises nå overalt, også på telefonen
+• Et kort trykk åpner menyen, et langt trykk flytter oppføringer og filer
+• «+» oppretter i mappen du trykket på
+• Bekreftelse før en fils filendelse endres
+• Retting: Vedlagte filer beholder navn og filendelse
+• Retting: Lange filnavn brytes
