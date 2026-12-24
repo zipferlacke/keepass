@@ -311,9 +311,6 @@
         "details": "Detaljer",
         "bild": "[Bilde: {text}]"
       },
-      "pdf": {
-        "hinweis": "Hvis den innebygde visningen ikke viser noe, kan du laste ned filen med knappen øverst til høyre."
-      },
       "keineVorschau": "Denne filtypen har ingen forhåndsvisning.<br>Last ned med knappen øverst til høyre for å åpne den.",
       "fehler": "Forhåndsvisning er ikke mulig: {fehler}"
     },

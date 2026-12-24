@@ -311,9 +311,6 @@
         "details": "Détails",
         "bild": "[Image : {text}]"
       },
-      "pdf": {
-        "hinweis": "Si la visionneuse intégrée n’affiche rien, téléchargez le fichier avec le bouton en haut à droite."
-      },
       "keineVorschau": "Aucun aperçu n’est disponible pour ce type de fichier.<br>Téléchargez-le avec le bouton en haut à droite pour l’ouvrir.",
       "fehler": "Aperçu impossible : {fehler}"
     },

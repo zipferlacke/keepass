@@ -311,9 +311,6 @@
         "details": "Details",
         "bild": "[Image: {text}]"
       },
-      "pdf": {
-        "hinweis": "If the embedded viewer shows nothing, download the file using the button at the top right."
-      },
       "keineVorschau": "There is no preview for this file type.<br>Download it using the button at the top right to open it.",
       "fehler": "Preview not possible: {fehler}"
     },

@@ -311,9 +311,6 @@
         "details": "Detaljer",
         "bild": "[Billede: {text}]"
       },
-      "pdf": {
-        "hinweis": "Hvis den indbyggede fremviser ikke viser noget, kan du downloade filen med knappen øverst til højre."
-      },
       "keineVorschau": "Denne filtype kan ikke vises i eksempelvisning.<br>Download den øverst til højre for at åbne den.",
       "fehler": "Eksempelvisning ikke mulig: {fehler}"
     },

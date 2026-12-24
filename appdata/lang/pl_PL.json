@@ -341,9 +341,6 @@
         "details": "Szczegóły",
         "bild": "[Obraz: {text}]"
       },
-      "pdf": {
-        "hinweis": "Jeśli wbudowana przeglądarka niczego nie pokazuje, pobierz plik przyciskiem w prawym górnym rogu."
-      },
       "keineVorschau": "Ten typ pliku nie ma podglądu.<br>Aby go otworzyć, pobierz go przyciskiem w prawym górnym rogu.",
       "fehler": "Podgląd niemożliwy: {fehler}"
     },

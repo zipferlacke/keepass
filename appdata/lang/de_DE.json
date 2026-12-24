@@ -311,9 +311,6 @@
         "details": "Details",
         "bild": "[Bild: {text}]"
       },
-      "pdf": {
-        "hinweis": "Zeigt der eingebettete Betrachter nichts an, lade die Datei über den Knopf oben rechts herunter."
-      },
       "keineVorschau": "Für diesen Dateityp gibt es keine Vorschau.<br>Zum Öffnen oben rechts herunterladen.",
       "fehler": "Vorschau nicht möglich: {fehler}"
     },

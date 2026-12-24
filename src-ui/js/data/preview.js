@@ -56,12 +56,74 @@ export async function asText(att) {
   return res.text();
 }
 
-export async function asBlobUrl(att) {
-  const res = await fetch(att.data);
-  const blob = await res.blob();
-  // Der PDF-Viewer erwartet den passenden MIME-Typ.
-  const typed = blob.type ? blob : new Blob([blob], { type: att.type || 'application/octet-stream' });
-  return URL.createObjectURL(typed);
+/* =========================================================
+   PDF mit pdf.js
+   ========================================================= */
+
+const PDFJS = new URL('../../libs/pdfjs-6.5.438/', import.meta.url).href;
+let pdfjs = null;
+
+async function ladePdfjs() {
+  if (!pdfjs) {
+    pdfjs = await import(`${PDFJS}pdf.min.mjs`);
+    pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS}pdf.worker.min.mjs`;
+  }
+  return pdfjs;
+}
+
+/**
+ * Zeichnet ein PDF Seite für Seite in Canvas-Flächen, in voller Breite des
+ * Ziels. Gezeichnet wird eine Seite erst, wenn sie in die Nähe des
+ * sichtbaren Bereichs kommt. Alles bleibt lokal: pdf.js liegt in der App,
+ * ohne Skripte des PDFs. Gibt die Aufräumfunktion zurück.
+ */
+async function renderPdf(host, att) {
+  const lib = await ladePdfjs();
+  const data = new Uint8Array(await (await fetch(att.data)).arrayBuffer());
+  const task = lib.getDocument({
+    data,
+    standardFontDataUrl: `${PDFJS}standard_fonts/`,
+    wasmUrl: `${PDFJS}wasm/`,
+    isEvalSupported: false,
+    enableXfa: false
+  });
+  const doc = await task.promise;
+
+  const breite = Math.max(200, host.clientWidth || 600);
+  const dichte = Math.min(window.devicePixelRatio || 1, 3);
+  const beobachter = new IntersectionObserver(eintraege => {
+    for (const e of eintraege) {
+      if (!e.isIntersecting) continue;
+      beobachter.unobserve(e.target);
+      zeichne(e.target).catch(err => console.warn('PDF-Seite', err));
+    }
+  }, { root: host.closest('.file-viewer-body') ?? null, rootMargin: '600px 0px' });
+
+  async function zeichne(canvas) {
+    const page = await doc.getPage(Number(canvas.dataset.seite));
+    const basis = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: (breite / basis.width) * dichte });
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    await page.render({ canvas, viewport }).promise;
+  }
+
+  // Platzhalter in der Größe jeder Seite, damit die Bildlaufleiste stimmt.
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n);
+    const v = page.getViewport({ scale: 1 });
+    const canvas = document.createElement('canvas');
+    canvas.className = 'preview-pdf-seite';
+    canvas.dataset.seite = String(n);
+    canvas.style.aspectRatio = `${v.width} / ${v.height}`;
+    host.append(canvas);
+    beobachter.observe(canvas);
+  }
+
+  return () => {
+    beobachter.disconnect();
+    doc.destroy();
+  };
 }
 
 /* =========================================================
@@ -286,11 +348,8 @@ export async function renderPreview(container, att, { nachbarn = [] } = {}) {
       }
 
       case 'pdf': {
-        const url = await asBlobUrl(att);
-        cleanups.push(() => URL.revokeObjectURL(url));
-        container.innerHTML = `
-          <iframe class="preview-pdf" src="${url}#view=FitH" title="${escapeHtml(att.name)}"></iframe>
-          <p class="preview-hint">${t('daten.vorschau.pdf.hinweis')}</p>`;
+        container.innerHTML = `<div class="preview-pdf" role="document" aria-label="${escapeHtml(att.name)}"></div>`;
+        cleanups.push(await renderPdf(container.firstElementChild, att));
         break;
       }
 

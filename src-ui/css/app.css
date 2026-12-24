@@ -1307,9 +1307,21 @@
 
   .preview-pdf {
     width: 100%;
-    height: 62dvh;
-    border: none;
-    background: var(--clr-neutral-100);
+    max-height: 62dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: var(--clr-neutral-200);
+
+    .preview-pdf-seite {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    }
   }
 
   .preview-media { width: 100%; }
@@ -3136,7 +3148,8 @@
         object-fit: contain;
       }
 
-      .preview-pdf { flex: 1; height: auto; min-height: 0; }
+      /* In der Vorschau scrollt der Rahmen, nicht die PDF-Fläche. */
+      .preview-pdf { flex: 1 0 auto; max-height: none; overflow: visible; }
 
       .preview-text, .preview-markdown {
         max-height: none;
