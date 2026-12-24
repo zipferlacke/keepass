@@ -1290,6 +1290,11 @@
     "online": {
       "titel": "Hvad må gå på nettet?",
       "text": "WKeePass behøver ingen konto og ingen egen server. Nogle bekvemmelighedsfunktioner spørger dog eksterne tjenester – vælg, hvad du vil have.",
+      "gruppen": {
+        "websites": "Websteder",
+        "sicherheit": "Sikkerhedstjek",
+        "updates": "Opdateringer"
+      },
       "symbole": "Hent webstedsikoner",
       "symboleHinweis": "Henter en sides ikon direkte fra siden (f.eks. github.com). Siden ser din IP-adresse.",
       "namen": "Hent navne på websteder",

@@ -1290,6 +1290,11 @@
     "online": {
       "titel": "What may go online?",
       "text": "WKeePass needs no account and no server of its own. Some convenience features do query third-party services, though — choose which of them you want.",
+      "gruppen": {
+        "websites": "Websites",
+        "sicherheit": "Security check",
+        "updates": "Updates"
+      },
       "symbole": "Load website icons",
       "symboleHinweis": "Fetches a site’s icon directly from it (e.g. github.com). The site sees your IP address.",
       "namen": "Fetch website names",

@@ -1330,6 +1330,11 @@
     "online": {
       "titel": "Co może łączyć się z siecią?",
       "text": "WKeePass nie potrzebuje konta ani własnego serwera. Niektóre wygodne funkcje odpytują jednak obce usługi — wybierz, które chcesz mieć.",
+      "gruppen": {
+        "websites": "Witryny",
+        "sicherheit": "Kontrola bezpieczeństwa",
+        "updates": "Aktualizacje"
+      },
       "symbole": "Wczytuj ikony witryn",
       "symboleHinweis": "Pobiera ikonę strony bezpośrednio z niej (np. github.com). Strona widzi przy tym twój adres IP.",
       "namen": "Pobieraj nazwy witryn",

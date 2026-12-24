@@ -1290,6 +1290,11 @@
     "online": {
       "titel": "Qu’est-ce qui peut aller sur le réseau ?",
       "text": "WKeePass n’a besoin ni de compte ni de serveur propre. Quelques fonctions de confort interrogent toutefois des services tiers — choisissez celles que vous souhaitez.",
+      "gruppen": {
+        "websites": "Sites web",
+        "sicherheit": "Contrôle de sécurité",
+        "updates": "Mises à jour"
+      },
       "symbole": "Charger les icônes des sites web",
       "symboleHinweis": "Récupère l’icône d’un site directement auprès de lui (par exemple github.com). Le site voit alors votre adresse IP.",
       "namen": "Récupérer les noms des sites web",

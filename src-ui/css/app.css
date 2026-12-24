@@ -1595,7 +1595,11 @@
     /* Eine Spalte in Bildschirmbreite. Die Kartenbreite (26rem) ist breiter als
        ein Handy, und Android zoomte sonst die Seite heraus. */
     grid-template-columns: minmax(0, 1fr);
-    place-items: center;
+    /* „safe": Ist die Karte höher als der Bildschirm, beginnt sie oben und
+       lässt sich ganz durchscrollen, statt oben über den Rand zu ragen. */
+    place-items: safe center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding:
       calc(1.25rem + env(safe-area-inset-top, 0px))
       1.25rem
@@ -2714,7 +2718,8 @@
     
     .setting{
       
-      &:nth-of-type(1){
+      /* PIN-Zeile des Willkommensbildschirms: Felder unter der Beschriftung */
+      &:has(#wc-pin){
         display:grid;
         grid-template-columns: 1fr;
         max-width: auto;
@@ -2737,6 +2742,36 @@
       border: 1px solid var(--clr-neutral-200);
       
     }
+    /* Frage nach den Netzfunktionen: eine Kachel je Zweck, darin die
+       Punkte als Zeilen mit Trennlinie. */
+    .online-gruppe {
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--br-default);
+      background: var(--clr-neutral-100);
+      border: 1px solid var(--clr-neutral-200);
+
+      h3 {
+        margin: 0.35rem 0 0;
+        font-size: var(--fs-100);
+        font-weight: var(--fw-600);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-hover);
+      }
+
+      .setting {
+        margin: 0;
+        padding: 0.6rem 0;
+        border: none;
+        border-radius: 0;
+        background: none;
+        flex-wrap: nowrap;
+
+        & + .setting { border-top: 1px solid var(--clr-neutral-200); }
+        .setting-control { flex: 0 0 auto; }
+      }
+    }
+
     /* Marke als Bilddatei statt eingebautem SVG */
     .lock-mark { width: 8rem; height: auto; }
 

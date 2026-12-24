@@ -1290,6 +1290,11 @@
     "online": {
       "titel": "Was darf ins Netz?",
       "text": "WKeePass braucht kein Konto und keinen eigenen Server. Einige Komfortfunktionen fragen aber fremde Dienste an – wähle, was du davon möchtest.",
+      "gruppen": {
+        "websites": "Websites",
+        "sicherheit": "Sicherheitscheck",
+        "updates": "Updates"
+      },
       "symbole": "Website-Symbole laden",
       "symboleHinweis": "Holt das Symbol einer Seite direkt von ihr (etwa github.com). Die Seite sieht dabei deine IP-Adresse.",
       "namen": "Namen von Websites holen",
