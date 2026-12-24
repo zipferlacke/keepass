@@ -2202,6 +2202,10 @@
 
     td[data-col="name"] .cell-name { font-weight: var(--fw-600); }
 
+    /* Namen ohne Leerzeichen (etwa nur mit Unterstrichen) brechen an
+       beliebiger Stelle um, statt die Knöpfe aus der Zeile zu schieben. */
+    td[data-col="name"] { overflow-wrap: anywhere; }
+
     td[data-col="user"], td[data-col="url"], td[data-col="folder"] {
       color: var(--text-hover);
       max-width: 16rem;
@@ -3079,6 +3083,10 @@
       min-width: 0;
     }
 
+    /* Rechts und links der Knöpfe bleibt der Name in seiner Spalte und
+       bricht um, auch ohne Leerzeichen. */
+    .uD-header .uD-title { min-width: 0; }
+
     /* Der Name ist zugleich der Knopf zum Umbenennen */
     .file-viewer-name {
       display: inline-flex;
@@ -3095,8 +3103,11 @@
       font-weight: normal;
       cursor: text;
 
-      strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .msr { font-size: 1rem; color: var(--text-hover); opacity: 0; }
+      min-width: 0;
+      text-align: center;
+
+      strong { min-width: 0; overflow-wrap: anywhere; }
+      .msr { flex: 0 0 auto; font-size: 1rem; color: var(--text-hover); opacity: 0; }
 
       &:hover { background: var(--clr-neutral-200); .msr { opacity: 1; } }
     }
