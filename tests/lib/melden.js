@@ -31,6 +31,9 @@ export function fangeAlles() {
  * Selektor fast alles andere vorkommen kann. Zwischen den Schritten eine
  * kurze Pause, damit die Oberfläche nachkommt.
  *
+ * „%wahl:::ms" hält einen Finger darauf, „%wahl:::ms/ziel" zieht ihn
+ * danach zu „ziel".
+ *
  * Geprüft wird mit „?wahl" (muss zu sehen sein) und „!wahl" (darf nicht
  * zu sehen sein) — beides klickt nichts an.
  */
@@ -74,10 +77,36 @@ export async function schritte(liste, pause = 700) {
       const r = el.getBoundingClientRect();
       const x = r.x + r.width / 2, y = r.y + r.height / 2;
       const zeiger = (art, px, py) => el.dispatchEvent(new PointerEvent(art,
-        { bubbles: true, cancelable: true, pointerId: 1, button: 0, isPrimary: true, clientX: px, clientY: py }));
+        { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'mouse', button: 0, isPrimary: true, clientX: px, clientY: py }));
       zeiger('pointerdown', x, y);
       for (let i = 1; i <= 5; i++) zeiger('pointermove', x + dx * i / 5, y + dy * i / 5);
       zeiger('pointerup', x + dx, y + dy);
+      await warte(pause);
+      continue;
+    }
+
+    // „%wahl:::ms" hält einen Finger ms lang auf dem Element und hebt ihn
+    // wieder; „%wahl:::ms/ziel" zieht danach auf die Mitte von „ziel".
+    if (schritt[0] === '%') {
+      const [wahl, rest] = schritt.slice(1).split(':::');
+      const [ms, zielWahl] = (rest ?? '500').split(/\/(.*)/s);
+      const el = document.querySelector(wahl);
+      const zielEl = zielWahl ? document.querySelector(zielWahl) : null;
+      if (!el || (zielWahl && !zielEl)) { melde('ERROR', `Schritt ohne Ziel: ${schritt}`); continue; }
+      melde('SCHRITT', schritt);
+      const mitte = n => { const r = n.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+      const [x, y] = mitte(el);
+      const finger = (art, px, py) => el.dispatchEvent(new PointerEvent(art,
+        { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', button: 0, isPrimary: true, clientX: px, clientY: py }));
+      finger('pointerdown', x, y);
+      await warte(Number(ms));
+      let [ex, ey] = [x, y];
+      if (zielEl) {
+        [ex, ey] = mitte(zielEl);
+        for (let i = 1; i <= 5; i++) finger('pointermove', x + (ex - x) * i / 5, y + (ey - y) * i / 5);
+      }
+      finger('pointerup', ex, ey);
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: ex, clientY: ey }));
       await warte(pause);
       continue;
     }

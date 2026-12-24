@@ -80,6 +80,7 @@
       "benutzernameKopieren": "Copy username",
       "passwortKopieren": "Copy password",
       "totpKopieren": "Copy TOTP",
+      "auswaehlen": "Select",
       "ausschneiden": "Cut",
       "iconNeuLaden": "Reload icon",
       "namenUebernehmen": "Use name from website",

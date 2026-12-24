@@ -54,7 +54,7 @@ export function wireEntryRows(root, { select = true } = {}) {
     row.addEventListener('contextmenu', ev => {
       ev.preventDefault();
       ev.stopPropagation();
-      showContextMenu(ev.clientX, ev.clientY, { entryId: row.dataset.id });
+      showContextMenu(ev.clientX, ev.clientY, { entryId: row.dataset.id, selectable: select });
     });
   });
 
@@ -106,7 +106,7 @@ export function closeContextMenu() {
  * „Eintrag erstellen“ und „Ordner erstellen“ sind immer dabei; je nach
  * Ziel kommen die Aktionen für Eintrag oder Ordner davor.
  */
-export function showContextMenu(x, y, { entryId = null, folderPath = null } = {}) {
+export function showContextMenu(x, y, { entryId = null, folderPath = null, selectable = false } = {}) {
   closeContextMenu();
 
   const entry = entryId ? byId(entryId) : null;
@@ -139,6 +139,9 @@ export function showContextMenu(x, y, { entryId = null, folderPath = null } = {}
       { action: 'copy-pw', icon: 'key', label: t('eintraege.menue.passwortKopieren'), disabled: !entry.hasPassword },
       { action: 'copy-totp', icon: 'timer', label: t('eintraege.menue.totpKopieren'), disabled: !entry.hasTotp },
       { sep: true },
+      ...(selectable && !pick.isSelected(entryId)
+        ? [{ action: 'select', icon: 'check_box', label: t('eintraege.menue.auswaehlen') }]
+        : []),
       { action: 'cut', icon: 'content_cut', label: t('eintraege.menue.ausschneiden') },
       { action: 'refresh-icon', icon: 'image', label: t('eintraege.menue.iconNeuLaden'), disabled: !hostFromUrl(entry.url) },
       { action: 'refresh-title', icon: 'title', label: t('eintraege.menue.namenUebernehmen'), disabled: !hostFromUrl(entry.url) },
@@ -222,6 +225,9 @@ async function runMenuAction(action, { entryId, folderPath, folder }) {
 
     case 'empty-bin':
       return emptyBin();
+
+    case 'select':
+      return pick.selectOne(entryId, byId(entryId)?.folder ?? '');
 
     case 'cut':
       // Gehört der Eintrag zu einer Auswahl, gilt die Aktion für alle (wie beim Ziehen).
@@ -1026,6 +1032,18 @@ function wireFiles(host) {
     const row = ev.target.closest('table[data-files] tr[data-file-entry]');
     if (row) openStoredFile(row.dataset.fileEntry, row.dataset.fileName);
   });
+
+  // Menü einer Datei oder einer Eintragsgruppe: das ihres Eintrags
+  host.addEventListener('contextmenu', ev => {
+    const row = ev.target.closest('table[data-files] tr[data-file-entry]');
+    const group = ev.target.closest('table[data-files] tr.tv-group-row:not([data-folder])')
+      ?.querySelector('[data-drag-id^="entry:"]');
+    const entryId = row?.dataset.fileEntry ?? group?.dataset.dragId.slice(6);
+    if (!entryId || !byId(entryId)) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    showContextMenu(ev.clientX, ev.clientY, { entryId });
+  });
 }
 
 export async function storedFiles(entryId) {
@@ -1096,6 +1114,11 @@ export function setupDragMove(host) {
   dragController = enableDragMove(host, {
     itemSelector: '[data-drag-id]',
     targetSelector: '[data-drop-path]',
+    // Finger: kurz halten öffnet das Menü, länger halten verschiebt.
+    menu: true,
+    menuMs: 450,
+    longPressMs: 1000,
+    onMenuClose: closeContextMenu,
     label: el => el.dataset.dragLabel || '',
 
     // Mitte eines Ordners: hineinlegen

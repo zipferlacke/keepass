@@ -5,7 +5,8 @@
  *
  *   Strg-Klick      wählt einzeln
  *   Umschalt-Klick  den Bereich zwischen zuletzt gewähltem und geklicktem
- *   langes Drücken  auf jedem Gerät, auch mit der Maus
+ *   langes Drücken  mit der Maus (Taste halten, ohne zu bewegen)
+ *   „Auswählen"     im Kontextmenü, das auf dem Handy kurzes Halten öffnet
  *
  * Sobald etwas ausgewählt ist, erscheinen links Kästchen, und ein
  * gewöhnlicher Klick schaltet um statt zu öffnen; einen eigenen
@@ -39,6 +40,11 @@ export function clearSelection() {
   folder = null;
   anchor = null;
   onChange();
+}
+
+/** Beginnt eine Auswahl mit diesem Eintrag (Kontextmenü „Auswählen"). */
+export function selectOne(id, home) {
+  if (!selected.has(id)) toggle(id, home);
 }
 
 /** Wird bei geänderter Auswahl aufgerufen; die Oberfläche zeichnet neu. */
@@ -85,7 +91,8 @@ function stop(ev) {
 }
 
 /**
- * Langes Drücken — auf allen Zeigergeräten, auch mit der Maus.
+ * Langes Drücken mit der Maus. Beim Finger öffnet langes Drücken das
+ * Kontextmenü (dragmove.js), ausgewählt wird dort.
  *
  * Bewegt sich der Zeiger, wird abgebrochen, damit Ziehen und Scrollen
  * keine Auswahl auslösen.
@@ -97,8 +104,8 @@ function bindLongPress(element, action) {
   const cancel = () => { clearTimeout(timer); timer = null; start = null; };
 
   element.addEventListener('pointerdown', ev => {
-    // Nur die Haupttaste; mit der rechten kommt das Kontextmenü.
-    if (ev.button !== 0) return;
+    // Nur die Haupttaste der Maus; mit der rechten kommt das Kontextmenü.
+    if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
 
     start = { x: ev.clientX, y: ev.clientY };
     timer = setTimeout(() => {
