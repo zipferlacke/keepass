@@ -746,6 +746,13 @@ function wireFolderGroups(host) {
 
   host.addEventListener('tableview:groups-rendered', ev => decorateFolderRows(ev.detail.table));
 
+  // Ein angetippter Ordner wird Ziel für „+“; klappt er zu, gilt er nicht mehr
+  // (siehe Beobachter von t-open unten).
+  host.addEventListener('click', ev => {
+    const tr = ev.target.closest('tr.tv-group-row[data-folder]');
+    if (tr && ev.target.closest('.tv-group-content')) state.zielOrdner = tr.dataset.folder;
+  });
+
   // Doppelklick öffnet den Ordner-Dialog; die zwei Umschaltungen der
   // beiden Klicks heben sich auf.
   host.addEventListener('dblclick', ev => {
@@ -773,6 +780,7 @@ function wireFolderGroups(host) {
     if (!Array.isArray(paths)) return;
     // Aufgeklappte Eintragsgruppen der Dateiansicht zählen nicht als Ordner.
     const next = new Set(paths.map(p => folderOfGroupPath(p, entryColOf(table))).filter(Boolean));
+    if (state.zielOrdner && !next.has(state.zielOrdner)) state.zielOrdner = null;
     if (next.size === state.expanded.size && [...next].every(p => state.expanded.has(p))) return;
     state.expanded = next;
     persistExpanded();
@@ -934,7 +942,7 @@ export function renderFiles(host, list) {
     const levelCells = levelCellsOf(e);
 
     return e.attachments.map(att => `
-      <tr data-file-entry="${e.id}" data-file-name="${esc(att.name)}" title="${esc(t('eintraege.dateien.zumAnzeigen', { name: att.name }))}">
+      <tr data-file-entry="${e.id}" data-file-name="${esc(att.name)}"${single ? ` data-drag-id="entry:${e.id}" data-drag-label="${esc(att.name)}"` : ''} title="${esc(t('eintraege.dateien.zumAnzeigen', { name: att.name }))}">
         <td data-col="avatar"><span class="msr file-icon">${preview.iconFor({ name: att.name, type: preview.typeFromName(att.name) })}</span></td>
         <td data-col="name"><span class="cell-name">${esc(att.name)}</span>${
           single ? `<small class="file-entry">${esc(e.name)}</small>` : ''}</td>
@@ -966,6 +974,7 @@ export function renderFiles(host, list) {
 
   wireFolderGroups(host);
   wireFiles(host);
+  setupDragMove(host);
   ensureTableview();
 }
 
@@ -980,9 +989,15 @@ function decorateFileGroups(table) {
     if (trail && !trail.querySelector('.file-icon')) {
       trail.insertAdjacentHTML('afterbegin', '<span class="msr file-icon">folder_zip</span>');
     }
-    if (box.childElementCount) return;
     const key = tr.dataset.groupPath.split(GROUP_SEP).pop();
     const id = fileGroups.get(key.slice(key.indexOf(':') + 1));
+    // Der ganze Eintrag lässt sich in einen anderen Ordner ziehen.
+    const content = tr.querySelector('.tv-group-content');
+    if (id && content) {
+      content.dataset.dragId = `entry:${id}`;
+      content.dataset.dragLabel = byId(id)?.name ?? '';
+    }
+    if (box.childElementCount) return;
     if (id) box.innerHTML = infoButton(id);
   });
 }
@@ -1119,6 +1134,15 @@ async function moveInto(dragId, targetPath) {
 
 async function placeNextTo(dragId, refId, position) {
   if (!refId || dragId === refId) return;
+
+  // Die Dateiansicht sortiert nach Namen: Am Rand abgelegt landet ein Eintrag
+  // im Ordner dessen, neben dem er abgelegt wurde.
+  if (state.kindFilter === 'files' && dragId.startsWith('entry:')) {
+    const ordner = refId.startsWith('entry:')
+      ? vault.getEntry(refId.slice(6))?.folder
+      : refId.slice(7).split('/').slice(0, -1).join('/') || WURZEL;
+    return ordner ? moveInto(dragId, ordner) : undefined;
+  }
 
   if (dragId.startsWith('entry:') && refId.startsWith('entry:')) {
     const ok = await vault.reorderEntry(dragId.slice(6), refId.slice(6), position);

@@ -22,6 +22,8 @@ export const state = {
   tag: null,
   kindFilter: null,
   expanded: new Set(),
+  /** Zuletzt angetippter, offener Ordner: Ziel für „+“ (Eintrag, Dateien, Ordner). */
+  zielOrdner: null,
   /** Papierkorb unter der Liste aufgeklappt? */
   binOpen: false,
   /** Ausgeschnittene Einträge (Kennungen), die auf das Einfügen warten. */

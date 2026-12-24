@@ -626,6 +626,7 @@
         "keine": "Aucune pièce jointe pour l’instant.",
         "zumAnzeigen": "{name} — cliquer pour afficher",
         "entfernen": "Retirer",
+        "entfernenLang": "Retirer seulement ce fichier – l’entrée reste",
         "herunterladen": "Télécharger",
         "leer": "(vide)",
         "dateienKeine": "Aucun fichier pour l’instant",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "« {name} » a été modifié.",
         "nameUngueltig": "Le nom ne peut pas être vide ni contenir de barre oblique.",
         "speichernFehlgeschlagen": "Échec de l’enregistrement : {fehler}",
-        "umbenennenFehlgeschlagen": "Échec du renommage : {fehler}"
+        "umbenennenFehlgeschlagen": "Échec du renommage : {fehler}",
+        "typWarnung": {
+          "titel": "Changer le type de fichier ?",
+          "text": "« {alt} » devient « {neu} ». Le contenu reste le même, mais les programmes reconnaissent un fichier à son extension – avec la nouvelle, il risque de ne plus s’ouvrir.",
+          "aendern": "Changer le type",
+          "behalten": "Garder {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Nouveau fichier",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "« {name} » est déjà joint à cette entrée.",
         "nameVergeben": "« {name} » existe déjà dans cette entrée.",
         "anlegenFehlgeschlagen": "Échec de la création : {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Plus aucun fichier",
+        "text": "« {name} » ne contiendra alors plus aucun fichier. Mettre toute l’entrée à la corbeille ?",
+        "loeschen": "Mettre à la corbeille",
+        "behalten": "La garder vide",
+        "geloescht": "Entrée mise à la corbeille."
       }
     },
     "ordner": {

@@ -626,6 +626,7 @@
         "keine": "Ingen vedhæftninger endnu.",
         "zumAnzeigen": "{name} — klik for at se",
         "entfernen": "Fjern",
+        "entfernenLang": "Fjern kun denne fil – posten bliver",
         "herunterladen": "Download",
         "leer": "(tom)",
         "dateienKeine": "Ingen filer endnu",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "»{name}« er blevet redigeret.",
         "nameUngueltig": "Navnet må ikke være tomt og ikke indeholde skråstreg.",
         "speichernFehlgeschlagen": "Kunne ikke gemme: {fehler}",
-        "umbenennenFehlgeschlagen": "Kunne ikke omdøbe: {fehler}"
+        "umbenennenFehlgeschlagen": "Kunne ikke omdøbe: {fehler}",
+        "typWarnung": {
+          "titel": "Skift filtype?",
+          "text": "„{alt}“ bliver til „{neu}“. Indholdet er det samme, men programmer genkender en fil på endelsen – med den nye kan den måske ikke åbnes.",
+          "aendern": "Skift type",
+          "behalten": "Behold {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Ny fil",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "»{name}« er allerede vedhæftet denne post.",
         "nameVergeben": "»{name}« findes allerede i denne post.",
         "anlegenFehlgeschlagen": "Kunne ikke oprette: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Ingen filer tilbage",
+        "text": "„{name}“ indeholder så ingen fil. Skal hele posten i papirkurven?",
+        "loeschen": "Læg i papirkurven",
+        "behalten": "Behold den tom",
+        "geloescht": "Posten er lagt i papirkurven."
       }
     },
     "ordner": {

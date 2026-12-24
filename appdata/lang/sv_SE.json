@@ -626,6 +626,7 @@
         "keine": "Inga bilagor än.",
         "zumAnzeigen": "{name} — klicka för att visa",
         "entfernen": "Ta bort",
+        "entfernenLang": "Ta bara bort den här filen – posten finns kvar",
         "herunterladen": "Ladda ned",
         "leer": "(tom)",
         "dateienKeine": "Inga filer än",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "”{name}” har redigerats.",
         "nameUngueltig": "Namnet får inte vara tomt och inte innehålla snedstreck.",
         "speichernFehlgeschlagen": "Det gick inte att spara: {fehler}",
-        "umbenennenFehlgeschlagen": "Det gick inte att byta namn: {fehler}"
+        "umbenennenFehlgeschlagen": "Det gick inte att byta namn: {fehler}",
+        "typWarnung": {
+          "titel": "Ändra filtyp?",
+          "text": "”{alt}” blir ”{neu}”. Innehållet är detsamma, men program känner igen en fil på ändelsen – med den nya kanske den inte går att öppna.",
+          "aendern": "Ändra typ",
+          "behalten": "Behåll {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Ny fil",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "”{name}” är redan bifogad till den här posten.",
         "nameVergeben": "”{name}” finns redan i den här posten.",
         "anlegenFehlgeschlagen": "Det gick inte att skapa: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Inga filer kvar",
+        "text": "”{name}” innehåller då ingen fil. Ska hela posten till papperskorgen?",
+        "loeschen": "Lägg i papperskorgen",
+        "behalten": "Behåll den tom",
+        "geloescht": "Posten har lagts i papperskorgen."
       }
     },
     "ordner": {

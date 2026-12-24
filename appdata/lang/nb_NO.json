@@ -626,6 +626,7 @@
         "keine": "Ingen vedlegg ennå.",
         "zumAnzeigen": "{name} – klikk for å vise",
         "entfernen": "Fjern",
+        "entfernenLang": "Fjern bare denne filen – oppføringen blir",
         "herunterladen": "Last ned",
         "leer": "(tom)",
         "dateienKeine": "Ingen filer ennå",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "«{name}» er redigert.",
         "nameUngueltig": "Navnet kan ikke være tomt og kan ikke inneholde skråstrek.",
         "speichernFehlgeschlagen": "Lagring mislyktes: {fehler}",
-        "umbenennenFehlgeschlagen": "Omdøping mislyktes: {fehler}"
+        "umbenennenFehlgeschlagen": "Omdøping mislyktes: {fehler}",
+        "typWarnung": {
+          "titel": "Endre filtype?",
+          "text": "«{alt}» blir til «{neu}». Innholdet er det samme, men programmer kjenner igjen en fil på endelsen – med den nye kan den kanskje ikke åpnes.",
+          "aendern": "Endre type",
+          "behalten": "Behold {endung}"
+        }
       },
       "neueDatei": {
         "titel": "Ny fil",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "«{name}» er allerede lagt ved denne oppføringen.",
         "nameVergeben": "«{name}» finnes allerede i denne oppføringen.",
         "anlegenFehlgeschlagen": "Oppretting mislyktes: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Ingen filer igjen",
+        "text": "«{name}» inneholder da ingen fil. Skal hele oppføringen i papirkurven?",
+        "loeschen": "Legg i papirkurven",
+        "behalten": "Behold den tom",
+        "geloescht": "Oppføringen er lagt i papirkurven."
       }
     },
     "ordner": {

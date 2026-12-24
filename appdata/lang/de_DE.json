@@ -626,6 +626,7 @@
         "keine": "Noch keine Anhänge.",
         "zumAnzeigen": "{name} — zum Anzeigen klicken",
         "entfernen": "Entfernen",
+        "entfernenLang": "Nur diese Datei entfernen – der Eintrag bleibt",
         "herunterladen": "Herunterladen",
         "leer": "(leer)",
         "dateienKeine": "Noch keine Dateien",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "„{name}“ wurde bearbeitet.",
         "nameUngueltig": "Der Name darf nicht leer sein und keinen Schrägstrich enthalten.",
         "speichernFehlgeschlagen": "Speichern fehlgeschlagen: {fehler}",
-        "umbenennenFehlgeschlagen": "Umbenennen fehlgeschlagen: {fehler}"
+        "umbenennenFehlgeschlagen": "Umbenennen fehlgeschlagen: {fehler}",
+        "typWarnung": {
+          "titel": "Dateityp ändern?",
+          "text": "Aus „{alt}“ wird „{neu}“. Der Inhalt bleibt gleich, aber Programme erkennen eine Datei an ihrer Endung – mit der neuen lässt sie sich womöglich nicht mehr öffnen.",
+          "aendern": "Typ ändern",
+          "behalten": "{endung} behalten"
+        }
       },
       "neueDatei": {
         "titel": "Neue Datei",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "„{name}“ hängt bereits an diesem Eintrag.",
         "nameVergeben": "„{name}“ gibt es in diesem Eintrag schon.",
         "anlegenFehlgeschlagen": "Anlegen fehlgeschlagen: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "Keine Datei mehr",
+        "text": "„{name}“ enthält dann keine Datei mehr. Soll der ganze Eintrag in den Papierkorb?",
+        "loeschen": "In den Papierkorb",
+        "behalten": "Leer behalten",
+        "geloescht": "Eintrag in den Papierkorb gelegt."
       }
     },
     "ordner": {

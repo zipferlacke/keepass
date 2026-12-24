@@ -626,6 +626,7 @@
         "keine": "No attachments yet.",
         "zumAnzeigen": "{name} — click to view",
         "entfernen": "Remove",
+        "entfernenLang": "Remove only this file – the entry stays",
         "herunterladen": "Download",
         "leer": "(empty)",
         "dateienKeine": "No files yet",
@@ -658,7 +659,13 @@
         "wurdeBearbeitet": "“{name}” has been edited.",
         "nameUngueltig": "The name must not be empty or contain a slash.",
         "speichernFehlgeschlagen": "Saving failed: {fehler}",
-        "umbenennenFehlgeschlagen": "Renaming failed: {fehler}"
+        "umbenennenFehlgeschlagen": "Renaming failed: {fehler}",
+        "typWarnung": {
+          "titel": "Change file type?",
+          "text": "“{alt}” becomes “{neu}”. The content stays the same, but programs recognise a file by its extension – with the new one it may no longer open.",
+          "aendern": "Change type",
+          "behalten": "Keep {endung}"
+        }
       },
       "neueDatei": {
         "titel": "New file",
@@ -681,6 +688,13 @@
         "schonAngehaengt": "“{name}” is already attached to this entry.",
         "nameVergeben": "“{name}” already exists in this entry.",
         "anlegenFehlgeschlagen": "Creating failed: {fehler}"
+      },
+      "letzteDatei": {
+        "titel": "No files left",
+        "text": "“{name}” will then contain no file. Move the whole entry to the recycle bin?",
+        "loeschen": "Move to recycle bin",
+        "behalten": "Keep it empty",
+        "geloescht": "Entry moved to the recycle bin."
       }
     },
     "ordner": {
